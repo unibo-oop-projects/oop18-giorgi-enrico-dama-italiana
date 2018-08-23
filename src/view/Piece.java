@@ -1,17 +1,19 @@
 package view;
 import javax.swing.ImageIcon;
+//piece sta per pedina dama
+import javax.swing.*;
 
-import model.CheckerBoard;
 
 
-public class Pawn extends Box {
+
+public class Piece extends JButton {
 	
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = -3957762944098659091L;
 
-	public Pawn(int valore) {
+	public Piece(int valore) {
 		
 		if(valore==1)
 		{
