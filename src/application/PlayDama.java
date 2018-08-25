@@ -6,6 +6,7 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 
 import controller.Controller;
+import model.CheckerBoardShadow;
 
 
 
@@ -20,7 +21,7 @@ public class PlayDama extends JFrame{
 		//Lancio la schermata iniziale
 		Controller c = new Controller();
 		c.startGame();
-		//new CheckerBoard(8,8);
+		//CheckerBoardShadow cs= new CheckerBoardShadow();
 
 
 
