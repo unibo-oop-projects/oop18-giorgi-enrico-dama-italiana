@@ -1,19 +1,54 @@
 package view;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import java.awt.*;
+import model.CheckerBoardShadow.piecesType;
 
 public class DamaBox extends JButton {
-  
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = -1359251019723175129L;
 
 	public DamaBox() {
-	  super();
-  }
-	
-	
+		//richiama costruttore JButton
+		super();
+	}
+/**
+ * retrieve the img of the piece
+ * @param name type of piece
+ */
+	public void SetPiece(piecesType type) {
+
+		if(type==piecesType.PB)
+		{
+			resize("src/img/pedinaBianca.png");
+		}
+		else if(type==piecesType.PN){
+			resize("src/img/pedinaNera.png");	
+		}
+		else if(type==piecesType.DB){
+			resize("src/img/damaBianca.png");	
+		}
+		else if(type==piecesType.DN){
+			resize("src/img/damaNera.png");
+		}else {
+			this.setIcon(null);
+		}
+
+
+	}
+
+	private void resize(String obj) {
+		// TODO Auto-generated method stub
+		ImageIcon icon = new ImageIcon(obj);
+		Image img = icon.getImage();
+		Image newimg = img.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH);
+		this.setIcon(new ImageIcon(newimg));
+	}
+
+
 
 }
