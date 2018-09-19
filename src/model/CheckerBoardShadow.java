@@ -1,6 +1,7 @@
 package model;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
+import javax.swing.*;
+import javax.swing.border.LineBorder;
+
 import java.awt.*;
 import java.util.List;
 import java.util.*;
@@ -11,7 +12,9 @@ import view.Pair;
 public class CheckerBoardShadow {
 	//pedina bianca pedina nera etc..
 	public enum piecesType {
-		PB,PN,DB,DN,E
+		PB,PN,DB,DN,E;
+
+		
 	}
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard;
@@ -27,11 +30,13 @@ public class CheckerBoardShadow {
 				this.checkerBoard.get(r).add(piecesType.E);	
 
 				final DamaBox jb = new DamaBox();
+				
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) {
 
 					if (r<3) {
 						this.checkerBoard.get(r).set(c,piecesType.PN);
+						//jb.setBorder(new LineBorder(Color.RED,4));
 
 					}
 					if(r>4 && r<8) {
@@ -56,6 +61,13 @@ public class CheckerBoardShadow {
 	public piecesType setType (int x, int y, piecesType pt)
 	{
 		return this.checkerBoard.get(x).set(y,pt);
+	}
+	
+	public void setRedBorder(int x, int y, piecesType pt) {
+		// TODO Auto-generated method stub
+		JButton jb = new JButton();
+		
+	//	return pt.setBorder(new LineBorder(Color.RED,4));
 	}
 
 }
