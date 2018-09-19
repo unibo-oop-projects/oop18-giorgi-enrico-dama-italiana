@@ -1,6 +1,7 @@
 package view;
 
 import javax.swing.*;
+import javax.swing.border.LineBorder;
 
 import controller.Controller;
 
@@ -35,7 +36,7 @@ public class CheckerBoard extends JFrame {
 			final JButton bt = (JButton)e.getSource();
 			final Pair<Integer,Integer> p = buttons.get(bt);
 			
-			controller.Click(p);
+			controller.click(p);
 			
 			
 
@@ -72,10 +73,22 @@ public class CheckerBoard extends JFrame {
 		}
 		this.setVisible(true);
 	}
+	
+	
 	public void SetPieces(int x, int y, piecesType pt) {
-		
-		
 		this.pos.get(new Pair<>(x,y)).SetPiece(pt);
+	}
+	
+	public void resetRedBorder() {
+		for (DamaBox d : this.pos.values())
+		{
+			d.setBorder(null);
+		}
+	}
+	
+	public void setBorder(int x,int y)
+	{
+		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED));
 	}
 
 

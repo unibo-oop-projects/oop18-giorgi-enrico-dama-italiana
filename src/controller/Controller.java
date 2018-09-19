@@ -4,7 +4,11 @@ import view.CheckerBoard;
 import view.DamaBox;
 import view.Pair;
 
+import java.awt.Color;
 import java.util.ArrayList;
+
+import javax.swing.border.LineBorder;
+
 import model.CheckerBoardShadow;
 import model.CheckerBoardShadow.piecesType;
 
@@ -22,9 +26,9 @@ public class Controller {
 
 	}
 	
-	public void Click(Pair<Integer,Integer> ev){
+	public void click(Pair<Integer,Integer> ev){
 		
-		//aggiornaimo il modello con la logica di business
+		//aggiorniamo il modello con la logica di business
 		//...
 		
 		
@@ -32,18 +36,40 @@ public class Controller {
 		
 		if (t!=piecesType.E)
 		{
-			this.checkerBoardShadow.setType(ev.getX(), ev.getY(), piecesType.E);
+			this.availableRedChoices(t, ev);
+		/*	this.checkerBoardShadow.setType(ev.getX(), ev.getY(), piecesType.E);
+			if(t==piecesType.PN) {
 			this.checkerBoardShadow.setType(ev.getX()+1, ev.getY(), t);
+			}else if(t==piecesType.PB) {
+				this.checkerBoardShadow.setType(ev.getX()-1, ev.getY(), t);
+			}*/
 		}else {
 			System.err.println("seleziona un pezzo");
 		}
 		
-		updateCheckerBoard();//aggiornamo la vista
+		updateCheckerBoard();//aggiorniamo la vista
 		
 		
 	}
 	
 	
+
+
+	public void availableRedChoices(piecesType t, Pair<Integer,Integer> ev) {
+		this.checkerBoard.resetRedBorder();    
+		if(t==piecesType.PN) {
+			
+			
+			
+			this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+			this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+			
+			}else if(t==piecesType.PB) {
+				this.checkerBoardShadow.setType(ev.getX()-1, ev.getY(), t);
+			}
+		
+	}
+
 	private void updateCheckerBoard() {
 		for (int r=0; r<DIMENSION; r++){
 			for (int c=0; c<DIMENSION; c++){
