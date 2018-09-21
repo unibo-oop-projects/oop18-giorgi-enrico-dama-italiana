@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 
 import controller.Controller;
+import model.CheckerBoardShadow;
 
 import java.util.*;
 import java.awt.*;
@@ -17,10 +18,8 @@ public class CheckerBoard extends JFrame {
 	private static final long serialVersionUID = -6218820567019985015L;
 	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
 	private final Map<Pair<Integer,Integer>,DamaBox> pos = new HashMap<>();
-	private Image img;
-	// private final Model model;
-	//private final Piece piece;
-	private BufferedImage icon;
+
+
 
 	//Draw checkerboard background Black&White
 	public CheckerBoard(int rows, int cols, Controller controller) {
@@ -35,10 +34,7 @@ public class CheckerBoard extends JFrame {
 		ActionListener al = (e)->{
 			final JButton bt = (JButton)e.getSource();
 			final Pair<Integer,Integer> p = buttons.get(bt);
-			
 			controller.click(p);
-			
-			
 
 		};
 
@@ -47,22 +43,22 @@ public class CheckerBoard extends JFrame {
 				final DamaBox jb = new DamaBox();
 
 				jb.setBackground(Color.white);
-				
+
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) {
 
-			
+
 					jb.setBackground(Color.gray);
 					if (r<3) {
-					
+
 						// jb.SetPiece("pN");
-						
+
 					}
 					if(r>4 && r<8) {
-						
-					//	jb.SetPiece("pB");
+
+						//	jb.SetPiece("pB");
 					}
-					
+
 				}
 				jb.addActionListener(al);
 				this.buttons.put(jb,new Pair<>(r,c));
@@ -73,27 +69,27 @@ public class CheckerBoard extends JFrame {
 		}
 		this.setVisible(true);
 	}
-	
-	
+
+
 	public void SetPieces(int x, int y, piecesType pt) {
 		this.pos.get(new Pair<>(x,y)).SetPiece(pt);
 	}
-	
+
 	public void resetRedBorder() {
 		for (DamaBox d : this.pos.values())
 		{
 			d.setBorder(null);
 		}
 	}
-	
+
 	public void setBorder(int x,int y)
-	{
-		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED));
+	{ //color,thickness
+		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED,5));
 	}
 
 
 
 
-	
+
 
 }
