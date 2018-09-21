@@ -2,6 +2,8 @@ package model;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
 
+import org.junit.runners.Parameterized.Parameter;
+
 import java.awt.*;
 import java.util.List;
 import java.util.*;
@@ -10,7 +12,14 @@ import view.DamaBox;
 import view.Pair;
 
 public class CheckerBoardShadow {
-	//pedina bianca pedina nera etc..
+	
+	/**
+	 * 
+	 * @piecesType enum PB=PedinaBianca  PN=PedinaNera DB=DamaBianca DN=DamaNera
+	 * 
+	 *
+	 */
+	
 	public enum piecesType {
 		PB,PN,DB,DN,E;
 
@@ -19,6 +28,9 @@ public class CheckerBoardShadow {
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard;
 
+	private Pair<Integer, Integer> selectedItem;
+	private List<Pair<Integer,Integer>> availablePath;
+	
 	public CheckerBoardShadow() {
 
 		this.checkerBoard= new ArrayList<>();
@@ -28,8 +40,7 @@ public class CheckerBoardShadow {
 			for (int c=0; c<DIMENSION; c++){
 
 				this.checkerBoard.get(r).add(piecesType.E);	
-
-				final DamaBox jb = new DamaBox();
+                final DamaBox jb = new DamaBox();
 				
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) {
@@ -63,11 +74,31 @@ public class CheckerBoardShadow {
 		return this.checkerBoard.get(x).set(y,pt);
 	}
 	
-	public void setRedBorder(int x, int y, piecesType pt) {
-		// TODO Auto-generated method stub
-		JButton jb = new JButton();
-		
-	//	return pt.setBorder(new LineBorder(Color.RED,4));
+	public void selectItem(int x,int y, Pair<Pair<Integer,Integer>,Pair<Integer,Integer>> aP )
+	{
+		this.selectedItem=new Pair<Integer, Integer>(x, y);
+		//this.availablePath=ac;
 	}
+	
+	public boolean isSelected()
+	{
+		return this.selectedItem!=null;
+		
+	}
+	
+	public void unselectItem() {
+		this.selectedItem=null;
+		this.availablePath=null;
+	}
+	
+	public void movePiece(int x, int y) {
+		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
+		this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+		
+		this.checkerBoard.get(x).set(y,t);
+		
+	}
+	
+	
 
 }
