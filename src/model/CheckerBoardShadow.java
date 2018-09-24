@@ -94,11 +94,11 @@ public class CheckerBoardShadow {
 	
 	public void unselectItem() {
 		this.selectedItem=null;
-		this.availableRedPath=null;
+		//this.availableRedPath=null;
 	}
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
 		
-		//System.out.println();
+	
 		this.availableRedPath.addAll(p);
 		for(int i=0;i<this.availableRedPath.size();i++) {
 			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
@@ -115,9 +115,7 @@ public class CheckerBoardShadow {
 		}else {
 			System.out.println("non è null");
 		}*/
-		/*for(int i=0;i<this.availableRedPath.size();i++) {
-			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
-			}*/
+		
 		/*	System.out.println("lista 0 ->X: "+this.availableRedPath.get(0).getX());
      	System.out.println("lista 0 ->Y: "+this.availableRedPath.get(0).getY());
 		System.out.println("lista 1 ->X: "+this.availableRedPath.get(1).getX());

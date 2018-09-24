@@ -107,7 +107,7 @@ public class Controller {
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 					//p.add(new Pair<>(x+1,y+1));
-					p.add(new Pair<>(x-1,y+1) );
+					p.add(new Pair<>(x-1,y+1));
 				}
 			}
 			if(ev.getY()!=0 ) {
@@ -115,7 +115,7 @@ public class Controller {
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 					//p.add(new Pair<>(x+1,y+1));
-					p.add(new Pair<>(x-1,y-1) );
+					p.add(new Pair<>(x-1,y-1));
 				}
 			}
 		
