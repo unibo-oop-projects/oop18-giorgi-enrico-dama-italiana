@@ -30,7 +30,7 @@ public class CheckerBoardShadow {
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 
 	private Pair<Integer, Integer> selectedItem;
-	private List<Pair<Integer,Integer>> availableRedPath = new ArrayList<>();
+	private List<Pair<Integer,Integer>> availableRedPath;
 	
 	public CheckerBoardShadow() {
 
@@ -94,12 +94,13 @@ public class CheckerBoardShadow {
 	
 	public void unselectItem() {
 		this.selectedItem=null;
-		//this.availableRedPath=null;
+		this.availableRedPath.clear();;
 	}
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
 		
 	
-		this.availableRedPath.addAll(p);
+		//this.availableRedPath.addAll(p);
+		this.availableRedPath = new ArrayList<>(p);
 		for(int i=0;i<this.availableRedPath.size();i++) {
 			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
 			}
