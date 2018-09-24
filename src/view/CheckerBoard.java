@@ -22,6 +22,12 @@ public class CheckerBoard extends JFrame {
 
 
 	//Draw checkerboard background Black&White
+	/**
+	 * 
+	 * @param rows of the checkerBoard
+	 * @param cols - column of the checkerBoard
+	 * @param controller - istance of the controller made for communicate the piece selected on the view
+	 */
 	public CheckerBoard(int rows, int cols, Controller controller) {
 
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -49,15 +55,6 @@ public class CheckerBoard extends JFrame {
 
 
 					jb.setBackground(Color.gray);
-					if (r<3) {
-
-						// jb.SetPiece("pN");
-
-					}
-					if(r>4 && r<8) {
-
-						//	jb.SetPiece("pB");
-					}
 
 				}
 				jb.addActionListener(al);
@@ -70,18 +67,29 @@ public class CheckerBoard extends JFrame {
 		this.setVisible(true);
 	}
 
-
+	/**
+	 * 
+	 * @param x - row of the checkerBoard
+	 * @param y - column of the checkerBoard
+	 * @param pt - enum, current piece Type to set the piece on the checkerBoard through the Map "pos" (positions)
+	 */
 	public void SetPieces(int x, int y, piecesType pt) {
 		this.pos.get(new Pair<>(x,y)).SetPiece(pt);
 	}
-
+	/**
+	 * Reset all the ReD border on the checkerBoard
+	 */
 	public void resetRedBorder() {
 		for (DamaBox d : this.pos.values())
 		{
 			d.setBorder(null);
 		}
 	}
-
+	/**
+	 * Set the red Border on position x,y
+	 * @param x - row
+	 * @param y - column
+	 */
 	public void setBorder(int x,int y)
 	{ //color,thickness
 		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED,5));

@@ -18,7 +18,7 @@ public class DamaBox extends JButton {
 	}
 /**
  * retrieve the img of the piece
- * @param name type of piece
+ * @param  type of piece : blackpiece, whitepiece, blackDama, whiteDama, Empty
  */
 	public void SetPiece(piecesType type) {
 
@@ -40,7 +40,10 @@ public class DamaBox extends JButton {
 
 
 	}
-
+/**
+ * 
+ * @param obj resize the img of the piece to adpat it on the checkerBoard
+ */
 	private void resize(String obj) {
 		// TODO Auto-generated method stub
 		ImageIcon icon = new ImageIcon(obj);

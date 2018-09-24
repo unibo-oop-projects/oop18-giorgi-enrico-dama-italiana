@@ -3,13 +3,10 @@ package controller;
 import view.CheckerBoard;
 import view.DamaBox;
 import view.Pair;
-
 import java.awt.Color;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.border.LineBorder;
-
 import model.CheckerBoardShadow;
 import model.CheckerBoardShadow.piecesType;
 
@@ -17,7 +14,7 @@ import model.CheckerBoardShadow.piecesType;
 
 public class Controller {
 	public static int DIMENSION=8;
-	
+    //private 	List<Pair<Integer,Integer>> p;
 	private CheckerBoard checkerBoard;
 	private CheckerBoardShadow checkerBoardShadow;
 	public void startGame() {
@@ -26,96 +23,119 @@ public class Controller {
 		updateCheckerBoard();
 
 	}
-	
+	/**
+	 * 
+	 * @param ev event, the current piece clicked on the view with Coordinates
+	 */
 	public void click(Pair<Integer,Integer> ev){
-		
+
 		//aggiorniamo il modello con la logica di business
 		//...
 		int x=ev.getX();
 		int y=ev.getY();
-		
+
 		piecesType t = this.checkerBoardShadow.getType(ev.getX(), ev.getY());
-		
+
 		if (t!=piecesType.E)
 		{
 			//seleziono un pezzo
-			this.availableRedChoices(t, ev);
-			this.checkerBoardShadow.selectItem(x, y, null);
-			
-			
+			this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev))); //quiiiiiiiiii
+
+
 		}else {
-			
+
 			if (this.checkerBoardShadow.isSelected())//logica secondo click
 			{
-				//muovo il pezzo
-				//todo controllo validità mossa
-				this.checkerBoardShadow.movePiece(x, y);
+				this.checkerBoardShadow.movePiece(x, y );
 				this.checkerBoardShadow.unselectItem();//unselect
 				this.checkerBoard.resetRedBorder(); //tolgo le due scelte rosse vecchie
-				
+
 			}else {
 				System.err.println("seleziona un pezzo");
 			}
-			
-			
-			
-			
+
+
+
+
 		}
-		
+
 		updateCheckerBoard();//aggiorniamo la vista
-		
-		
+
+
 	}
-	
-	
+
+
 
 	//turniiii
+	/**
+	 * 
+	 * @param t enum, specifies the pieces if BlackDama, WhitePiece, Empty etc..
+	 * @param ev Coordinates of pieces t
+	 * @return the Red coordinates of the path chosen to move the piece 
+	 */
 	public List<Pair<Integer,Integer>> availableRedChoices(piecesType t, Pair<Integer,Integer> ev) {
 		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
+		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		if(t==piecesType.PN) {
-		
-					
+
+
 			//setto gli if per i casi ai lati
 			System.out.println("y:"+ ev.getY());
 			if(ev.getY()!=0 ) {
 				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) {
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+					p.add(new Pair<>(x+1,y-1)); //dava un errore stano se non sovrascrivo
+					//this.checkerBoardShadow.selectItem(x, y, p );
 				}
 			}
 			if(ev.getY()!=7 ) {
 
 				if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E) {
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+					//p.add(new Pair<>(x+1,y+1));
+					p.add(new Pair<>(x+1,y+1));
+					//this.checkerBoardShadow.selectItem(x, y, p );
+					
 				}
 			}
-
+			  
 		}else if(t==piecesType.PB) {
+			if(ev.getY()!=7) {
+				if (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E) 
+				{
+					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+					//p.add(new Pair<>(x+1,y+1));
+					p.add(new Pair<>(x-1,y+1) );
+				}
+			}
 			if(ev.getY()!=0 ) {
 				if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+					//p.add(new Pair<>(x+1,y+1));
+					p.add(new Pair<>(x-1,y-1) );
 				}
 			}
-			if(ev.getY()!=7) {
-				if (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E) 
-				{
-				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-				}
-			}
+		
 
 		}
-		return null;
+		for(int i=0;i<p.size();i++) {
+		System.out.println(p.get(i).toString());
+		}
+		return p;
 
 	}
-
+	/**
+	 * Update the checkerBoard with pieces taken from checkerBoardShadow
+	 */
 	private void updateCheckerBoard() {
 		for (int r=0; r<DIMENSION; r++){
 			for (int c=0; c<DIMENSION; c++){
-                 
+
 				this.checkerBoard.SetPieces(r, c, this.checkerBoardShadow.getType(r, c));
-				
+
 			}
 		}
 	}

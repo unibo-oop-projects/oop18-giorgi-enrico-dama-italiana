@@ -1,8 +1,9 @@
 package model;
 import javax.swing.*;
 import javax.swing.border.LineBorder;
-
 import org.junit.runners.Parameterized.Parameter;
+
+
 
 import java.awt.*;
 import java.util.List;
@@ -26,10 +27,10 @@ public class CheckerBoardShadow {
 		
 	}
 	public static int DIMENSION=8;
-	private List<List<piecesType>> checkerBoard;
+	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 
 	private Pair<Integer, Integer> selectedItem;
-	private List<Pair<Integer,Integer>> availablePath;
+	private List<Pair<Integer,Integer>> availableRedPath = new ArrayList<>();
 	
 	public CheckerBoardShadow() {
 
@@ -47,7 +48,7 @@ public class CheckerBoardShadow {
 
 					if (r<3) {
 						this.checkerBoard.get(r).set(c,piecesType.PN);
-						//jb.setBorder(new LineBorder(Color.RED,4));
+						
 
 					}
 					if(r>4 && r<8) {
@@ -63,7 +64,12 @@ public class CheckerBoardShadow {
 	
 		for (int r=0; r<DIMENSION; r++){	System.out.println(this.checkerBoard.get(r));	}
 	}
-	
+	/**
+	 * 
+	 * @param x
+	 * @param y
+	 * @return
+	 */
 	public piecesType getType (int x, int y)
 	{
 		return this.checkerBoard.get(x).get(y);
@@ -74,10 +80,10 @@ public class CheckerBoardShadow {
 		return this.checkerBoard.get(x).set(y,pt);
 	}
 	
-	public void selectItem(int x,int y, Pair<Pair<Integer,Integer>,Pair<Integer,Integer>> aP )
+	public void selectItem(int x,int y, List<Pair<Integer,Integer>> availableRedpath )
 	{
 		this.selectedItem=new Pair<Integer, Integer>(x, y);
-		//this.availablePath=ac;
+		this.availableRedPath=availableRedpath;
 	}
 	
 	public boolean isSelected()
@@ -88,16 +94,46 @@ public class CheckerBoardShadow {
 	
 	public void unselectItem() {
 		this.selectedItem=null;
-		this.availablePath=null;
+		this.availableRedPath=null;
 	}
-	
-	public void movePiece(int x, int y) {
+	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
+		
+		//System.out.println();
+		this.availableRedPath.addAll(p);
+		for(int i=0;i<this.availableRedPath.size();i++) {
+			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
+			}
+		return this.availableRedPath;
+		
+	}
+	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
-		this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
-		
-		this.checkerBoard.get(x).set(y,t);
+		 //azzera la posizione precedente del pezzo
+		//this.availableRedPath.addAll(p);
+		/*if(this.availableRedPath==null) {
+			System.out.println("è null");
+		}else {
+			System.out.println("non è null");
+		}*/
+		/*for(int i=0;i<this.availableRedPath.size();i++) {
+			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
+			}*/
+		/*	System.out.println("lista 0 ->X: "+this.availableRedPath.get(0).getX());
+     	System.out.println("lista 0 ->Y: "+this.availableRedPath.get(0).getY());
+		System.out.println("lista 1 ->X: "+this.availableRedPath.get(1).getX());
+		System.out.println("lista 1 ->Y: "+this.availableRedPath.get(1).getY());*/
+		for(int i=0; i<this.availableRedPath.size();i++) {
+			if((x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())){
+				this.checkerBoard.get(x).set(y,t);
+                this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+			} else {
+				System.out.println("mossa non valida");
+			}
+		}
 		
 	}
+
+	
 	
 	
 
