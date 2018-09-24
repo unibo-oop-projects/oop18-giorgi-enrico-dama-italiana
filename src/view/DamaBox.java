@@ -18,22 +18,22 @@ public class DamaBox extends JButton {
 	}
 /**
  * retrieve the img of the piece
- * @param  type of piece : blackpiece, whitepiece, blackDama, whiteDama, Empty
+ * @param  type of piece : whitepiece, blackpiece,  whiteDama, blackDama, Empty
  */
 	public void SetPiece(piecesType type) {
 
-		if(type==piecesType.PB)
+		if(type==piecesType.WP)
 		{
-			resize("src/img/pedinaBianca.png");
+			resize("src/img/whitePiece.png");
 		}
-		else if(type==piecesType.PN){
-			resize("src/img/pedinaNera.png");	
+		else if(type==piecesType.BP){
+			resize("src/img/blackPiece.png");	
 		}
-		else if(type==piecesType.DB){
-			resize("src/img/damaBianca.png");	
+		else if(type==piecesType.WD){
+			resize("src/img/whiteDama.png");	
 		}
-		else if(type==piecesType.DN){
-			resize("src/img/damaNera.png");
+		else if(type==piecesType.BD){
+			resize("src/img/blackDama.png");
 		}else {
 			this.setIcon(null);
 		}

@@ -16,13 +16,15 @@ public class CheckerBoardShadow {
 	
 	/**
 	 * 
-	 * @piecesType enum PB=PedinaBianca  PN=PedinaNera DB=DamaBianca DN=DamaNera
+	 * @piecesType enum WP=PedinaBianca  BP=PedinaNera WD=DamaBianca BD=DamaNera
 	 * 
 	 *
 	 */
-	
+	public enum playerEnum {
+		playerWhite , playerBlack
+	}
 	public enum piecesType {
-		PB,PN,DB,DN,E;
+		WP,BP,WD,BD,E;
 
 		
 	}
@@ -47,13 +49,13 @@ public class CheckerBoardShadow {
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) {
 
 					if (r<3) {
-						this.checkerBoard.get(r).set(c,piecesType.PN);
+						this.checkerBoard.get(r).set(c,piecesType.BP);
 						
 
 					}
 					if(r>4 && r<8) {
 
-						this.checkerBoard.get(r).set(c,piecesType.PB);
+						this.checkerBoard.get(r).set(c,piecesType.WP);
 					}
 
 				}
@@ -70,6 +72,8 @@ public class CheckerBoardShadow {
 	 * @param y
 	 * @return
 	 */
+	//public playerEnum getPlayer(,)
+	
 	public piecesType getType (int x, int y)
 	{
 		return this.checkerBoard.get(x).get(y);

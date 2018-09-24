@@ -78,7 +78,7 @@ public class Controller {
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
-		if(t==piecesType.PN) {
+		if(t==piecesType.BP) {
 
 
 			//setto gli if per i casi ai lati
@@ -101,7 +101,7 @@ public class Controller {
 				}
 			}
 			  
-		}else if(t==piecesType.PB) {
+		}else if(t==piecesType.WP) {
 			if(ev.getY()!=7) {
 				if (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E) 
 				{
