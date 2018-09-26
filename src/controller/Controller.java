@@ -80,9 +80,7 @@ public class Controller {
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		if(t==piecesType.BP) {
-
-
-			//setto gli if per i casi ai lati
+             //setto gli if per i casi ai lati
 			//System.out.println("y:"+ ev.getY());
 			if((ev.getY()!=0 && ev.getY()!=1) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD))
 			{
@@ -91,9 +89,6 @@ public class Controller {
 					//this.checkerBoard.SetPieces(ev.getX()+1, ev.getY()-1, piecesType.E);
 					this.checkerBoardShadow.eatPiece(x+1,y-1);
 					p.add(new Pair<>(x+2,y-2));
-					
-					//System.out.println(x+1);
-					//System.out.println(y-1);
 				}
 			}else if(ev.getY()!=0) {
 				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
@@ -109,7 +104,7 @@ public class Controller {
 					//this.checkerBoard.SetPieces(ev.getX()+1, ev.getY()+1, piecesType.E);
 					this.checkerBoardShadow.eatPiece(x+1,y+1);
 					p.add(new Pair<>(x+2,y+2));
-					
+
 					//System.out.println("ciaooooooo destra:"+ x+1, y+1);
 				}
 			}else  if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E) {
@@ -117,8 +112,40 @@ public class Controller {
 				p.add(new Pair<>(x+1,y+1));
 			}
 //////////////////////////////////////////////////////////////////pezzo BIANCOOOOOOOOOOOOOOO
-		} else if(t==piecesType.WP) {
-			if(ev.getY()!=7) {
+		} 	
+		 else if(t==piecesType.WP) 
+		 {
+			 if((ev.getY()!=7 && ev.getY()!=6) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD))
+				{
+					if(this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E) {
+						this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+						//this.checkerBoard.SetPieces(ev.getX()+1, ev.getY()-1, piecesType.E);
+						this.checkerBoardShadow.eatPiece(x-1,y+1);
+						p.add(new Pair<>(x-2,y+2));
+					}
+				}else if(ev.getY()!=0) {
+					if (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E) 
+					{
+						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+						p.add(new Pair<>(x-1,y+1)); //dava un errore strano se non sovrascrivo
+					}
+				}
+				if((ev.getY()!=0 && ev.getY()!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD))
+				{
+					if(this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E) {
+						this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+						//this.checkerBoard.SetPieces(ev.getX()+1, ev.getY()+1, piecesType.E);
+						this.checkerBoardShadow.eatPiece(x-1,y-1);
+						p.add(new Pair<>(x-2,y-2));
+
+						//System.out.println("ciaooooooo destra:"+ x+1, y+1);
+					}
+				}else  if(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) {
+					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+					p.add(new Pair<>(x-1,y-1));
+				}
+		 }
+		/*	if(ev.getY()!=7) {
 				if (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E) 
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
@@ -134,7 +161,7 @@ public class Controller {
 			}
 
 
-		}
+		*/
 		for(int i=0;i<p.size();i++) {
 			System.out.println("Controller: "+p.get(i).toString());
 		}
