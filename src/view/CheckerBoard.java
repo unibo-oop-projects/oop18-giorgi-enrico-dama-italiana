@@ -65,6 +65,7 @@ public class CheckerBoard extends JFrame {
 			}
 		}
 		this.setVisible(true);
+		setResizable(false);
 	}
 
 	/**

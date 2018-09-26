@@ -20,7 +20,7 @@ public class CheckerBoardShadow {
 	 * 
 	 *
 	 */
-	public enum playerEnum {
+	public enum playerName {
 		playerWhite , playerBlack
 	}
 	public enum piecesType {
@@ -30,7 +30,12 @@ public class CheckerBoardShadow {
 	}
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
-
+	private int counterWhite=12;
+	private int counterBlack=12;
+    private int player=0;
+    private int turn=0;
+    private int eatPieceX=-1;
+    private int eatPieceY=-1;
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
 	
@@ -66,14 +71,25 @@ public class CheckerBoardShadow {
 	
 		for (int r=0; r<DIMENSION; r++){	System.out.println(this.checkerBoard.get(r));	}
 	}
+//stabilisce il turno del giocatore
+	public int getPlayerTurn() {
+		this.turn=this.turn+this.player;
+		this.player++;
+		return turn%2==0 ? 0:1;
+		
+	}
+	
+	public boolean Winner() {
+		return false;
+		
+		
+	}
 	/**
 	 * 
 	 * @param x
 	 * @param y
 	 * @return
 	 */
-	//public playerEnum getPlayer(,)
-	
 	public piecesType getType (int x, int y)
 	{
 		return this.checkerBoard.get(x).get(y);
@@ -98,7 +114,7 @@ public class CheckerBoardShadow {
 	
 	public void unselectItem() {
 		this.selectedItem=null;
-		this.availableRedPath.clear();;
+		this.availableRedPath.clear();
 	}
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
 		
@@ -113,27 +129,32 @@ public class CheckerBoardShadow {
 	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
-		 //azzera la posizione precedente del pezzo
-		//this.availableRedPath.addAll(p);
-		/*if(this.availableRedPath==null) {
-			System.out.println("è null");
-		}else {
-			System.out.println("non è null");
-		}*/
-		
-		/*	System.out.println("lista 0 ->X: "+this.availableRedPath.get(0).getX());
-     	System.out.println("lista 0 ->Y: "+this.availableRedPath.get(0).getY());
-		System.out.println("lista 1 ->X: "+this.availableRedPath.get(1).getX());
-		System.out.println("lista 1 ->Y: "+this.availableRedPath.get(1).getY());*/
+	
 		for(int i=0; i<this.availableRedPath.size();i++) {
 			if((x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())){
 				this.checkerBoard.get(x).set(y,t);
-                this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
-			} else {
-				System.out.println("mossa non valida");
+			/*	if(t==piecesType.BD ||t==piecesType.BP) {
+					this.counterBlack--;
+				} else if(t==piecesType.WD ||t==piecesType.WP) {
+					this.counterWhite--;
+				}*/
+				
+                this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
+                if(this.eatPieceX != -1 && this.eatPieceY != -1) {
+                	this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
+                }
+                //System.out.println("pezzi restanti neri: "+this.counterBlack);
+               // System.out.println("pezzi restanti bianchi: "+this.counterWhite);
 			}
 		}
 		
+	}
+	public void eatPiece(int x, int y) {
+		// TODO Auto-generated method stub
+		this.eatPieceX=x;
+		this.eatPieceY=y;
+		System.out.println("X pezzo bianco da mangiare:"+this.eatPieceX);
+		System.out.println("Y pezzo bianco da mangiare:"+this.eatPieceY);
 	}
 
 	
