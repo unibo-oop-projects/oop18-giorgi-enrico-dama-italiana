@@ -115,6 +115,8 @@ public class CheckerBoardShadow {
 	public void unselectItem() {
 		this.selectedItem=null;
 		this.availableRedPath.clear();
+		this.eatPieceX=-1;
+		this.eatPieceY=-1;
 	}
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
 		
