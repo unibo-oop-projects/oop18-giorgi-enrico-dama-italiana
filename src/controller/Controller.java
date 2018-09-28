@@ -97,8 +97,7 @@ public class Controller {
 			this.DamaRoutine( t, ev);
 		}*/
 		if(t==piecesType.BP) {
-			//setto gli if per i casi ai lati
-			//System.out.println("y:"+ ev.getY());
+		
 			//sinistra
 			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD))
 			{
@@ -110,15 +109,7 @@ public class Controller {
 					flagLeftBlack++;
 					p.add(new Pair<>(x+2,y-2));
 				}
-			}else if(ev.getY()!=0 && ev.getX()!=7 && flagRightBlack==-1) { //left
-				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-				{
-					
-					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-					p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
-				}
-			}//destra
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP || this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD))
+			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP || this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD))
 			{
 				if(this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E) 
 				{
@@ -129,7 +120,17 @@ public class Controller {
 					flagRightBlack++;
 					//System.out.println("ciaooooooo destra:"+ x+1, y+1);
 				}                //modifica
-			}else if(ev.getY()!=7  && ev.getX()!=7 && flagLeftBlack==-1) { //right
+			}else if(ev.getY()!=0 && ev.getX()!=7 && flagRightBlack==-1) 
+			{ //left
+				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
+				{
+					
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+					p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
+				}
+			}//destra
+			 if(ev.getY()!=7  && ev.getX()!=7 && flagLeftBlack==-1) 
+			{ //right
 				if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 				{ //
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
@@ -150,16 +151,7 @@ public class Controller {
 					p.add(new Pair<>(x-2,y+2));
 					flagRightWhite++;
 				}
-			}	else if(ev.getY()!=7 && ev.getX()!=0  && flagLeftWhite==-1) {  //right
-				if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
-				{
-					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-					p.add(new Pair<>(x-1,y+1));
-					
-				}
-			}
-
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD))
+			}	else if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD))
 			{
 				if(this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E) //left
 				{
@@ -171,11 +163,21 @@ public class Controller {
 
 					//System.out.println("ciaooooooo destra:"+ x+1, y+1);
 				}
-			}else if(ev.getY()!=0 && ev.getX()!=0  && flagRightWhite==-1) { //left
+			}else if(ev.getY()!=0 && ev.getX()!=0  && flagRightWhite==-1)
+			{ //left
 				if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 					p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
+					
+				}
+			}
+			if(ev.getY()!=7 && ev.getX()!=0  && flagLeftWhite==-1) 
+			{  //right
+				if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
+				{
+					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+					p.add(new Pair<>(x-1,y+1));
 					
 				}
 			}
