@@ -135,18 +135,13 @@ public class CheckerBoardShadow {
 		for(int i=0; i<this.availableRedPath.size();i++) {
 			if((x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())){
 				this.checkerBoard.get(x).set(y,t);
-			/*	if(t==piecesType.BD ||t==piecesType.BP) {
-					this.counterBlack--;
-				} else if(t==piecesType.WD ||t==piecesType.WP) {
-					this.counterWhite--;
-				}*/
+			
 				
                 this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
-                if(this.eatPieceX != -1 && this.eatPieceY != -1) {
+                    if(this.eatPieceX != -1 && this.eatPieceY != -1) {
                 	this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
                 }
-                //System.out.println("pezzi restanti neri: "+this.counterBlack);
-               // System.out.println("pezzi restanti bianchi: "+this.counterWhite);
+              
 			}
 		}
 		
