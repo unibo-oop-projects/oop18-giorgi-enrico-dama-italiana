@@ -153,6 +153,16 @@ public class CheckerBoardShadow {
 		System.out.println("X pezzo bianco da mangiare:"+this.eatPieceX);
 		System.out.println("Y pezzo bianco da mangiare:"+this.eatPieceY);
 	}
+	public void setDama(Pair<Integer, Integer> ev) {
+		// TODO Auto-generated method stub
+		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
+		if(t==piecesType.BP) {
+		this.checkerBoard.get(ev.getX()).set(ev.getY(), t.BD );
+		}else if (t==piecesType.WP) {
+			this.checkerBoard.get(ev.getX()).set(ev.getY(), t.WD );
+		}
+		
+		}
 
 	
 	
