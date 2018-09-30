@@ -155,12 +155,11 @@ public class CheckerBoardShadow {
 	}
 	public void setDama(Pair<Integer, Integer> ev) {
 		// TODO Auto-generated method stub
-		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
-		if(t==piecesType.BP) {
-		this.checkerBoard.get(ev.getX()).set(ev.getY(), t.BD );
-		}else if (t==piecesType.WP) {
-			this.checkerBoard.get(ev.getX()).set(ev.getY(), t.WD );
+		piecesType t = this.checkerBoard.get(ev.getX()).get(ev.getY());
+		if(t==piecesType.WP) {
+		this.checkerBoard.get(ev.getX()).set(ev.getY(), piecesType.WD );
 		}
+		
 		
 		}
 
