@@ -135,17 +135,25 @@ public class CheckerBoardShadow {
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
 			System.out.println("X Dama:"+this.setDamaX);
 			System.out.println("Y Dama:"+this.setDamaY);
-			if((this.setDamaX ==0 || this.setDamaX==7) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
+			if(((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
+					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
 			{
+				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+				if(t==piecesType.WP) 
+				{
+				this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.WD);
+				}else if(t==piecesType.BP) {
+					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.BD);
+				}
 				
-					this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+				/*	this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 					if(t==piecesType.WP) 
 					{
 					this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
 					}else if(t==piecesType.BP) {
 						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
 					}
-								
+					*/			
 			}else 
 			
 			

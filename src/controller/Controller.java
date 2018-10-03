@@ -89,7 +89,7 @@ public class Controller {
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		
 		if(t==piecesType.BP) {
-			if(ev.getX()==6 || ev.getY()==5) 
+			if(ev.getX()==6) 
 			{
 				p.addAll(this.DamaRoutine( t, ev));
 			
@@ -132,7 +132,7 @@ public class Controller {
 		} 	
 		else if(t==piecesType.WP) 
 		{
-			if(ev.getX()==1 || ev.getX()==2) 
+			if(ev.getX()==1) 
 			{
 				p.addAll(this.DamaRoutine( t, ev));
 			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
