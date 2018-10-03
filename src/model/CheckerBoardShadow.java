@@ -57,8 +57,6 @@ public class CheckerBoardShadow {
 
 					if (r<3) {
 						this.checkerBoard.get(r).set(c,piecesType.BP);
-						
-
 					}
 					if(r>4 && r<8) {
 
@@ -137,9 +135,9 @@ public class CheckerBoardShadow {
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
 			System.out.println("X Dama:"+this.setDamaX);
 			System.out.println("Y Dama:"+this.setDamaY);
-			if(this.setDamaX ==0 || this.setDamaX==7)// && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
+			if((this.setDamaX ==0 || this.setDamaX==7) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
 			{
-				System.out.println("ENTROOOOOOOOOOOOOOO");
+				
 					this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 					if(t==piecesType.WP) 
 					{
@@ -161,27 +159,19 @@ public class CheckerBoardShadow {
 
 			}
 		}
-		///////////////////////////////////////////////////////////
+		
 	}
 	//utilizzato per mangiare il pezzo in mezzo tra il pezzo selezionato e le coordinate rosse
 	public void eatPiece(int x, int y) {
 		// TODO Auto-generated method stub
 		this.eatPieceX=x;
 		this.eatPieceY=y;
-		//System.out.println("X pezzo bianco da mangiare:"+this.eatPieceX);
-		//System.out.println("Y pezzo bianco da mangiare:"+this.eatPieceY);
+		
 	}
 	public void setDama(int x, int y) {
 		this.setDamaX=x;
 		this.setDamaY=y;
-		//System.out.println("X Dama:"+this.setDamaX);
-		//System.out.println("Y Dama:"+this.setDamaY);
 	}	
-		// TODO Auto-generated method stub
-		//piecesType t = this.checkerBoard.get(x).get(y);
-		/*if(t==piecesType.WP) {
-		this.checkerBoard.get(x).set(y, piecesType.WD );
-		}*/
 		
 		
 		

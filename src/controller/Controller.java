@@ -44,11 +44,8 @@ public class Controller {
 		{
 			
 				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
-			
-				// TODO Auto-generated catch block
+			// TODO Auto-generated catch block
 				
-			
-
 		}else {
 
 			if (this.checkerBoardShadow.isSelected())//logica secondo click
@@ -92,34 +89,38 @@ public class Controller {
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		
 		if(t==piecesType.BP) {
-		
-			//sinistra
+			if(ev.getX()==6 || ev.getY()==5) 
+			{
+				p.addAll(this.DamaRoutine( t, ev));
+			
+			}else
+				
 			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 			{
-				    this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
-					this.checkerBoardShadow.eatPiece(x+1,y-1);
-					flagLeftBlack++;
-					p.add(new Pair<>(x+2,y-2));
-				
+				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+				this.checkerBoardShadow.eatPiece(x+1,y-1);
+				flagLeftBlack++;
+				p.add(new Pair<>(x+2,y-2));
+
 			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 			{
-				    this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
-					this.checkerBoardShadow.eatPiece(x+1,y+1);
-					p.add(new Pair<>(x+2,y+2));
-					flagRightBlack++;
-								
+				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+				this.checkerBoardShadow.eatPiece(x+1,y+1);
+				p.add(new Pair<>(x+2,y+2));
+				flagRightBlack++;
+
 			}else if(ev.getY()!=0 && ev.getX()!=7 && flagRightBlack==-1) 
 			{ //left
 				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
 				{
-					
+
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
 					p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
 				}
 			}//destra
-			 if(ev.getY()!=7  && ev.getX()!=7 && flagLeftBlack==-1) 
+			if(ev.getY()!=7  && ev.getX()!=7 && flagLeftBlack==-1) 
 			{ //right
 				if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 				{ //
@@ -131,34 +132,34 @@ public class Controller {
 		} 	
 		else if(t==piecesType.WP) 
 		{
-			if(ev.getX()==1) 
+			if(ev.getX()==1 || ev.getX()==2) 
 			{
 				p.addAll(this.DamaRoutine( t, ev));
 			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
-				    this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
-					this.checkerBoardShadow.eatPiece(x-1,y+1);
-					p.add(new Pair<>(x-2,y+2));
-					flagRightWhite++;
-				
+				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+				this.checkerBoardShadow.eatPiece(x-1,y+1);
+				p.add(new Pair<>(x-2,y+2));
+				flagRightWhite++;
+
 			}	else if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
 					&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) 
 					&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 			{
-				    this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
-					this.checkerBoardShadow.eatPiece(x-1,y-1);
-					p.add(new Pair<>(x-2,y-2));
-					flagLeftWhite++;
+				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+				this.checkerBoardShadow.eatPiece(x-1,y-1);
+				p.add(new Pair<>(x-2,y-2));
+				flagLeftWhite++;
 
-			
+
 			}else if(ev.getY()!=0 && ev.getX()!=0  && flagRightWhite==-1)
 			{ //left
 				if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 					p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
-					
+
 				}
 			}
 			if(ev.getY()!=7 && ev.getX()!=0  && flagLeftWhite==-1) 
@@ -167,17 +168,14 @@ public class Controller {
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 					p.add(new Pair<>(x-1,y+1));
-					
+
 				}
 			}
-			//System.out.println("nera bassoSinistra"+flagLeftBlack);
-			//System.out.println("nera bassoDestra"+flagRightBlack);
-			//System.out.println("bianca altoSinistra"+flagLeftWhite);
-			//System.out.println("bianca altoDestra"+flagRightWhite);
-		}
-	
-	
 		
+		}
+
+
+
 		for(int i=0;i<p.size();i++) {
 			System.out.println("Controller: "+p.get(i).toString());
 		}
@@ -190,30 +188,44 @@ public class Controller {
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
-		
+		if(t==piecesType.BP) 
+		{
+
+			if ((ev.getY()!=0 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
+			{
+				this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+				p.add(new Pair<>(x+1,y-1)); 
+				this.checkerBoardShadow.setDama(x+1, y-1);
+
+			}
+			if((ev.getY()!=7)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
+			{				
+				this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+				p.add(new Pair<>(x+1,y+1)); 
+				this.checkerBoardShadow.setDama(x+1, y+1);
+			}
+		}else
 		if(t==piecesType.WP) 
 		{
-			//if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1
+
 			if ((ev.getY()!=0 )&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 			{
 				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 				p.add(new Pair<>(x-1,y-1)); 
 				this.checkerBoardShadow.setDama(x-1, y-1);
-				//System.out.println("ciaaaaooo dama");
-				//this.checkerBoardShadow.setDama(x-1,y-1, t);
+
 			}
 			if((ev.getY()!=7)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 			{				
 				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 				p.add(new Pair<>(x-1,y+1)); 
 				this.checkerBoardShadow.setDama(x-1, y+1);
-				//this.checkerBoardShadow.setDama(x-1,y+1, t);
 			}
 		}
 		return p;
 	}
 
-	
+
 	/**
 	 * Update the checkerBoard with pieces taken from checkerBoardShadow
 	 */
