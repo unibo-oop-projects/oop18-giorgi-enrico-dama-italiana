@@ -30,12 +30,14 @@ public class CheckerBoardShadow {
 	}
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
-	private int counterWhite=12;
-	private int counterBlack=12;
+
     private int player=0;
     private int turn=0;
     private int eatPieceX=-1;
     private int eatPieceY=-1;
+    private int setDamaX=-1;
+    private int setDamaY=-1;
+   // private pieces
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
 	
@@ -48,7 +50,7 @@ public class CheckerBoardShadow {
 			for (int c=0; c<DIMENSION; c++){
 
 				this.checkerBoard.get(r).add(piecesType.E);	
-                final DamaBox jb = new DamaBox();
+                //final DamaBox jb = new DamaBox();
 				
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) {
@@ -131,37 +133,58 @@ public class CheckerBoardShadow {
 	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
-	
-		for(int i=0; i<this.availableRedPath.size();i++) {
-			if((x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())){
-				this.checkerBoard.get(x).set(y,t);
+		
+		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
+			System.out.println("X Dama:"+this.setDamaX);
+			System.out.println("Y Dama:"+this.setDamaY);
+			if(this.setDamaX ==0 || this.setDamaX==7)// && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
+			{
+				System.out.println("ENTROOOOOOOOOOOOOOO");
+					this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+					if(t==piecesType.WP) 
+					{
+					this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
+					}else if(t==piecesType.BP) {
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
+					}
+								
+			}else 
 			
-				
-                this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
-                    if(this.eatPieceX != -1 && this.eatPieceY != -1) {
-                	this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
-                }
-              
+			
+			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
+				this.checkerBoard.get(x).set(y,t);
+				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
+				if(this.eatPieceX != -1 && this.eatPieceY != -1)
+				{
+					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
+				}
+
 			}
 		}
-		
+		///////////////////////////////////////////////////////////
 	}
+	//utilizzato per mangiare il pezzo in mezzo tra il pezzo selezionato e le coordinate rosse
 	public void eatPiece(int x, int y) {
 		// TODO Auto-generated method stub
 		this.eatPieceX=x;
 		this.eatPieceY=y;
-		System.out.println("X pezzo bianco da mangiare:"+this.eatPieceX);
-		System.out.println("Y pezzo bianco da mangiare:"+this.eatPieceY);
+		//System.out.println("X pezzo bianco da mangiare:"+this.eatPieceX);
+		//System.out.println("Y pezzo bianco da mangiare:"+this.eatPieceY);
 	}
-	public void setDama(Pair<Integer, Integer> ev) {
+	public void setDama(int x, int y) {
+		this.setDamaX=x;
+		this.setDamaY=y;
+		//System.out.println("X Dama:"+this.setDamaX);
+		//System.out.println("Y Dama:"+this.setDamaY);
+	}	
 		// TODO Auto-generated method stub
-		piecesType t = this.checkerBoard.get(ev.getX()).get(ev.getY());
-		if(t==piecesType.WP) {
-		this.checkerBoard.get(ev.getX()).set(ev.getY(), piecesType.WD );
-		}
+		//piecesType t = this.checkerBoard.get(x).get(y);
+		/*if(t==piecesType.WP) {
+		this.checkerBoard.get(x).set(y, piecesType.WD );
+		}*/
 		
 		
-		}
+		
 
 	
 	

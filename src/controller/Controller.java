@@ -133,7 +133,7 @@ public class Controller {
 		{
 			if(ev.getX()==1) 
 			{
-				this.DamaRoutine( t, ev);
+				p.addAll(this.DamaRoutine( t, ev));
 			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
@@ -170,10 +170,10 @@ public class Controller {
 					
 				}
 			}
-			System.out.println("nera bassoSinistra"+flagLeftBlack);
-			System.out.println("nera bassoDestra"+flagRightBlack);
-			System.out.println("bianca altoSinistra"+flagLeftWhite);
-			System.out.println("bianca altoDestra"+flagRightWhite);
+			//System.out.println("nera bassoSinistra"+flagLeftBlack);
+			//System.out.println("nera bassoDestra"+flagRightBlack);
+			//System.out.println("bianca altoSinistra"+flagLeftWhite);
+			//System.out.println("bianca altoDestra"+flagRightWhite);
 		}
 	
 	
@@ -184,26 +184,33 @@ public class Controller {
 		return p;
 
 	}
-	private void DamaRoutine(piecesType t, Pair<Integer, Integer> ev) {
+	private List<Pair<Integer,Integer>> DamaRoutine(piecesType t, Pair<Integer, Integer> ev) {
 		// TODO Auto-generated method stub
 		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		
-      //  System.out.println(ev);
-			if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E && ev.getY()!=0 ) 
+		if(t==piecesType.WP) 
+		{
+			//if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1
+			if ((ev.getY()!=0 )&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 			{
 				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 				p.add(new Pair<>(x-1,y-1)); 
-				this.checkerBoardShadow.setDama(ev);
+				this.checkerBoardShadow.setDama(x-1, y-1);
+				//System.out.println("ciaaaaooo dama");
+				//this.checkerBoardShadow.setDama(x-1,y-1, t);
 			}
-			if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E && ev.getY()!=7)
+			if((ev.getY()!=7)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 			{				
 				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 				p.add(new Pair<>(x-1,y+1)); 
-				this.checkerBoardShadow.setDama(ev);
+				this.checkerBoardShadow.setDama(x-1, y+1);
+				//this.checkerBoardShadow.setDama(x-1,y+1, t);
 			}
+		}
+		return p;
 	}
 
 	
