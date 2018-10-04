@@ -127,11 +127,11 @@ public class CheckerBoardShadow {
 			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
 			}
 		return this.availableRedPath;
-		
+
 	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
-		
+
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
 			System.out.println("X Dama:"+this.setDamaX);
 			System.out.println("Y Dama:"+this.setDamaY);
@@ -139,38 +139,26 @@ public class CheckerBoardShadow {
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
 			{
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
-				if(t==piecesType.BD || t==piecesType.WD) {
-					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
-				}
 				if(t==piecesType.WP) 
 				{
-				this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.WD);
+					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.WD);
 				}else if(t==piecesType.BP) {
 					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.BD);
-				}
-				
-				/*	this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
-					if(t==piecesType.WP) 
-					{
-					this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
-					}else if(t==piecesType.BP) {
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
-					}
-					*/			
+				}	
 			}else 
-			
-			
 			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
 				this.checkerBoard.get(x).set(y,t);
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
+				System.out.println("err3");
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
+					System.out.println("err4");
 				}
 
 			}
 		}
-		
+
 	}
 	//utilizzato per mangiare il pezzo in mezzo tra il pezzo selezionato e le coordinate rosse
 	public void eatPiece(int x, int y) {
