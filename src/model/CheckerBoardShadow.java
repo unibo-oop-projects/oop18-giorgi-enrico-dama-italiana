@@ -139,6 +139,9 @@ public class CheckerBoardShadow {
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
 			{
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+				if(t==piecesType.BD || t==piecesType.WD) {
+					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
+				}
 				if(t==piecesType.WP) 
 				{
 				this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.WD);
