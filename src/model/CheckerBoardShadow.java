@@ -135,16 +135,24 @@ public class CheckerBoardShadow {
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
 			System.out.println("X Dama:"+this.setDamaX);
 			System.out.println("Y Dama:"+this.setDamaY);
+			//se la riga di dove voglio settare la dama è 0 o7 è dama sicuramente
 			if(((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
 			{
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
+				if(this.eatPieceX != -1 && this.eatPieceY != -1)
+				{
+					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
+					System.out.println("errDama");
+				}
 				if(t==piecesType.WP) 
 				{
 					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.WD);
 				}else if(t==piecesType.BP) {
 					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),piecesType.BD);
 				}	
+				//this.setDamaX=-1;
+				//this.setDamaY=-1;
 			}else 
 			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
 				this.checkerBoard.get(x).set(y,t);
@@ -170,6 +178,8 @@ public class CheckerBoardShadow {
 	public void setDama(int x, int y) {
 		this.setDamaX=x;
 		this.setDamaY=y;
+		System.out.println("X DamaBefore:"+this.setDamaX);
+		System.out.println("Y DamaBefore:"+this.setDamaY);
 	}	
 		
 		
