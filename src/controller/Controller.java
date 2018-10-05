@@ -273,7 +273,7 @@ public class Controller {
 
 
 			}
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  /*&& ev.getX()!=1*/) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
+			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
 				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
@@ -357,7 +357,7 @@ public class Controller {
 
 
 			}
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  /*&& ev.getX()!=1*/) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
 				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
