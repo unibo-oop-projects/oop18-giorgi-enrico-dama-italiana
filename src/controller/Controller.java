@@ -120,6 +120,7 @@ public class Controller {
 				{
 
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+					this.checkerBoardShadow.eatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
 				}
 			}//destra
@@ -128,6 +129,7 @@ public class Controller {
 				if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 				{ //
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+					this.checkerBoardShadow.eatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y+1));
 				}
 			}
@@ -161,6 +163,7 @@ public class Controller {
 				if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+					this.checkerBoardShadow.eatPiece(-1,-1);
 					p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
 
 				}
@@ -170,6 +173,7 @@ public class Controller {
 				if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+					this.checkerBoardShadow.eatPiece(-1,-1);
 					p.add(new Pair<>(x-1,y+1));
 
 				}

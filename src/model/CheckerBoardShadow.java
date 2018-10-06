@@ -143,12 +143,12 @@ public class CheckerBoardShadow {
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
-					System.out.println("errDama");
+					//System.out.println("errDama");
 				}
 				if(t==piecesType.WP) 
 				{
 					this.checkerBoard.get(x).set(y,piecesType.WD);
-				}else if(t==piecesType.BP) 
+				}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 				{
 					this.checkerBoard.get(x).set(y,piecesType.BD);
 				}else if(t==piecesType.WD || t==piecesType.BD) {
@@ -157,14 +157,15 @@ public class CheckerBoardShadow {
 				}
 				//this.setDamaX=-1;
 				//this.setDamaY=-1;
-			}else 
+			}else //COMPLETA QUIIIIIIIIIIIIIIIIIIIII
 			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
 				this.checkerBoard.get(x).set(y,t);
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
-				System.out.println("err3");
+				System.out.println("eatPieceX: "+this.eatPieceX);
+				System.out.println("eatPieceY: "+this.eatPieceY);
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
-					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
+					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo //il problema è quiiiiii
 					System.out.println("err4");
 				}
 
