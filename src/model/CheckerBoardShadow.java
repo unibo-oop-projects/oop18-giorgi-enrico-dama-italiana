@@ -148,9 +148,13 @@ public class CheckerBoardShadow {
 				if(t==piecesType.WP) 
 				{
 					this.checkerBoard.get(x).set(y,piecesType.WD);
-				}else if(t==piecesType.BP) {
+				}else if(t==piecesType.BP) 
+				{
 					this.checkerBoard.get(x).set(y,piecesType.BD);
-				}	
+				}else if(t==piecesType.WD || t==piecesType.BD) {
+					
+					this.checkerBoard.get(x).set(y,t);
+				}
 				//this.setDamaX=-1;
 				//this.setDamaY=-1;
 			}else 
