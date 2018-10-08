@@ -40,34 +40,37 @@ public class Controller {
 		int y=ev.getY();
 
 		piecesType t = this.checkerBoardShadow.getType(ev.getX(), ev.getY());
+		int firstTurn= this.checkerBoardShadow.getPlayerTurn(t);
 
-		if (t!=piecesType.E )
-		{
-			
-				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
-			// TODO Auto-generated catch block
-				
-		}else {
+		if(firstTurn!=-1) {
 
-			if (this.checkerBoardShadow.isSelected())//logica secondo click
+
+			if (t!=piecesType.E)
 			{
-				this.checkerBoardShadow.movePiece(x, y );
-				//this.checkerBoardShadow.eatPiece(x,y);
-				this.checkerBoardShadow.unselectItem();//unselect
-				this.checkerBoard.resetRedBorder(); //tolgo le due scelte rosse vecchie
+				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
+				// this.firstTurn++;
+			}else 
+			{
 
-			}else {
-				System.err.println("seleziona un pezzo");
+				if (this.checkerBoardShadow.isSelected())//logica secondo click
+				{
+					this.checkerBoardShadow.movePiece(x, y );
+					//this.checkerBoardShadow.eatPiece(x,y);
+					this.checkerBoardShadow.unselectItem();//unselect
+					this.checkerBoard.resetRedBorder(); //tolgo le due scelte rosse vecchie
+
+				}else 
+				{
+					System.err.println("select a piece");
+				}
+
 			}
-
-
-
-
+		}else {
+			System.err.println("white piece first");
 		}
 
+
 		updateCheckerBoard();//aggiorniamo la vista
-
-
 	}
 
 
@@ -181,7 +184,7 @@ public class Controller {
 		
 		}
 
-
+  
 
 		for(int i=0;i<p.size();i++) {
 			System.out.println("Controller: "+p.get(i).toString());

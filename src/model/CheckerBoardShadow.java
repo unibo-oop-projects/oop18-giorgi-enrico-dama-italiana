@@ -32,7 +32,7 @@ public class CheckerBoardShadow {
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 
     private int player=0;
-    private int turn=0;
+    private int turn=-1;
     private int eatPieceX=-1;
     private int eatPieceY=-1;
     private int setDamaX=-1;
@@ -71,19 +71,7 @@ public class CheckerBoardShadow {
 	
 		for (int r=0; r<DIMENSION; r++){	System.out.println(this.checkerBoard.get(r));	}
 	}
-//stabilisce il turno del giocatore
-	public int getPlayerTurn() {
-		this.turn=this.turn+this.player;
-		this.player++;
-		return turn%2==0 ? 0:1;
-		
-	}
-	
-	public boolean Winner() {
-		return false;
-		
-		
-	}
+
 	/**
 	 * 
 	 * @param x
@@ -187,8 +175,23 @@ public class CheckerBoardShadow {
 		System.out.println("Y DamaBefore:"+this.setDamaY);
 	}	
 		
+	//////////////////////////////////////////////////////////////////////////////////////////////	
+	//stabilisce il turno del giocatore
+	public int getPlayerTurn(piecesType t) {
+		;
+		if(piecesType.WP==t && this.turn==-1) {
+			turn++;
+		}
+		
+		return turn;
+		
+	}
+	
+	public boolean Winner() {
+		return false;
 		
 		
+	}
 
 	
 	
