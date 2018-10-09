@@ -19,7 +19,7 @@ import model.CheckerBoardShadow.piecesType;
 public class Controller {
 	public static int DIMENSION=8;
 	//private 	List<Pair<Integer,Integer>> p;
-	
+	private int turn;
 	private CheckerBoard checkerBoard;
 	private CheckerBoardShadow checkerBoardShadow;
 	public void startGame() {
@@ -40,9 +40,9 @@ public class Controller {
 		int y=ev.getY();
 
 		piecesType t = this.checkerBoardShadow.getType(ev.getX(), ev.getY());
-		int firstTurn= this.checkerBoardShadow.getPlayerTurn(t);
+		int turn= this.checkerBoardShadow.getPlayerTurn(t);
 
-		if(firstTurn!=-1) {
+		if(turn!=-1) {
 
 
 			if (t!=piecesType.E)
@@ -183,10 +183,7 @@ public class Controller {
 			}
 		
 		}
-
-  
-
-		for(int i=0;i<p.size();i++) {
+    for(int i=0;i<p.size();i++) {
 			System.out.println("Controller: "+p.get(i).toString());
 		}
 		return p;
