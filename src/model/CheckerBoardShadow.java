@@ -3,7 +3,7 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 import org.junit.runners.Parameterized.Parameter;
 
-
+import model.CheckerBoardShadow.playerName;
 
 import java.awt.*;
 import java.util.List;
@@ -30,8 +30,8 @@ public class CheckerBoardShadow {
 	}
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
-
-    private int player=0;
+	private playerName actualPlayer=playerName.playerWhite;
+ 
     private int turn=-1;
     private int eatPieceX=-1;
     private int eatPieceY=-1;
@@ -117,6 +117,11 @@ public class CheckerBoardShadow {
 		return this.availableRedPath;
 
 	}
+	public playerName getPlayerName() {
+		
+		return actualPlayer;
+		
+	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
 
@@ -131,14 +136,18 @@ public class CheckerBoardShadow {
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
-					//System.out.println("errDama");
+					
+					//controllo se la dama nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+					
 				}
 				if(t==piecesType.WP) 
 				{
 					this.checkerBoard.get(x).set(y,piecesType.WD);
+					this.actualPlayer=playerName.playerBlack;
 				}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 				{
 					this.checkerBoard.get(x).set(y,piecesType.BD);
+					this.actualPlayer=playerName.playerWhite;
 				}else if(t==piecesType.WD || t==piecesType.BD) {
 					
 					this.checkerBoard.get(x).set(y,t);
@@ -147,14 +156,25 @@ public class CheckerBoardShadow {
 				//this.setDamaY=-1;
 			}else //COMPLETA QUIIIIIIIIIIIIIIIIIIIII
 			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
+				
 				this.checkerBoard.get(x).set(y,t);
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
-				System.out.println("eatPieceX: "+this.eatPieceX);
-				System.out.println("eatPieceY: "+this.eatPieceY);
-				if(this.eatPieceX != -1 && this.eatPieceY != -1)
+				
+				if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo //il problema è quiiiiii
-					System.out.println("err4");
+					System.out.println("actualPlayer"+this.actualPlayer);
+					
+					//controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+					
+					
+				}else {//non sto mangiando quindi st
+				
+					if(t==piecesType.BP) {
+						this.actualPlayer=playerName.playerWhite;
+					}else if(t==piecesType.WP) {
+						this.actualPlayer=playerName.playerBlack;
+					}
 				}
 
 			}
@@ -171,8 +191,8 @@ public class CheckerBoardShadow {
 	public void setDama(int x, int y) {
 		this.setDamaX=x;
 		this.setDamaY=y;
-		System.out.println("X DamaBefore:"+this.setDamaX);
-		System.out.println("Y DamaBefore:"+this.setDamaY);
+	//	System.out.println("X DamaBefore:"+this.setDamaX);
+	//	System.out.println("Y DamaBefore:"+this.setDamaY);
 	}	
 		
 	//////////////////////////////////////////////////////////////////////////////////////////////	
