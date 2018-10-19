@@ -105,6 +105,9 @@ public class CheckerBoardShadow {
 		this.availableRedPath.clear();
 		this.eatPieceX=-1;
 		this.eatPieceY=-1;
+		//this.setDamaX=-1;
+		//this.setDamaY=-1;
+		
 	}
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) {
 		
@@ -120,7 +123,7 @@ public class CheckerBoardShadow {
 	public playerName getPlayerName() {
 		
 		return actualPlayer;
-		
+
 	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
@@ -136,48 +139,82 @@ public class CheckerBoardShadow {
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
-					
+
 					//controllo se la dama nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
-					
-				}
-				if(t==piecesType.WP) 
+					System.out.println("X:"+x );
+					System.out.println("Y:"+y );
+
+					if(t==piecesType.WP) 
+					{
+						this.checkerBoard.get(x).set(y,piecesType.WD);
+						this.actualPlayer=playerName.playerBlack;
+						System.out.println("actualPlayer1: "+this.actualPlayer);
+					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
+					{
+						this.checkerBoard.get(x).set(y,piecesType.BD);
+						this.actualPlayer=playerName.playerWhite;
+						System.out.println("actualPlayer2: "+this.actualPlayer);
+					}else if(t==piecesType.WD) {
+
+						this.checkerBoard.get(x).set(y,t);
+						this.actualPlayer=playerName.playerBlack;
+						System.out.println("actualPlayer3: "+this.actualPlayer);
+					}else if(t==piecesType.BD) {
+						this.checkerBoard.get(x).set(y,t);
+						this.actualPlayer=playerName.playerWhite;
+						System.out.println("actualPlayer4: "+this.actualPlayer);
+					}
+				} 
+				else if(this.eatPieceX == -1 && this.eatPieceY == -1)//cosa succede se muovo solo un pezzo senza mangiare e devo settare dama??
 				{
-					this.checkerBoard.get(x).set(y,piecesType.WD);
-					this.actualPlayer=playerName.playerBlack;
-				}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
-				{
-					this.checkerBoard.get(x).set(y,piecesType.BD);
-					this.actualPlayer=playerName.playerWhite;
-				}else if(t==piecesType.WD || t==piecesType.BD) {
-					
-					this.checkerBoard.get(x).set(y,t);
+					if(t==piecesType.WP) 
+					{
+						this.checkerBoard.get(x).set(y,piecesType.WD);
+						this.actualPlayer=playerName.playerBlack;
+						//System.out.println("actualPlayer1: "+this.actualPlayer);
+					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
+					{
+						this.checkerBoard.get(x).set(y,piecesType.BD);
+						this.actualPlayer=playerName.playerWhite;
+						//System.out.println("actualPlayer2: "+this.actualPlayer);
+					}else if(t==piecesType.WD) {
+
+						this.checkerBoard.get(x).set(y,t);
+						this.actualPlayer=playerName.playerBlack;
+						//System.out.println("actualPlayer3: "+this.actualPlayer);
+					}else if(t==piecesType.BD) {
+						this.checkerBoard.get(x).set(y,t);
+						this.actualPlayer=playerName.playerWhite;
+						//System.out.println("actualPlayer4: "+this.actualPlayer);
+					}
+System.out.println("ho solo mosso la dama di un posto");
 				}
 				//this.setDamaX=-1;
 				//this.setDamaY=-1;
 			}else //COMPLETA QUIIIIIIIIIIIIIIIIIIIII
-			if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
-				
-				this.checkerBoard.get(x).set(y,t);
-				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
-				
-				if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
-				{
-					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo //il problema è quiiiiii
-					System.out.println("actualPlayer"+this.actualPlayer);
-					
-					//controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
-					
-					
-				}else {//non sto mangiando quindi st
-				
-					if(t==piecesType.BP) {
-						this.actualPlayer=playerName.playerWhite;
-					}else if(t==piecesType.WP) {
-						this.actualPlayer=playerName.playerBlack;
-					}
-				}
+				if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
 
-			}
+					this.checkerBoard.get(x).set(y,t);
+					this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
+
+					if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
+					{
+						this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
+						System.out.println("actualPlayer: "+this.actualPlayer);
+
+						//controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+
+
+					}else {//non sto mangiando quindi st
+
+						if(t==piecesType.BP) {
+							this.actualPlayer=playerName.playerWhite;
+						}else if(t==piecesType.WP) {
+							this.actualPlayer=playerName.playerBlack;
+						}
+					}
+
+				}
 		}
 
 	}
