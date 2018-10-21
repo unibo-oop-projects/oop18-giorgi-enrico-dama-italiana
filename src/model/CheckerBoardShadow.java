@@ -131,7 +131,7 @@ public class CheckerBoardShadow {
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
 			System.out.println("X Dama:"+this.setDamaX);
 			System.out.println("Y Dama:"+this.setDamaY);
-			//se la riga di dove voglio settare la dama è 0 o7 è dama sicuramente
+			//se la riga di dove voglio settare la dama è 0 o7 è dama sicuramente NON é VERO DA PROBLEMI SE IO VOGLIO SPOSTARE LA DAMA IN RIGA 0
 			if(((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
 			{
