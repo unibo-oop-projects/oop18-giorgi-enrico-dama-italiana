@@ -139,28 +139,29 @@ public class CheckerBoardShadow {
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
-
+//quando la dama deve mangiare un pezzo on aggiorna le coordinte setDamax setDamaY
 					//controllo se la dama nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
 					System.out.println("X:"+x );
 					System.out.println("Y:"+y );
-
+					System.out.println("eatX:"+eatPieceX );
+					System.out.println("eatY:"+eatPieceY );
 					if(t==piecesType.WP) 
 					{
-						this.checkerBoard.get(x).set(y,piecesType.WD);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
 						this.actualPlayer=playerName.playerBlack;
 						System.out.println("actualPlayer1: "+this.actualPlayer);
 					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 					{
-						this.checkerBoard.get(x).set(y,piecesType.BD);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
 						this.actualPlayer=playerName.playerWhite;
 						System.out.println("actualPlayer2: "+this.actualPlayer);
 					}else if(t==piecesType.WD) {
 
-						this.checkerBoard.get(x).set(y,t);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,t);
 						this.actualPlayer=playerName.playerBlack;
 						System.out.println("actualPlayer3: "+this.actualPlayer);
 					}else if(t==piecesType.BD) {
-						this.checkerBoard.get(x).set(y,t);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,t);
 						this.actualPlayer=playerName.playerWhite;
 						System.out.println("actualPlayer4: "+this.actualPlayer);
 					}
