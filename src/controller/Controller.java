@@ -190,9 +190,8 @@ public class Controller {
 		return roster;
 
 	}
-/*
- *     
-			      if (((this.checkerBoardShadow.getType(x, y)==piecesType.BD || this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack) 
+     
+	/*		      if (((this.checkerBoardShadow.getType(x, y)==piecesType.BD || this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack) 
 			    		  ||(this.checkerBoardShadow.getType(x, y)==piecesType.WD && color==playerName.playerWhite))
 				{
 					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
@@ -664,7 +663,7 @@ public class Controller {
 					p.add(new Pair<>(x+1,y+1)); 
 					this.checkerBoardShadow.setDama(x+1, y+1);
 				}
-			   //casi in cui x=5 ad esempio e non setto la dama //IMPLEMNTARE WHITE
+			   //casi in cui x=5 ad esempio e non setto la dama //IMPLEMeNTARE WHITE
 				if((ev.getY()!=7 && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
 				{				
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
@@ -722,6 +721,7 @@ public class Controller {
 					p.add(new Pair<>(x-1,y+1)); 
 					this.checkerBoardShadow.setDama(x-1, y+1);
 				}
+				//casi in cui x=2 ad esempio e non setto la dama 
 				if ((ev.getY()!=0 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 				{
 					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
