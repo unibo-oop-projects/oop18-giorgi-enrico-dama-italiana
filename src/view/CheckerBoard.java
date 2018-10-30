@@ -18,7 +18,7 @@ public class CheckerBoard extends JFrame {
 	private static final long serialVersionUID = -6218820567019985015L;
 	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
 	private final Map<Pair<Integer,Integer>,DamaBox> pos = new HashMap<>();
-
+	private CheckerBoardShadow checkerBoardShadow;
 
 
 	//Draw checkerboard background Black&White
@@ -97,8 +97,6 @@ public class CheckerBoard extends JFrame {
 	}
 
 
-
-
-
-
+	
+	
 }

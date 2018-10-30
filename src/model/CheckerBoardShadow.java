@@ -3,12 +3,14 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 import org.junit.runners.Parameterized.Parameter;
 
+import controller.Controller;
+import model.CheckerBoardShadow.piecesType;
 import model.CheckerBoardShadow.playerName;
 
 import java.awt.*;
 import java.util.List;
 import java.util.*;
-
+//import controller.Controller;
 import view.DamaBox;
 import view.Pair;
 
@@ -31,7 +33,7 @@ public class CheckerBoardShadow {
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 	private playerName actualPlayer=playerName.playerWhite;
- 
+    private Controller controller;
     private int turn=-1;
     private int eatPieceX=-1;
     private int eatPieceY=-1;
@@ -120,20 +122,26 @@ public class CheckerBoardShadow {
 		return this.availableRedPath;
 
 	}
-	public playerName getPlayerName() {
+	public playerName getPlayerColor() {
 		
 		return actualPlayer;
 
 	}
 	public void movePiece(int x, int y ) {
 		piecesType t = this.checkerBoard.get(this.selectedItem.getX()).get(this.selectedItem.getY());
+		boolean canEat=false;
 
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
+			
+			
+			
+			
+			
 			//System.out.println("X Dama:"+this.setDamaX);
 			//System.out.println("Y Dama:"+this.setDamaY);
 			//se la riga di dove voglio settare la dama è 0 o7 è dama sicuramente NON é VERO DA PROBLEMI SE IO VOGLIO SPOSTARE LA DAMA IN RIGA 0
-			if(((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
-					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))
+			if((((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
+					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))&& (this.availableRedPath.get(i).getX()==x)&&(this.availableRedPath.get(i).getY()==y))//controllo se arrivo in fondo
 			{
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)//sto mangiando e setto dama
@@ -160,17 +168,21 @@ public class CheckerBoardShadow {
 					}else if(t==piecesType.WD && this.actualPlayer==playerName.playerWhite) 
 					{
 
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,t);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
 						System.out.println("actualPlayer3: "+this.actualPlayer);
 					
 					}else if(t==piecesType.BD && this.actualPlayer==playerName.playerBlack) 
 					{
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,t);
+						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
 						System.out.println("actualPlayer4: "+this.actualPlayer);
 					
 					}
+					//canEat=	this.controller.canIEatAgain(actualPlayer,this.setDamaX,this.setDamaY);
+					// TODO controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+					
+					
 				} 
 				else if(this.eatPieceX == -1 && this.eatPieceY == -1 && x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())//cosa succede se muovo solo un pezzo senza mangiare e devo settare dama??
 				{
@@ -198,8 +210,8 @@ System.out.println("ho solo mosso la dama di un posto");
 				}
 				//this.setDamaX=-1;
 				//this.setDamaY=-1;
-			}else 
-				if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7))){
+			}else if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7)))
+			{
 
 					this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
 					this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);//azzera il pezzo da spostare
@@ -207,23 +219,26 @@ System.out.println("ho solo mosso la dama di un posto");
 					if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
 					{
 						this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
+						//quiii
+					// canEat=	this.controller.canIEatAgain(x, y, actualPlayer);
 						System.out.println("actualPlayeooor: "+this.actualPlayer);
+						System.out.println("canEat: "+canEat);
 
-						//controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+						// TODO controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
 
 
 					}else {//non sto mangiando quindi st
 
-						if(t==piecesType.BP || t==piecesType.BD) {
+						if(t==piecesType.BP || t==piecesType.BD && canEat==false) {
 							this.actualPlayer=playerName.playerWhite;
-						}else if(t==piecesType.WP || t==piecesType.WD) {
+						}else if(t==piecesType.WP || t==piecesType.WD && canEat==false) {
 							this.actualPlayer=playerName.playerBlack;
 						}
 					}
 
 				}
 		}
-
+		Winner();
 	}
 	//utilizzato per mangiare il pezzo in mezzo tra il pezzo selezionato e le coordinate rosse
 	public void eatPiece(int x, int y) {
@@ -242,7 +257,7 @@ System.out.println("ho solo mosso la dama di un posto");
 	//////////////////////////////////////////////////////////////////////////////////////////////	
 	//stabilisce il turno del giocatore
 	public int getPlayerTurn(piecesType t) {
-		;
+		int turn=0;
 		if(piecesType.WP==t && this.turn==-1) {
 			turn++;
 		}
@@ -251,14 +266,39 @@ System.out.println("ho solo mosso la dama di un posto");
 		
 	}
 	
-	public boolean Winner() {
-		return false;
-		
-		
+	public void Winner() 
+	{
+		int countBlack=0;
+		int countWhite=0;
+
+		for (int r=0; r<8; r++)
+		{
+			for (int c=0; c<8; c++)
+			{
+
+				if(this.checkerBoard.get(r).get(c)== piecesType.BD || this.checkerBoard.get(r).get(c)== piecesType.BP) 
+				{
+					countBlack++;
+				}
+				else if(this.checkerBoard.get(r).get(c)== piecesType.WD || this.checkerBoard.get(r).get(c)== piecesType.WP)
+				{
+					countWhite++;
+				}
+			}
+
+		}
+		if(countWhite==0 ) {
+			System.out.println("Winner Black");
+
+		}
+		if(countBlack==0 ) {
+			System.out.println("Winner White");
+
+		}
+
 	}
 
-	
-	
-	
+
+
 
 }
