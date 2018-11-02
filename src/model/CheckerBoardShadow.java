@@ -1,17 +1,11 @@
 package model;
-import javax.swing.*;
-import javax.swing.border.LineBorder;
-import org.junit.runners.Parameterized.Parameter;
+import java.util.List;
+
+import javax.swing.JOptionPane;
 
 import controller.Controller;
-import model.CheckerBoardShadow.piecesType;
-import model.CheckerBoardShadow.playerName;
 
-import java.awt.*;
-import java.util.List;
 import java.util.*;
-//import controller.Controller;
-import view.DamaBox;
 import view.Pair;
 
 public class CheckerBoardShadow {
@@ -22,7 +16,7 @@ public class CheckerBoardShadow {
 	 * 
 	 *
 	 */
-	public enum playerName {
+	public  enum playerName {
 		playerWhite , playerBlack
 	}
 	public enum piecesType {
@@ -33,18 +27,20 @@ public class CheckerBoardShadow {
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 	private playerName actualPlayer=playerName.playerWhite;
-    private Controller controller;
     private int turn=-1;
     private int eatPieceX=-1;
     private int eatPieceY=-1;
     private int setDamaX=-1;
     private int setDamaY=-1;
-   // private pieces
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
+	private Controller controller;
+	private Pair<Integer, Integer> mustEatPice;
+	private int countEat=0;
 	
-	public CheckerBoardShadow() {
+	public CheckerBoardShadow(Controller cont) {
 
+		this.controller=cont;
 		this.checkerBoard= new ArrayList<>();
 
 		for (int r=0; r<DIMENSION; r++){
@@ -72,6 +68,11 @@ public class CheckerBoardShadow {
 		}
 	
 		for (int r=0; r<DIMENSION; r++){	System.out.println(this.checkerBoard.get(r));	}
+	}
+
+	
+	public Pair<Integer, Integer> getMustEatPice(){
+		return this.mustEatPice;
 	}
 
 	/**
@@ -132,12 +133,8 @@ public class CheckerBoardShadow {
 		boolean canEat=false;
 
 		for(int i=0; i<this.availableRedPath.size();i++) {// mi serve a stabilire quale delle due vie ho scelto nel caso i scelta multipla
-			
-			
-			
-			
-			
-			//System.out.println("X Dama:"+this.setDamaX);
+		
+		    //System.out.println("X Dama:"+this.setDamaX);
 			//System.out.println("Y Dama:"+this.setDamaY);
 			//se la riga di dove voglio settare la dama è 0 o7 è dama sicuramente NON é VERO DA PROBLEMI SE IO VOGLIO SPOSTARE LA DAMA IN RIGA 0
 			if((((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
@@ -147,7 +144,7 @@ public class CheckerBoardShadow {
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)//sto mangiando e setto dama
 				{
 					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);//azzero il pezzo inmezzo
-//quando la dama deve mangiare un pezzo on aggiorna le coordinte setDamax setDamaY
+					//quando la dama deve mangiare un pezzo on aggiorna le coordinte setDamax setDamaY
 					//controllo se la dama nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
 				//	System.out.println("X:"+x );
 				//	System.out.println("Y:"+y );
@@ -219,19 +216,33 @@ System.out.println("ho solo mosso la dama di un posto");
 					if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
 					{
 						this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
-						//quiii
-					// canEat=	this.controller.canIEatAgain(x, y, actualPlayer);
+						
+					    canEat=	this.controller.canIEatAgain(x, y, actualPlayer);//TODO faccio questa cosa anche per le dame
 						System.out.println("actualPlayeooor: "+this.actualPlayer);
 						System.out.println("canEat: "+canEat);
+						
+						this.countEat++;//ho mangiato e lo incremento
+						
+						if (canEat && this.countEat<3) {
+							this.mustEatPice=new Pair<Integer, Integer>(x, y);
+						}else {
+							if(t==piecesType.BP || t==piecesType.BD /*&& canEat==false*/) {
+								this.actualPlayer=playerName.playerWhite;
+							}else if(t==piecesType.WP || t==piecesType.WD /*&& canEat==false*/) {
+								this.actualPlayer=playerName.playerBlack;
+							}
+							this.mustEatPice=null;
+							this.countEat=0;
+						}
 
-						// TODO controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
+						
 
 
 					}else {//non sto mangiando quindi st
-
-						if(t==piecesType.BP || t==piecesType.BD && canEat==false) {
+						this.countEat=0;//TODO ma mettere in utti i punti in cui non mangio
+						if(t==piecesType.BP || t==piecesType.BD /*&& canEat==false*/) {
 							this.actualPlayer=playerName.playerWhite;
-						}else if(t==piecesType.WP || t==piecesType.WD && canEat==false) {
+						}else if(t==piecesType.WP || t==piecesType.WD /*&& canEat==false*/) {
 							this.actualPlayer=playerName.playerBlack;
 						}
 					}
@@ -254,13 +265,15 @@ System.out.println("ho solo mosso la dama di un posto");
 	//	System.out.println("Y DamaBefore:"+this.setDamaY);
 	}	
 		
-	//////////////////////////////////////////////////////////////////////////////////////////////	
+
 	//stabilisce il turno del giocatore
 	public int getPlayerTurn(piecesType t) {
-		int turn=0;
+		
 		if(piecesType.WP==t && this.turn==-1) {
 			turn++;
 		}
+
+  System.out.println("turnooooo"+turn);
 		
 		return turn;
 		
@@ -287,18 +300,17 @@ System.out.println("ho solo mosso la dama di un posto");
 			}
 
 		}
-		if(countWhite==0 ) {
-			System.out.println("Winner Black");
-
+		if(countWhite==0 )
+		{
+			JOptionPane.showMessageDialog(null, "Winner Black");
+			System.exit(0);
 		}
-		if(countBlack==0 ) {
-			System.out.println("Winner White");
-
+		if(countBlack==0 )
+		{
+			JOptionPane.showMessageDialog(null, "Winner White");
+			System.exit(0);
 		}
 
 	}
-
-
-
 
 }

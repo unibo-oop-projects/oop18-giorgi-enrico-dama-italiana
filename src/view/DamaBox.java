@@ -24,16 +24,16 @@ public class DamaBox extends JButton {
 
 		if(type==piecesType.WP)
 		{
-			resize("src/img/whitePiece.png");
+			resize("res/img/whitePiece.png");
 		}
 		else if(type==piecesType.BP){
-			resize("src/img/blackPiece.png");	
+			resize("res/img/blackPiece.png");	
 		}
 		else if(type==piecesType.WD){
-			resize("src/img/whiteDama.png");	
+			resize("res/img/whiteDama.png");	
 		}
 		else if(type==piecesType.BD){
-			resize("src/img/blackDama.png");
+			resize("res/img/blackDama.png");
 		}else {
 			this.setIcon(null);
 		}

@@ -4,21 +4,16 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 
 import controller.Controller;
-import model.CheckerBoardShadow;
-
 import java.util.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
-import java.awt.image.BufferedImage;
-import java.io.*;
-
 import model.CheckerBoardShadow.piecesType;
 
 public class CheckerBoard extends JFrame {
 	private static final long serialVersionUID = -6218820567019985015L;
 	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
 	private final Map<Pair<Integer,Integer>,DamaBox> pos = new HashMap<>();
-	private CheckerBoardShadow checkerBoardShadow;
+
 
 
 	//Draw checkerboard background Black&White
