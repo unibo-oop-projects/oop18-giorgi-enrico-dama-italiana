@@ -35,7 +35,7 @@ public class CheckerBoardShadow {
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
 	private Controller controller;
-	private Pair<Integer, Integer> mustEatPice;
+	private Pair<Integer, Integer> mustEatPiece;
 	private int countEat=0;
 	
 	public CheckerBoardShadow(Controller cont) {
@@ -71,8 +71,8 @@ public class CheckerBoardShadow {
 	}
 
 	
-	public Pair<Integer, Integer> getMustEatPice(){
-		return this.mustEatPice;
+	public Pair<Integer, Integer> getMustEatPiece(){
+		return this.mustEatPiece;
 	}
 
 	/**
@@ -176,6 +176,24 @@ public class CheckerBoardShadow {
 						System.out.println("actualPlayer4: "+this.actualPlayer);
 					
 					}
+				    canEat=	this.controller.canIEatAgain(setDamaX, setDamaY, actualPlayer);//TODO faccio questa cosa anche per le dame
+					this.countEat++;//ho mangiato e lo incremento
+					
+					if (canEat && this.countEat<3) {
+						this.mustEatPiece=new Pair<Integer, Integer>(setDamaX, setDamaY);
+						this.controller.click(mustEatPiece);
+						//this.controller.availableRedChoices(this.getType(setDamaX, setDamaX), this.mustEatPiece);
+					}else {
+						if(t==piecesType.BP || t==piecesType.BD ) {
+							this.actualPlayer=playerName.playerWhite;
+						}else if(t==piecesType.WP || t==piecesType.WD) {
+							this.actualPlayer=playerName.playerBlack;
+						}
+						this.mustEatPiece=null;
+						this.countEat=0;
+					}
+
+					
 					//canEat=	this.controller.canIEatAgain(actualPlayer,this.setDamaX,this.setDamaY);
 					// TODO controllo se la pedina nella nuova posizione può ancora mangiare, se si non cambio il turno, se no cambio il turno
 					
@@ -187,23 +205,24 @@ public class CheckerBoardShadow {
 					{
 						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerBlack;
-						
+
 					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 					{
 						this.checkerBoard.get(x).set(y,piecesType.BD);
 						this.actualPlayer=playerName.playerWhite;
-						
+
 					}else if(t==piecesType.WD) {
 
 						this.checkerBoard.get(x).set(y,t);
 						this.actualPlayer=playerName.playerBlack;
-						
+
 					}else if(t==piecesType.BD) {
 						this.checkerBoard.get(x).set(y,t);
 						this.actualPlayer=playerName.playerWhite;
-						
+
 					}
-System.out.println("ho solo mosso la dama di un posto");
+					System.out.println("ho solo mosso la dama di un posto");
+					this.countEat=0;
 				}
 				//this.setDamaX=-1;
 				//this.setDamaY=-1;
@@ -216,33 +235,37 @@ System.out.println("ho solo mosso la dama di un posto");
 					if(this.eatPieceX != -1 && this.eatPieceY != -1)//se sta mangiando
 					{
 						this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
-						
-					    canEat=	this.controller.canIEatAgain(x, y, actualPlayer);//TODO faccio questa cosa anche per le dame
 						System.out.println("actualPlayeooor: "+this.actualPlayer);
-						System.out.println("canEat: "+canEat);
-						
+					    canEat=	this.controller.canIEatAgain(x, y, actualPlayer);//TODO faccio questa cosa anche per le dame
 						this.countEat++;//ho mangiato e lo incremento
-						
+						System.out.println("canEat:"+canEat);
+						System.out.println("countEat:"+countEat);
+						System.out.println("mustEatPiece:"+mustEatPiece);
 						if (canEat && this.countEat<3) {
-							this.mustEatPice=new Pair<Integer, Integer>(x, y);
+							this.mustEatPiece=new Pair<Integer, Integer>(this.availableRedPath.get(i).getX(), this.availableRedPath.get(i).getY());
+							//this.mustEatPiece=new Pair<Integer, Integer>(x, y);
+							System.out.println("COORDINATA X:"+this.availableRedPath.get(i).getX());
+							System.out.println("COORDINATAY:"+this.availableRedPath.get(i).getY());
+							/*System.out.println("mustEatPiece:"+mustEatPiece);*/
+							//this.controller.availableRedChoices(this.getType(this.mustEatPiece.getX(), this.mustEatPiece.getY()), this.mustEatPiece);
+							//this.controller.click(mustEatPiece);
 						}else {
-							if(t==piecesType.BP || t==piecesType.BD /*&& canEat==false*/) {
+							System.out.println("NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
+							if(t==piecesType.BP || t==piecesType.BD ) {
 								this.actualPlayer=playerName.playerWhite;
-							}else if(t==piecesType.WP || t==piecesType.WD /*&& canEat==false*/) {
+							}else if(t==piecesType.WP || t==piecesType.WD) {
 								this.actualPlayer=playerName.playerBlack;
 							}
-							this.mustEatPice=null;
+							this.mustEatPiece=null;
 							this.countEat=0;
 						}
 
-						
-
-
+				
 					}else {//non sto mangiando quindi st
 						this.countEat=0;//TODO ma mettere in utti i punti in cui non mangio
-						if(t==piecesType.BP || t==piecesType.BD /*&& canEat==false*/) {
+						if(t==piecesType.BP || t==piecesType.BD ) {
 							this.actualPlayer=playerName.playerWhite;
-						}else if(t==piecesType.WP || t==piecesType.WD /*&& canEat==false*/) {
+						}else if(t==piecesType.WP || t==piecesType.WD ) {
 							this.actualPlayer=playerName.playerBlack;
 						}
 					}
@@ -273,7 +296,7 @@ System.out.println("ho solo mosso la dama di un posto");
 			turn++;
 		}
 
-  System.out.println("turnooooo"+turn);
+  //System.out.println("turnooooo"+turn);
 		
 		return turn;
 		

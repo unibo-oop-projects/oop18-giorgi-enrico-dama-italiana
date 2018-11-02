@@ -16,6 +16,7 @@ public class Controller {
 	private int turn;
 	private CheckerBoard checkerBoard;
 	private CheckerBoardShadow checkerBoardShadow;
+	List<Pair<Integer,Integer>> piecesIcanEat = new ArrayList<Pair<Integer,Integer>>();
 	//private playerName player;
 
 	public void startGame() {
@@ -69,7 +70,9 @@ public class Controller {
 		updateCheckerBoard();//aggiorniamo la vista
 	}
 	
-	 public boolean canIEatAgain( int x, int y, playerName color) 	
+	
+	
+	public boolean canIEatAgain( int x, int y, playerName color) 	
 	 {
 		 
 		Boolean eatAgain=false;
@@ -81,13 +84,13 @@ public class Controller {
 						if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y-2));
 							eatAgain=true;
 						}
 						if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y+2));
 							eatAgain=true;
 
 						}
@@ -95,14 +98,14 @@ public class Controller {
 								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 	                    {
                             
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y+2));
 							eatAgain=true;
 
 	                    }
 						if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
 								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y-2));
 							eatAgain=true;
 	                    }
 					} else if(color==playerName.playerWhite && this.checkerBoardShadow.getType(x, y)==piecesType.WD) 
@@ -111,26 +114,26 @@ public class Controller {
 						if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
 								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y-2));
 							eatAgain=true;
 						}
 						if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
 								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y+2));
 							eatAgain=true;
 						}
 						if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 	                    {
 
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y+2));
 							eatAgain=true;
 	                    }
 						if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
 								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 						{
-							//roster.add(new Pair<Integer, Integer>(x, y));
+							this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y-2));
 							eatAgain=true;
 	                    }
 						
@@ -143,7 +146,7 @@ public class Controller {
 							if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 									|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 							{
-								//roster.add(new Pair<Integer, Integer>(x, y));
+								this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y-2));
 								eatAgain=true;
 
 							}
@@ -153,7 +156,7 @@ public class Controller {
 							if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 									|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 							{
-								//roster.add(new Pair<Integer, Integer>(x, y));
+								this.piecesIcanEat.add(new Pair<Integer, Integer>(x+2, y+2));
 								eatAgain=true;
 
 							}
@@ -164,7 +167,7 @@ public class Controller {
 									|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 							{
 
-								//roster.add(new Pair<Integer, Integer>(x, y));
+								this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y-2));
 								eatAgain=true;
 
 							}
@@ -176,7 +179,7 @@ public class Controller {
 									|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 		                    {
 
-								//roster.add(new Pair<Integer, Integer>(x, y));
+								this.piecesIcanEat.add(new Pair<Integer, Integer>(x-2, y+2));
 								eatAgain=true;
 
 		                    }
@@ -308,50 +311,7 @@ public class Controller {
 
 	}
      
-	/*		      if (((this.checkerBoardShadow.getType(x, y)==piecesType.BD || this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack) 
-			    		  ||(this.checkerBoardShadow.getType(x, y)==piecesType.WD && color==playerName.playerWhite))
-				{
-					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
-							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
-					{
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-					}
-				}
-				if (((this.checkerBoardShadow.getType(x, y)==piecesType.BD || this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack) 
-						||(this.checkerBoardShadow.getType(x, y)==piecesType.WD && color==playerName.playerWhite))
-				{
-					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
-							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-					{
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-					}
-				}
-				if (((this.checkerBoardShadow.getType(x, y)==piecesType.WD || this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
-						||(this.checkerBoardShadow.getType(x, y)==piecesType.BD && color==playerName.playerBlack))
-				{
-					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
-							|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
-                    {
-
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-                    }
-				}
-				if (((this.checkerBoardShadow.getType(x, y)==piecesType.WD || this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
-						||(this.checkerBoardShadow.getType(x, y)==piecesType.BD && color==playerName.playerBlack))
-				{
-					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
-							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-					{
-
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-					}
-				}
- */
-	//turniiii
+	
 	/**
 	 * 
 	 * @param t enum, specifies the pieces if BlackDama, WhitePiece, Empty etc..
@@ -368,29 +328,19 @@ public class Controller {
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 
-
-		/*playerName color;
-
-		if (t==piecesType.WD || t==piecesType.WP)
-		{
-			color=player.playerWhite;
-
-		}else if (t==piecesType.BD || t==piecesType.BP)
-		{
-
-			color=player.playerBlack;
-
-		}*/
   //se ho qualcosa da mangiare e le coordinate del pezzo che vorrei nuovere non sono quelle del pezzo che deve mangiare, allora do errore e non continuo
-		if (this.checkerBoardShadow.getMustEatPice()!=null && this.checkerBoardShadow.getMustEatPice()!=ev)
+		if (this.checkerBoardShadow.getMustEatPiece()!=null && this.checkerBoardShadow.getMustEatPiece()!=ev)
 		{
-			System.err.println("devi mangiare");
-			return p;
+			//System.err.println("devi mangiare1");
+		for(int i=0; i<this.piecesIcanEat.size();i++) {
+		   System.out.println("piecesIcanEat:"+this.piecesIcanEat.get(i));
+		}
+			return this.piecesIcanEat;
 		}
 		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
 				!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
 		{
-			System.err.println("devi mangiare");
+			System.err.println("devi mangiare2");
 			return p;
 		}
         /*if(this.canIEatAgain(x, y, color)) {
