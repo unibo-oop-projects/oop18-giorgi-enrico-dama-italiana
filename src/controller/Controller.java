@@ -1,14 +1,9 @@
 package controller;
 
 import view.CheckerBoard;
-import view.DamaBox;
 import view.Pair;
-import java.awt.Color;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import javax.swing.border.LineBorder;
-
 import model.CheckerBoardShadow;
 import model.CheckerBoardShadow.piecesType;
 import model.CheckerBoardShadow.playerName;
@@ -21,11 +16,11 @@ public class Controller {
 	private int turn;
 	private CheckerBoard checkerBoard;
 	private CheckerBoardShadow checkerBoardShadow;
-	private playerName playerName;
+	//private playerName player;
 
 	public void startGame() {
 		this.checkerBoard = new CheckerBoard(8,8, this);//this è il controller
-		this.checkerBoardShadow = new CheckerBoardShadow();
+		this.checkerBoardShadow = new CheckerBoardShadow(this);
 		updateCheckerBoard();
 
 	}
@@ -74,7 +69,7 @@ public class Controller {
 		updateCheckerBoard();//aggiorniamo la vista
 	}
 	
-	 public boolean canIEatAgain( int x, int y, playerName color)
+	 public boolean canIEatAgain( int x, int y, playerName color) 	
 	 {
 		 
 		Boolean eatAgain=false;
@@ -200,9 +195,9 @@ public class Controller {
 	private List<Pair<Integer,Integer>> getPiecesPriorityToEat(playerName color)
 	{
 		List<Pair<Integer,Integer>> roster = new ArrayList<Pair<Integer,Integer>>();
-		for (int x=0; x<this.checkerBoardShadow.DIMENSION; x++)
+		for (int x=0; x<CheckerBoardShadow.DIMENSION; x++)
 		{
-			for (int y=0;y<this.checkerBoardShadow.DIMENSION; y++)
+			for (int y=0;y<CheckerBoardShadow.DIMENSION; y++)
 			
 				 
 				if (color==playerName.playerBlack && this.checkerBoardShadow.getType(x, y)==piecesType.BD) 
@@ -374,20 +369,26 @@ public class Controller {
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 
 
-		playerName color;
+		/*playerName color;
 
 		if (t==piecesType.WD || t==piecesType.WP)
 		{
-			color=playerName.playerWhite;
+			color=player.playerWhite;
 
 		}else if (t==piecesType.BD || t==piecesType.BP)
 		{
 
-			color=playerName.playerBlack;
+			color=player.playerBlack;
 
+		}*/
+  //se ho qualcosa da mangiare e le coordinate del pezzo che vorrei nuovere non sono quelle del pezzo che deve mangiare, allora do errore e non continuo
+		if (this.checkerBoardShadow.getMustEatPice()!=null && this.checkerBoardShadow.getMustEatPice()!=ev)
+		{
+			System.err.println("devi mangiare");
+			return p;
 		}
-  //se non e vero  che  è vuoto,
-		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && !getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
+		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
+				!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
 		{
 			System.err.println("devi mangiare");
 			return p;
@@ -400,7 +401,7 @@ public class Controller {
 		} else {
 
 
-			if(this.checkerBoardShadow.getPlayerColor()==this.playerName.playerBlack) 
+			if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 			{	
 				if(t==piecesType.BP) {
 					if(ev.getX()==6 || ev.getX()==5) 
@@ -455,7 +456,7 @@ public class Controller {
 			else if(t==piecesType.WP) 
 			{
 
-				if(this.checkerBoardShadow.getPlayerColor()==this.playerName.playerWhite) 
+				if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 				{	
 					if(ev.getX()==1 || ev.getX()==2) 
 					{
@@ -530,7 +531,7 @@ public class Controller {
 	//available Dama route Quello che la dama può mangiare e se si può spostare
 	private List<Pair<Integer,Integer>> DamaRoute(piecesType t, Pair<Integer, Integer> ev) {
 		int flagEatBlack=-1;
-		playerName color;
+		//playerName color;
 		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
@@ -551,7 +552,7 @@ public class Controller {
 			System.err.println("devi mangiare");
 			return p;
 		}
-		if(this.checkerBoardShadow.getPlayerColor()==this.playerName.playerBlack) 
+		if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 			{	
 				if(t==piecesType.BD) {	
 					if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
@@ -645,7 +646,7 @@ public class Controller {
 					///////////////////////////////////////////////////////////WhitePiece RoutineDAma
 				}
 			}
-		     if(this.checkerBoardShadow.getPlayerColor()==this.playerName.playerWhite) 
+		     if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 			{	
 				if (t==piecesType.WD) 
 				{
