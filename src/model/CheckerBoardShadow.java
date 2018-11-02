@@ -248,7 +248,7 @@ public class CheckerBoardShadow {
 							System.out.println("COORDINATAY:"+this.availableRedPath.get(i).getY());
 							/*System.out.println("mustEatPiece:"+mustEatPiece);*/
 							//this.controller.availableRedChoices(this.getType(this.mustEatPiece.getX(), this.mustEatPiece.getY()), this.mustEatPiece);
-							//this.controller.click(mustEatPiece);
+							this.controller.click(mustEatPiece);
 						}else {
 							System.out.println("NOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO");
 							if(t==piecesType.BP || t==piecesType.BD ) {
