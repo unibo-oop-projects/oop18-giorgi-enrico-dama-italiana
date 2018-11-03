@@ -1,0 +1,84 @@
+package view;
+
+import javax.swing.*;
+import javax.swing.border.LineBorder;
+import controller.ControllerImpl;
+import model.CheckerBoardShadow.piecesType;
+
+import java.util.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+
+
+public class CheckerBoardImpl extends JFrame implements CheckerBoard 
+{
+	private static final long serialVersionUID = -6218820567019985015L;
+	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
+	private final Map<Pair<Integer,Integer>,DamaBoxImpl> pos = new HashMap<>();
+
+	/**
+	 * Draw CheckerBoard background Black&White
+	 * @param rows of the checkerBoard
+	 * @param cols - column of the checkerBoard
+	 * @param controller - istance of the controller made for communicate the piece selected on the view
+	 */
+	public CheckerBoardImpl(int rows, int cols, ControllerImpl controller)
+	{
+
+		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
+		this.setSize(500, 500);
+		JPanel panel = new JPanel(new GridLayout(rows,cols));
+		this.getContentPane().add(BorderLayout.CENTER,panel);
+
+		ActionListener al = (e)->{
+			final JButton bt = (JButton)e.getSource();
+			final Pair<Integer,Integer> p = buttons.get(bt);
+			controller.click(p);
+
+		};
+
+		for (int r=0; r<rows; r++)
+		{
+			for (int c=0; c<cols; c++)
+			{
+				final DamaBoxImpl jb = new DamaBoxImpl();
+
+				jb.setBackground(Color.white);
+
+
+				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) 
+				{
+					jb.setBackground(Color.gray);
+				}
+
+				jb.addActionListener(al);
+				this.buttons.put(jb,new Pair<>(r,c));
+				this.pos.put(new Pair<>(r,c),jb);
+				panel.add(jb);
+
+			}
+		}
+		this.setVisible(true);
+		setResizable(false);
+	}
+
+
+	public void SetPieces(int x, int y, piecesType pt) 
+	{
+		this.pos.get(new Pair<>(x,y)).SetPiece(pt);
+	}
+
+	public void resetRedBorder() 
+	{
+		for (DamaBoxImpl d : this.pos.values())
+		{
+			d.setBorder(null);
+		}
+	}
+
+	public void setBorder(int x,int y)
+	{ //color,thickness
+		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED,5));
+	}
+
+}
