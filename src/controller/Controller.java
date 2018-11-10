@@ -1,436 +1,66 @@
 package controller;
 
-import view.CheckerBoard;
-import view.DamaBox;
-import view.Pair;
-import java.awt.Color;
-import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import javax.swing.border.LineBorder;
-
-import org.omg.CORBA.ExceptionList;
-
-import model.CheckerBoardShadow;
 import model.CheckerBoardShadow.piecesType;
+import model.CheckerBoardShadow.playerName;
+import view.Pair;
 
-
-
-public class Controller {
-	public static int DIMENSION=8;
-	//private 	List<Pair<Integer,Integer>> p;
+/**
+ * Controller interface
+ */
+public interface Controller {
 	
-	private CheckerBoard checkerBoard;
-	private CheckerBoardShadow checkerBoardShadow;
-	public void startGame() {
-		this.checkerBoard = new CheckerBoard(8,8, this);//this è il controller
-		this.checkerBoardShadow = new CheckerBoardShadow();
-		updateCheckerBoard();
-
-	}
 	/**
-	 * 
-	 * @param ev event, the current piece clicked on the view with Coordinates
+	 * this method contains the logic of the "first click" on current piece, and
+	 * the "second click" for select where the piece had to go between the redPath choices
+	 * @param ev Coordinates x,y of the piece selected
 	 */
-	public void click(Pair<Integer,Integer> ev){
+	void click(Pair<Integer,Integer> ev);
 
-		//aggiorniamo il modello con la logica di business
-		//...
-		int x=ev.getX();
-		int y=ev.getY();
-
-		piecesType t = this.checkerBoardShadow.getType(ev.getX(), ev.getY());
-		int firstTurn= this.checkerBoardShadow.getPlayerTurn(t);
-
-		if(firstTurn!=-1) {
-
-
-			if (t!=piecesType.E)
-			{
-				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
-				// this.firstTurn++;
-			}else 
-			{
-
-				if (this.checkerBoardShadow.isSelected())//logica secondo click
-				{
-					this.checkerBoardShadow.movePiece(x, y );
-					//this.checkerBoardShadow.eatPiece(x,y);
-					this.checkerBoardShadow.unselectItem();//unselect
-					this.checkerBoard.resetRedBorder(); //tolgo le due scelte rosse vecchie
-
-				}else 
-				{
-					System.err.println("select a piece");
-				}
-
-			}
-		}else {
-			System.err.println("white piece first");
-		}
-
-
-		updateCheckerBoard();//aggiorniamo la vista
-	}
-
-
-
-	//turniiii
 	/**
-	 * 
-	 * @param t enum, specifies the pieces if BlackDama, WhitePiece, Empty etc..
-	 * @param ev Coordinates of pieces t
-	 * @return the Red coordinates of the path chosen to move the piece 
+	 * The actual piece can eat again?
+	 * @param x of the piece selected
+	 * @param y of the piece selected
+	 * @param color of the player (playerWhite, playerBlack)
+	 * @return true if i can i eat again with the piece selected
 	 */
-	public List<Pair<Integer,Integer>> availableRedChoices(piecesType t, Pair<Integer,Integer> ev)  {
-		int flagLeftBlack=-1;
-		int flagRightBlack=-1;
-		int flagLeftWhite=-1;
-		int flagRightWhite=-1;
-		this.checkerBoard.resetRedBorder(); 
-		int x=ev.getX();
-		int y=ev.getY();
-		List<Pair<Integer,Integer>> p= new ArrayList<>();
-		if(t==piecesType.WD || t==piecesType.BD) {
-			p.addAll(DamaRoute(t,ev));
-		} else
-		if(t==piecesType.BP) {
-			if(ev.getX()==6) 
-			{
-				p.addAll(this.DamaRoutine( t, ev));
-			
-			}else
-				
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
-					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x+1,y-1);
-				flagLeftBlack++;
-				p.add(new Pair<>(x+2,y-2));
+	boolean canIEatAgain( int x, int y, playerName color);
 
-			} if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
-					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x+1,y+1);
-				p.add(new Pair<>(x+2,y+2));
-				flagRightBlack++;
+	/**
+	 * @param color of the player (playerWhite, playerBlack)
+	 * @return a list with all the positions(x,y) of the pieces
+	 * that can actually eat, based on the color given (playerWhite/playerBlack) 
+	 */
+	List<Pair<Integer,Integer>> getPiecesPriorityToEat(playerName color);
 
-			}else if(ev.getY()!=0 && ev.getX()!=7 && flagRightBlack==-1) 
-			{ //left
-				if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-				{
+	/**
+	 * @param t actual piece type (WD, BD, BP, WP)
+	 * @param ev coordinates of actual piece
+	 * @return a list with all red paths coordinates of actual piece
+	 */
+	List<Pair<Integer,Integer>> availableRedChoices(piecesType t, Pair<Integer,Integer> ev);
 
-					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-					this.checkerBoardShadow.eatPiece(-1,-1);
-					p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
-				}
-			}//destra
-			if(ev.getY()!=7  && ev.getX()!=7 && flagLeftBlack==-1) 
-			{ //right
-				if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-				{ //
-					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-					this.checkerBoardShadow.eatPiece(-1,-1);
-					p.add(new Pair<>(x+1,y+1));
-				}
-			}
-			//////////////////////////////////////////////////////////////////pezzo BIANCOOOOOOOOOOOOOOO
-		} 	
-		else if(t==piecesType.WP) 
-		{
-			if(ev.getX()==1) 
-			{
-				p.addAll(this.DamaRoutine( t, ev));
-			}else if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
-					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x-1,y+1);
-				p.add(new Pair<>(x-2,y+2));
-				flagRightWhite++;
+	/**
+	 * this method deals with the rules of a Dama piece (they can move on every diagonal)
+	 * @param t current Dama
+	 * @param ev coordinates of current Dama
+	 * @return a list of Red Path coordinates where i can move my Dama
+	 */
+	List<Pair<Integer,Integer>> DamaRoute(piecesType t, Pair<Integer, Integer> ev);
 
-			}	if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-					&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) 
-					&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x-1,y-1);
-				p.add(new Pair<>(x-2,y-2));
-				flagLeftWhite++;
+	/**
+	 * this method deal with the logic of change a  normal piece and create a Dama.
+	 * @param t current piece 
+	 * @param ev coordinates of current piece 
+	 * @return a list of red path coordinates where i can set (or not set) the Dama
+	 */
+	List<Pair<Integer,Integer>> createDama(piecesType t, Pair<Integer, Integer> ev);
 
-
-			}else if(ev.getY()!=0 && ev.getX()!=0  && flagRightWhite==-1)
-			{ //left
-				if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
-				{
-					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
-					this.checkerBoardShadow.eatPiece(-1,-1);
-					p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
-
-				}
-			}
-			if(ev.getY()!=7 && ev.getX()!=0  && flagLeftWhite==-1) 
-			{  //right
-				if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
-				{
-					this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-					this.checkerBoardShadow.eatPiece(-1,-1);
-					p.add(new Pair<>(x-1,y+1));
-
-				}
-			}
-		
-		}
-
-  
-
-		for(int i=0;i<p.size();i++) {
-			System.out.println("Controller: "+p.get(i).toString());
-		}
-		return p;
-
-	}
-	
-	////////////////////////////////////////////////////////////////////
-	//crea la Dama
-	private List<Pair<Integer,Integer>> DamaRoutine(piecesType t, Pair<Integer, Integer> ev) {
-		// TODO Auto-generated method stub
-		this.checkerBoard.resetRedBorder(); 
-		int x=ev.getX();
-		int y=ev.getY();
-		List<Pair<Integer,Integer>> p= new ArrayList<>();
-		if(t==piecesType.BP) 
-		{
-
-			if ((ev.getY()!=0 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-				p.add(new Pair<>(x+1,y-1)); 
-				this.checkerBoardShadow.setDama(x+1, y-1);
-
-			}
-			if((ev.getY()!=7)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
-			{				
-				this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-				p.add(new Pair<>(x+1,y+1)); 
-				this.checkerBoardShadow.setDama(x+1, y+1);
-			}
-		}else
-		if(t==piecesType.WP) 
-		{
-
-			if ((ev.getY()!=0 )&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
-				p.add(new Pair<>(x-1,y-1)); 
-				this.checkerBoardShadow.setDama(x-1, y-1);
-
-			}
-			if((ev.getY()!=7)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
-			{				
-				this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-				p.add(new Pair<>(x-1,y+1)); 
-				this.checkerBoardShadow.setDama(x-1, y+1);
-			}
-		}
-		return p;
-	}
-	//////////////////////////////////////////////////////////////////////////////////////////////
-	//available Dama route
-	private List<Pair<Integer,Integer>> DamaRoute(piecesType t, Pair<Integer, Integer> ev) {
-		int flagEatBlack=-1;
-
-		this.checkerBoard.resetRedBorder(); 
-		int x=ev.getX();
-		int y=ev.getY();
-		List<Pair<Integer,Integer>> p= new ArrayList<>();
-		//p.clear();
-		if(t==piecesType.BD) {	
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
-					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x+1,y-1);
-				flagEatBlack++;
-				//System.out.println("flagLeftBlack"+flagLeftBlack);
-				p.add(new Pair<>(x+2,y-2));
-
-			} 
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
-					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x+1,y+1);
-				p.add(new Pair<>(x+2,y+2));
-				flagEatBlack++;
-				//System.out.println("flagRightBlack"+flagRightBlack);
-
-			} 
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-					&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) 
-					&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x-1,y-1);
-				p.add(new Pair<>(x-2,y-2));
-				flagEatBlack++;
-				//System.out.println("flagLeftWhite"+flagLeftWhite);
-
-
-			}
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
-					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x-1,y+1);
-				p.add(new Pair<>(x-2,y+2));
-				flagEatBlack++;
-				//System.out.println("flagRightWhite"+flagRightWhite);
-
-			} 
-			//controllo i diagonali vicini    
-			if(flagEatBlack==-1) 
-			{
-				if(ev.getY()!=7  && ev.getX()!=7) 
-				{ //bottomRight1
-					if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-					{ //
-						this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-						p.add(new Pair<>(x+1,y+1));
-					}
-				}
-
-				if(ev.getY()!=0 && ev.getX()!=7) //pezzo nerooo
-				{ //left
-					if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-					{
-
-						this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-						p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
-					}
-				}
-				if(ev.getY()!=0 && ev.getX()!=0 )
-				{ //topLeft
-					if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
-					{
-						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
-						p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
-
-					}
-				}
-				if(ev.getY()!=7 && ev.getX()!=0) 
-				{  //topRight1
-					if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
-					{
-						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-						p.add(new Pair<>(x-1,y+1));
-
-					}
-				}
-			}
-		///////////////////////////////////////////////////////////WhitePiece RoutineDAma
-		}else if (t==piecesType.WD) {
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
-					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x+1,y-1);
-				flagEatBlack++;
-				//System.out.println("flagLeftBlack"+flagLeftBlack);
-				p.add(new Pair<>(x+2,y-2));
-
-			} 
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
-					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x+1,y+1);
-				p.add(new Pair<>(x+2,y+2));
-				flagEatBlack++;
-				//System.out.println("flagRightBlack"+flagRightBlack);
-
-			} 
-			if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-					&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) 
-					&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
-				this.checkerBoardShadow.eatPiece(x-1,y-1);
-				p.add(new Pair<>(x-2,y-2));
-				flagEatBlack++;
-				//System.out.println("flagLeftWhite"+flagLeftWhite);
-
-
-			}
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
-					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
-			{
-				this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
-				this.checkerBoardShadow.eatPiece(x-1,y+1);
-				p.add(new Pair<>(x-2,y+2));
-				flagEatBlack++;
-				//System.out.println("flagRightWhite"+flagRightWhite);
-
-			} 
-			//controllo i diagonali vicini    
-			if(flagEatBlack==-1) 
-			{
-				if(ev.getY()!=7  && ev.getX()!=7) 
-				{ //bottomRight1
-					if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-					{ //
-						this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-						p.add(new Pair<>(x+1,y+1));
-					}
-				}
-
-				if(ev.getY()!=0 && ev.getX()!=7) //pezzo nerooo
-				{ //left
-					if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-					{
-
-						this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-						p.add(new Pair<>(x+1,y-1)); //dava un errore strano se non sovrascrivo
-					}
-				}
-				if(ev.getY()!=0 && ev.getX()!=0 )
-				{ //topLeft
-					if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
-					{
-						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
-						p.add(new Pair<>(x-1,y-1)); //dava un errore strano se non sovrascrivo
-
-					}
-				}
-				if(ev.getY()!=7 && ev.getX()!=0) 
-				{  //topRight1
-					if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
-					{
-						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
-						p.add(new Pair<>(x-1,y+1));
-
-					}
-				}
-			}
-		
-		}
-		
-		return p;
-	}
-	
-	
 	/**
 	 * Update the checkerBoard with pieces taken from checkerBoardShadow
 	 */
-	private void updateCheckerBoard() {
-		for (int r=0; r<DIMENSION; r++){
-			for (int c=0; c<DIMENSION; c++){
+	void updateCheckerBoard(); 
 
-				this.checkerBoard.SetPieces(r, c, this.checkerBoardShadow.getType(r, c));
 
-			}
-		}
-	}
+
 }
