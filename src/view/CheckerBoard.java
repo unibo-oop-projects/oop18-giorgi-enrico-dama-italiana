@@ -13,7 +13,7 @@ public interface CheckerBoard {
 	 * @param y - column of the checkerBoard
 	 * @param pt - current piece to set on the checkerBoard 
 	 */
-	void SetPieces(int x, int y, piecesType pt);
+	void setPieces(int x, int y, piecesType pt);
 
 	/**
 	 * reset the Red border paths on all the checkerBoard
@@ -27,5 +27,5 @@ public interface CheckerBoard {
 	 */
 	void setBorder(int x,int y);
 
-
+	void close();
 }

@@ -20,9 +20,12 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
 	private ControllerImpl controller;
+	//private PlayDama playDama;
 	private Pair<Integer, Integer> mustEatPiece;
 	private int countEat=0;
-
+	//private int countBlack=12;
+	//private	int countWhite=12;
+	
 	public CheckerBoardShadowImpl(ControllerImpl cont) 
 	{
 
@@ -78,11 +81,14 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 		return this.selectedItem!=null;
 
 	}
-
-	public void unselectItem() 
+	
+	public void unselectItem () 
 	{
 		this.selectedItem=null;
-		this.availableRedPath.clear();
+		if (this.availableRedPath!=null)
+		{
+			this.availableRedPath.clear();
+		}
 		this.eatPieceX=-1;
 		this.eatPieceY=-1;
 
@@ -90,9 +96,6 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 	public List<Pair<Integer, Integer>> RedPathCoordinates(List<Pair<Integer,Integer>> p) 
 	{
 		this.availableRedPath = new ArrayList<>(p);
-		/*	for(int i=0;i<this.availableRedPath.size();i++) {
-			System.out.println("checkerBoardShadow: "+this.availableRedPath.get(i).toString());
-			}*/
 		return this.availableRedPath;
 
 	}
@@ -117,32 +120,43 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					//set type E (empty) on the piece i'm gonna eat
-					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
+					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
+						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //eata
+					}
+					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==2)) {
+						this.checkerBoard.get(x+1).set(y+1,piecesType.E); //eat
+					}
+					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==-2)) {
+						this.checkerBoard.get(x-1).set(y-1,piecesType.E); //eat
+					}
+					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
+						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //eat
+					}
 					
 					if(t==piecesType.WP && this.actualPlayer==playerName.playerWhite) 
 					{
 						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
-						System.out.println("actualPlayer1: "+this.actualPlayer);
+						
 
-					}else if(t==piecesType.BP && this.actualPlayer==playerName.playerBlack) //need to avoid delete on dama on row 0 or row 7
+					}else if(t==piecesType.BP && this.actualPlayer==playerName.playerBlack) 
 					{
 						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
-						System.out.println("actualPlayer2: "+this.actualPlayer);
+						
 
 					}else if(t==piecesType.WD && this.actualPlayer==playerName.playerWhite) 
 					{
 
 						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
-						System.out.println("actualPlayer3: "+this.actualPlayer);
+						
 
 					}else if(t==piecesType.BD && this.actualPlayer==playerName.playerBlack) 
 					{
 						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
-						System.out.println("actualPlayer4: "+this.actualPlayer);
+						
 
 					}
 					canEat=	this.controller.canIEatAgain(setDamaX, setDamaY, actualPlayer);
@@ -170,6 +184,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					{
 						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerBlack;
+						
 
 					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 					{
@@ -187,37 +202,64 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 						this.actualPlayer=playerName.playerWhite;
 
 					}
-					System.out.println("ho solo mosso la dama di un posto");
 					this.countEat=0;
 				}
 
 			}else if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7)))
 			{
-
-				this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
-
+                //i move the piece in the new position by eating
+				//this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
+				this.checkerBoard.get(x).set(y,t);
 				//set the empty type E on the piece i move
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 
 				//if i eat
-				if(this.eatPieceX != -1 && this.eatPieceY != -1)
+				if(this.eatPieceX != -1 && this.eatPieceY != -1) //TODO MUStEAtX
 				{
-					this.checkerBoard.get(this.eatPieceX).set(this.eatPieceY,piecesType.E);
-					System.out.println("actualPlayeooor: "+this.actualPlayer);
+					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
+						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //eat
+					}
+					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==2)) {
+						this.checkerBoard.get(x+1).set(y+1,piecesType.E); //eat
+					}
+					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==-2)) {
+						this.checkerBoard.get(x-1).set(y-1,piecesType.E); //eat
+					}
+					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
+						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //eat
+					}
+					
+					///guardaaaaa
+					Winner();
+				System.out.println("passooooo");
 					canEat=	this.controller.canIEatAgain(x, y, actualPlayer);
 					this.countEat++;
-					System.out.println("canEat:"+canEat);
-					System.out.println("countEat:"+countEat);
-					System.out.println("mustEatPiece:"+mustEatPiece);
+					/* if(t==piecesType.BD || t==piecesType.BP) 
+		                {
+		                	this.countWhite--;
+		                } else if (t==piecesType.WD || t==piecesType.WP) 
+		                {
+		                	this.countBlack--;
+		                } */
 					if (canEat && this.countEat<3) 
 					{
+						 
 						this.mustEatPiece=new Pair<Integer, Integer>(this.availableRedPath.get(i).getX(), this.availableRedPath.get(i).getY());
-						this.controller.click(mustEatPiece);
+						this.controller.click(mustEatPiece); ////////?????
+						/*if(this.actualPlayer==playerName.playerBlack) 
+						{
+							this.countWhite++;
+							
+						}else
+						{
+							this.countBlack++;
+						}*/
 					}else {
 
 						if(t==piecesType.BP || t==piecesType.BD )
 						{
 							this.actualPlayer=playerName.playerWhite;
+							
 						}else if(t==piecesType.WP || t==piecesType.WD) 
 						{
 							this.actualPlayer=playerName.playerBlack;
@@ -240,6 +282,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 			}
 		}
+				
 		Winner();
 	}
 
@@ -271,6 +314,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 	public void Winner() 
 	{
+				
 		int countBlack=0;
 		int countWhite=0;
 
@@ -290,15 +334,32 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 			}
 
 		}
+
+		System.out.println("nero: "+countBlack);
+		System.out.println("bianco:"+countWhite);
 		if(countWhite==0)
 		{
-			JOptionPane.showMessageDialog(null, "Winner Black");
-			System.exit(0);
-		}
+	
+				
+			
+			int reply = JOptionPane.showConfirmDialog(null, "Winner Black, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
+	        if (reply == JOptionPane.YES_OPTION) {
+	        	this.controller.startNewGame();
+	        }
+	        else {
+	           System.exit(0);
+	        }
+			
+					}
 		if(countBlack==0 )
 		{
-			JOptionPane.showMessageDialog(null, "Winner White");
-			System.exit(0);
+			int reply = JOptionPane.showConfirmDialog(null, "Winner White, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
+	        if (reply == JOptionPane.YES_OPTION) {
+	        	this.controller.startNewGame();
+	        }
+	        else {
+	           System.exit(0);
+	        }
 		}
 
 	}

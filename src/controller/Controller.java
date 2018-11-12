@@ -46,7 +46,7 @@ public interface Controller {
 	 * @param ev coordinates of current Dama
 	 * @return a list of Red Path coordinates where i can move my Dama
 	 */
-	List<Pair<Integer,Integer>> DamaRoute(piecesType t, Pair<Integer, Integer> ev);
+	List<Pair<Integer,Integer>> damaRoute(piecesType t, Pair<Integer, Integer> ev);
 
 	/**
 	 * this method deal with the logic of change a  normal piece and create a Dama.
@@ -60,6 +60,9 @@ public interface Controller {
 	 * Update the checkerBoard with pieces taken from checkerBoardShadow
 	 */
 	void updateCheckerBoard(); 
+	
+	void startNewGame();
+
 
 
 

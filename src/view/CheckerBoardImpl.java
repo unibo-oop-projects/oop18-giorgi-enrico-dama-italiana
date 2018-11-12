@@ -63,7 +63,7 @@ public class CheckerBoardImpl extends JFrame implements CheckerBoard
 	}
 
 
-	public void SetPieces(int x, int y, piecesType pt) 
+	public void setPieces(int x, int y, piecesType pt) 
 	{
 		this.pos.get(new Pair<>(x,y)).SetPiece(pt);
 	}
@@ -79,6 +79,13 @@ public class CheckerBoardImpl extends JFrame implements CheckerBoard
 	public void setBorder(int x,int y)
 	{ //color,thickness
 		this.pos.get(new Pair<>(x,y)).setBorder(new LineBorder(Color.RED,5));
+	}
+
+
+	@Override
+	public void close() {
+		this.setVisible(false);
+		this.dispose();
 	}
 
 }
