@@ -4,6 +4,9 @@ import view.CheckerBoardImpl;
 import view.Pair;
 import java.util.ArrayList;
 import java.util.List;
+
+import javax.swing.JOptionPane;
+
 import model.CheckerBoardShadow.piecesType;
 import model.CheckerBoardShadow.playerName;
 import model.CheckerBoardShadowImpl;
@@ -13,24 +16,23 @@ public class ControllerImpl implements Controller
 {
 	public static int DIMENSION=8;
 	private int turn;
-	private CheckerBoardImpl checkerBoardImpl;
-	private CheckerBoardShadowImpl checkerBoardShadowImpl;
+	private CheckerBoardImpl checkerBoard;
+	private CheckerBoardShadowImpl checkerBoardShadow;
 	List<Pair<Integer,Integer>> piecesIcanEatList = new ArrayList<>();
 	
 	public void startGame()
 	{
-		this.checkerBoardImpl = new CheckerBoardImpl(8,8, this);//this is the controller
-		this.checkerBoardShadowImpl = new CheckerBoardShadowImpl(this);
+		this.checkerBoard = new CheckerBoardImpl(8,8, this);//this is the controller
+		this.checkerBoardShadow = new CheckerBoardShadowImpl(this);
 		updateCheckerBoard();
 
 	}
 	
-
 	public void startNewGame()
 	{
-		if (this.checkerBoardImpl!=null)
+		if (this.checkerBoard!=null)
 		{
-			this.checkerBoardImpl.close();
+			this.checkerBoard.close();
 			
 		}
 		startGame();
@@ -40,13 +42,13 @@ public class ControllerImpl implements Controller
 	 * 
 	 * @param ev event, the current piece clicked on the view with Coordinates
 	 */
-	public void click(Pair<Integer,Integer> ev)  //aggiuntoooooooooooooooooooooo
+	public void click(Pair<Integer,Integer> ev)  
 	{
 		int x=ev.getX();
 		int y=ev.getY();
 
-		piecesType t = this.checkerBoardShadowImpl.getType(ev.getX(), ev.getY());
-		this.turn= this.checkerBoardShadowImpl.getPlayerTurn(t);
+		piecesType t = this.checkerBoardShadow.getType(ev.getX(), ev.getY());
+		this.turn= this.checkerBoardShadow.getPlayerTurn(t);
 
 		if(turn!=-1) 
 		{
@@ -54,26 +56,26 @@ public class ControllerImpl implements Controller
 
 			if (t!=piecesType.E)
 			{
-				this.checkerBoardShadowImpl.selectItem(x, y, this.checkerBoardShadowImpl.RedPathCoordinates(this.availableRedChoices(t, ev)));
+				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
 				
 			}else 
 			{
 
-				if (this.checkerBoardShadowImpl.isSelected())//second click logic
+				if (this.checkerBoardShadow.isSelected())//second click logic
 				{
-					this.checkerBoardShadowImpl.movePiece(x, y );
-					this.checkerBoardShadowImpl.unselectItem();//unselect the piece /// null pointer excepetion inoltre devo cambiare i nomi?
-					this.checkerBoardImpl.resetRedBorder(); 
+					this.checkerBoardShadow.movePiece(x, y );
+					this.checkerBoardShadow.unselectItem();//unselect the piece 
+					this.checkerBoard.resetRedBorder(); 
 
 				}else 
 				{
-					System.err.println("select a piece");
+					JOptionPane.showMessageDialog(null, "Select a piece");
 				}
 
 			}
 		}else 
 		{
-			System.err.println("white piece first");
+			JOptionPane.showMessageDialog(null, "White Player first");
 		}
 
 		updateCheckerBoard();
@@ -85,62 +87,62 @@ public class ControllerImpl implements Controller
 	{
 		Boolean eatAgain=false;
 
-		if (color==playerName.playerBlack && this.checkerBoardShadowImpl.getType(x, y)==piecesType.BD) 
+		if (color==playerName.playerBlack && this.checkerBoardShadow.getType(x, y)==piecesType.BD) 
 
 		{
-			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WP
-					|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
+					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
 
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
 				eatAgain=true;
 
 			}
-			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WP
-					|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
+					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
 				eatAgain=true;
 			}
-			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-					|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
 				eatAgain=true;
 			}
-			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-					|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
 				eatAgain=true;
 
 			}
 			
-		} else if(color==playerName.playerWhite && this.checkerBoardShadowImpl.getType(x, y)==piecesType.WD) 
+		} else if(color==playerName.playerWhite && this.checkerBoardShadow.getType(x, y)==piecesType.WD) 
 		{
 
 		
-			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-					|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
 
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
 				eatAgain=true;
 			}
-			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP
-					|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
 				eatAgain=true;
 			}
-			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BP 
-					|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
+					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
 				eatAgain=true;
 			}
-			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BP 
-					|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
+					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
 				eatAgain=true;
@@ -149,30 +151,30 @@ public class ControllerImpl implements Controller
 
 		//2nd part normal pieces that aren't Dama
 		else {
-			if ((this.checkerBoardShadowImpl.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
+			if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 			{
-				if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+				if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 				{
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
 					eatAgain=true;
 
 				}
 			}
-			if ((this.checkerBoardShadowImpl.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
+			if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 			{
-				if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+				if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 				{
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
 					eatAgain=true;
 
 				}
 			}
-			if((this.checkerBoardShadowImpl.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
+			if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 			{
-				if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP
-						|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+				if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+						|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 				{
 
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
@@ -181,10 +183,10 @@ public class ControllerImpl implements Controller
 				}
 			}
 
-			if((this.checkerBoardShadowImpl.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
+			if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 			{
-				if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-						|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+				if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 				{
 
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
@@ -208,57 +210,57 @@ public class ControllerImpl implements Controller
 			for (int y=0;y<CheckerBoardShadowImpl.DIMENSION; y++)
 
 
-				if (color==playerName.playerBlack && this.checkerBoardShadowImpl.getType(x, y)==piecesType.BD) 
+				if (color==playerName.playerBlack && this.checkerBoardShadow.getType(x, y)==piecesType.BD) 
 
 				{
-					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-							|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-							|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WP
-							|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
+							|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 					{
 
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WP
-							|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
+							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 					}
-				} else if(color==playerName.playerWhite && this.checkerBoardShadowImpl.getType(x, y)==piecesType.WD) 
+				} else if(color==playerName.playerWhite && this.checkerBoardShadow.getType(x, y)==piecesType.WD) 
 				{
 
-					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BP 
-							|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
+							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BP 
-							|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
+							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-							|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+							|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 					{
 
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP
-							|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
 					}
@@ -267,28 +269,28 @@ public class ControllerImpl implements Controller
 
 			//2nd part normal pieces that aren't Dama
 				else {
-					if ((this.checkerBoardShadowImpl.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
+					if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 					{
-						if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-								|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+						if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
 							roster.add(new Pair<Integer, Integer>(x, y));
 
 						}
 					}
-					if ((this.checkerBoardShadowImpl.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
+					if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 					{
-						if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-								|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+						if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
 							roster.add(new Pair<Integer, Integer>(x, y));
 
 						}
 					}
-					if((this.checkerBoardShadowImpl.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
+					if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 					{
-						if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP
-								|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+						if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 						{
 
 							roster.add(new Pair<Integer, Integer>(x, y));
@@ -296,10 +298,10 @@ public class ControllerImpl implements Controller
 						}
 					}
 
-					if((this.checkerBoardShadowImpl.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
+					if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 					{
-						if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-								|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+						if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 						{
 
 							roster.add(new Pair<Integer, Integer>(x, y));
@@ -319,21 +321,21 @@ public class ControllerImpl implements Controller
 
 		int flagBlack=-1;
 		int flagWhite=-1;
-		this.checkerBoardImpl.resetRedBorder(); 
+		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 
-		if (this.checkerBoardShadowImpl.getMustEatPiece()!=null && this.checkerBoardShadowImpl.getMustEatPiece()!=ev)
+		if (this.checkerBoardShadow.getMustEatPiece()!=null && this.checkerBoardShadow.getMustEatPiece()!=ev)
 		{
 			
-			System.err.println("devi mangiare1");
+			JOptionPane.showMessageDialog(null, "You had to eat");
 			p.addAll(piecesIcanEatList);
 		}
-		if (!getPiecesPriorityToEat(this.checkerBoardShadowImpl.getPlayerColor()).isEmpty() && 
-				!getPiecesPriorityToEat(this.checkerBoardShadowImpl.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
+		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
+				!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
 		{
-			System.err.println("devi mangiare2");
+			JOptionPane.showMessageDialog(null, "You had to eat");
 			return p;
 		}
 		
@@ -342,7 +344,7 @@ public class ControllerImpl implements Controller
 		} else {
 
 
-			if(this.checkerBoardShadowImpl.getPlayerColor()==playerName.playerBlack) 
+			if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 			{	
 				if(t==piecesType.BP) {
 					if(ev.getX()==6 || ev.getX()==5) 
@@ -350,19 +352,19 @@ public class ControllerImpl implements Controller
 						p.addAll(this.createDama( t, ev));
 
 					} else {
-						if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-								|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+						if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()-2);
-							this.checkerBoardShadowImpl.getEatPiece(x+1,y-1);
+							this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+							this.checkerBoardShadow.getEatPiece(x+1,y-1);
 							flagBlack++;
 							p.add(new Pair<>(x+2,y-2));
 							
-						} if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-								|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+						} if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()+2);
-							this.checkerBoardShadowImpl.getEatPiece(x+1,y+1);
+							this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+							this.checkerBoardShadow.getEatPiece(x+1,y+1);
 							p.add(new Pair<>(x+2,y+2));
 							flagBlack++;
 							
@@ -371,21 +373,21 @@ public class ControllerImpl implements Controller
 						if(flagBlack==-1) {
 							if(ev.getY()!=0 && ev.getX()!=7 && ev.getX()!=6 ) 
 							{ //Bottomleft
-								if (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.E) 
+								if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
 								{
 
-									this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()-1);
-									this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+									this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x+1,y-1)); 
 								}
 							}
 							if(ev.getY()!=7  && ev.getX()!=7 &&  ev.getX()!=6 ) 
 							{ //Bottomright
-								if(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.E ) 
+								if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 								{ //
 
-									this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()+1);
-									this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+									this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x+1,y+1));
 								}
 							}
@@ -396,7 +398,7 @@ public class ControllerImpl implements Controller
 			else if(t==piecesType.WP) 
 			{
 
-				if(this.checkerBoardShadowImpl.getPlayerColor()==playerName.playerWhite) 
+				if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 				{	
 					if(ev.getX()==1 || ev.getX()==2) 
 					{
@@ -405,24 +407,24 @@ public class ControllerImpl implements Controller
 					else {
 
 						if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) &&
-								(this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP 
-								|| this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+								(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP 
+								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 						{
 
-							this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()-2);
-							this.checkerBoardShadowImpl.getEatPiece(x-1,y-1);
+							this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+							this.checkerBoardShadow.getEatPiece(x-1,y-1);
 							p.add(new Pair<>(x-2,y-2));
 							flagWhite++;
 
 
 						}
 						if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) && 
-								(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-								|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+								(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 						{
 
-							this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()+2);
-							this.checkerBoardShadowImpl.getEatPiece(x-1,y+1);
+							this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+							this.checkerBoardShadow.getEatPiece(x-1,y+1);
 							p.add(new Pair<>(x-2,y+2));
 							flagWhite++;
 
@@ -431,22 +433,22 @@ public class ControllerImpl implements Controller
 						{	 
 							if(ev.getY()!=0 && ev.getX()!=0 && ev.getX()!=1 )
 							{ //left
-								if (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.E) 
+								if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 								{
 
-									this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()-1);
-									this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+									this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x-1,y-1)); 
 
 								}
 							}
 							if(ev.getY()!=7 && ev.getX()!=0 &&ev.getX()!=1 ) 
 							{  //right
-								if(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.E)
+								if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
 								{
 
-									this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()+1);
-									this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+									this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x-1,y+1));
 
 								}
@@ -465,61 +467,61 @@ public class ControllerImpl implements Controller
 	public List<Pair<Integer,Integer>> damaRoute(piecesType t, Pair<Integer, Integer> ev)
 	{
 		int flagEatBlack=-1;
-		this.checkerBoardImpl.resetRedBorder(); 
+		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 
-		if (!getPiecesPriorityToEat(this.checkerBoardShadowImpl.getPlayerColor()).isEmpty() && 
-				!getPiecesPriorityToEat(this.checkerBoardShadowImpl.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
+		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
+				!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
 		{
-			System.err.println("devi mangiare");
+			JOptionPane.showMessageDialog(null, "You had to eat2");
 			return p;
 		}
-		if(this.checkerBoardShadowImpl.getPlayerColor()==playerName.playerBlack) 
+		if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 		{	
 			if(t==piecesType.BD) 
 			{	
-				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()-2);
-					this.checkerBoardShadowImpl.getEatPiece(x+1,y-1);
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x+1,y-1);
 					p.add(new Pair<>(x+2,y-2));
-					this.checkerBoardShadowImpl.setDama(x+2, y-2);
+					this.checkerBoardShadow.setDama(x+2, y-2);
 					flagEatBlack++;
 
 				} 
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()+2);
-					this.checkerBoardShadowImpl.getEatPiece(x+1,y+1);
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x+1,y+1);
 					p.add(new Pair<>(x+2,y+2));
 					flagEatBlack++;
-					this.checkerBoardShadowImpl.setDama(x+2, y+2);
+					this.checkerBoardShadow.setDama(x+2, y+2);
 
 				} 
 				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-						&& (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WP || this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.WD) 
-						&& (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+						&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) 
+						&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()-2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y-1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x-1,y-1);
 					p.add(new Pair<>(x-2,y-2));
-					this.checkerBoardShadowImpl.setDama(x-2, y-2);
+					this.checkerBoardShadow.setDama(x-2, y-2);
 					flagEatBlack++;
 
 
 
 				}
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WP
-						|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
+						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()+2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y+1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x-1,y+1);
 					p.add(new Pair<>(x-2,y+2));
-					this.checkerBoardShadowImpl.setDama(x-2, y+2);
+					this.checkerBoardShadow.setDama(x-2, y+2);
 					flagEatBlack++;
 
 
@@ -528,89 +530,89 @@ public class ControllerImpl implements Controller
 				{
 					if(ev.getY()!=7  && ev.getX()!=7) 
 					{ 
-						if(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.E ) 
+						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 						{ 
-							this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()+1);
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
 							p.add(new Pair<>(x+1,y+1));
-							this.checkerBoardShadowImpl.setDama(+1, y+1);
+							this.checkerBoardShadow.setDama(+1, y+1);
 						}
 					}
 
 					if(ev.getY()!=0 && ev.getX()!=7) 
 					{ 
-						if (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.E) 
+						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
 						{
 
-							this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()-1);
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
 							p.add(new Pair<>(x+1,y-1));
-							this.checkerBoardShadowImpl.setDama(x+1, y-1);
+							this.checkerBoardShadow.setDama(x+1, y-1);
 						}
 					}
 					if(ev.getY()!=0 && ev.getX()!=0 )
 					{ 
-						if (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.E) 
+						if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()-1);
+							this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 							p.add(new Pair<>(x-1,y-1));
-							this.checkerBoardShadowImpl.setDama(x-1, y-1);
+							this.checkerBoardShadow.setDama(x-1, y-1);
 
 						}
 					}
 					if(ev.getY()!=7 && ev.getX()!=0) 
 					{  
-						if(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.E)
+						if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()+1);
+							this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 							p.add(new Pair<>(x-1,y+1));
-							this.checkerBoardShadowImpl.setDama(x-2, y+2);
+							this.checkerBoardShadow.setDama(x-2, y+2);
 
 						}
 					}
 				}
 			}
 		}
-		if(this.checkerBoardShadowImpl.getPlayerColor()==playerName.playerWhite) 
+		if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 		{	
 			if (t==piecesType.WD) 
 			{
-				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E))
+				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
+						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()-2);
-					this.checkerBoardShadowImpl.getEatPiece(x+1,y-1);
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x+1,y-1);
 					p.add(new Pair<>(x+2,y-2));
-					this.checkerBoardShadowImpl.setDama(x+2, y-2);
+					this.checkerBoardShadow.setDama(x+2, y-2);
 					flagEatBlack++;
 
 				} 
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BP 
-						|| this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E))
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
+						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()+2);
-					this.checkerBoardShadowImpl.getEatPiece(x+1,y+1);
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x+1,y+1);
 					p.add(new Pair<>(x+2,y+2));
-					this.checkerBoardShadowImpl.setDama(x+2, y+2);
+					this.checkerBoardShadow.setDama(x+2, y+2);
 					flagEatBlack++;
 				}
 
 				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-						&& (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) 
-						&& (this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E))
+						&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) 
+						&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()-2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y-1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x-1,y-1);
 					p.add(new Pair<>(x-2,y-2));
-					this.checkerBoardShadowImpl.setDama(x-2, y-2);
+					this.checkerBoardShadow.setDama(x-2, y-2);
 					flagEatBlack++;
 
 				}
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-						|| this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E))
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()+2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y+1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x-1,y+1);
 					p.add(new Pair<>(x-2,y+2));
-					this.checkerBoardShadowImpl.setDama(x-2, y+2);
+					this.checkerBoardShadow.setDama(x-2, y+2);
 					flagEatBlack++;
 
 				} 
@@ -619,41 +621,41 @@ public class ControllerImpl implements Controller
 				{
 					if(ev.getY()!=7  && ev.getX()!=7) 
 					{ 
-						if(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.E ) 
+						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
 						{ 
-							this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()+1);
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
 							p.add(new Pair<>(x+1,y+1));
-							this.checkerBoardShadowImpl.setDama(x+1, y+1);
+							this.checkerBoardShadow.setDama(x+1, y+1);
 						}
 					}
 
 					if(ev.getY()!=0 && ev.getX()!=7) 
 					{ 
-						if (this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.E) 
+						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
 						{
 
-							this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()-1);
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
 							p.add(new Pair<>(x+1,y-1)); 
-							this.checkerBoardShadowImpl.setDama(x+1, y-1);
+							this.checkerBoardShadow.setDama(x+1, y-1);
 						}
 					}
 					if(ev.getY()!=0 && ev.getX()!=0 )
 					{ 
-						if (this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.E) 
+						if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()-1);
+							this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
 							p.add(new Pair<>(x-1,y-1));
-							this.checkerBoardShadowImpl.setDama(x-1, y-1);
+							this.checkerBoardShadow.setDama(x-1, y-1);
 
 						}
 					}
 					if(ev.getY()!=7 && ev.getX()!=0) 
 					{  
-						if(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.E)
+						if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
 						{
-							this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()+1);
+							this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
 							p.add(new Pair<>(x-1,y+1));
-							this.checkerBoardShadowImpl.setDama(x-1, y+1);
+							this.checkerBoardShadow.setDama(x-1, y+1);
 
 						}
 					}
@@ -668,7 +670,7 @@ public class ControllerImpl implements Controller
 
 	public List<Pair<Integer,Integer>> createDama(piecesType t, Pair<Integer, Integer> ev)
 	{
-		this.checkerBoardImpl.resetRedBorder(); 
+		this.checkerBoard.resetRedBorder(); 
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
@@ -676,56 +678,56 @@ public class ControllerImpl implements Controller
 
 		if(t==piecesType.BP) 
 		{
-			if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==5)&&(this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WP ||
-					(this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.WD)) && this.checkerBoardShadowImpl.getType(x+2, y-2)==piecesType.E)
+			if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP ||
+					(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD)) && this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E)
 			{
-				this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()-2);
-				this.checkerBoardShadowImpl.getEatPiece(x+1,y-1);
+				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+				this.checkerBoardShadow.getEatPiece(x+1,y-1);
 				p.add(new Pair<>(x+2,y-2)); 
 				flag++;
-				this.checkerBoardShadowImpl.setDama(x+2, y-2);
+				this.checkerBoardShadow.setDama(x+2, y-2);
 
 			}
-			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==5)&&((this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WP)||
-					(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.WD)) && this.checkerBoardShadowImpl.getType(x+2, y+2)==piecesType.E)
+			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==5)&&((this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP)||
+					(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)) && this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E)
 			{				
-				this.checkerBoardImpl.setBorder(ev.getX()+2, ev.getY()+2);
-				this.checkerBoardShadowImpl.getEatPiece(x+1,y+1);
+				this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+				this.checkerBoardShadow.getEatPiece(x+1,y+1);
 				p.add(new Pair<>(x+2,y+2)); 
 				flag++;
-				this.checkerBoardShadowImpl.setDama(x+2, y+2);
+				this.checkerBoardShadow.setDama(x+2, y+2);
 			}
 			if(flag==-1)
 			{
-				if ((ev.getY()!=0 && ev.getX()==6 )&&(this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.E))
+				if ((ev.getY()!=0 && ev.getX()==6 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()-1);
-					this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+					this.checkerBoardShadow.getEatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y-1)); 
-					this.checkerBoardShadowImpl.setDama(x+1, y-1);
+					this.checkerBoardShadow.setDama(x+1, y-1);
 
 				}
-				if((ev.getY()!=7 && ev.getX()==6)&&(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.E))
+				if((ev.getY()!=7 && ev.getX()==6)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
 				{				
-					this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()+1);
-					this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+					this.checkerBoardShadow.getEatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y+1)); 
-					this.checkerBoardShadowImpl.setDama(x+1, y+1);
+					this.checkerBoardShadow.setDama(x+1, y+1);
 				}
 				//x=5 and i can move one step, but i can't set the Dama
-				if((ev.getY()!=7 && ev.getX()==5)&&(this.checkerBoardShadowImpl.getType(x+1, y+1)==piecesType.E))
+				if((ev.getY()!=7 && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
 				{				
-					this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()+1);
-					this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+					this.checkerBoardShadow.getEatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y+1)); 
-					this.checkerBoardShadowImpl.setDama(-1, -1);
+					this.checkerBoardShadow.setDama(-1, -1);
 				}
-				if ((ev.getY()!=0 && ev.getX()==5 )&&(this.checkerBoardShadowImpl.getType(x+1, y-1)==piecesType.E))
+				if ((ev.getY()!=0 && ev.getX()==5 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()+1, ev.getY()-1);
-					this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+					this.checkerBoardShadow.getEatPiece(-1,-1);
 					p.add(new Pair<>(x+1,y-1)); 
-					this.checkerBoardShadowImpl.setDama(-1, -1);
+					this.checkerBoardShadow.setDama(-1, -1);
 
 				}
 
@@ -733,58 +735,58 @@ public class ControllerImpl implements Controller
 		}else
 			if(t==piecesType.WP) 
 			{
-				if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==2 )&&(this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BP
-						||this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.BD) && this.checkerBoardShadowImpl.getType(x-2, y-2)==piecesType.E)
+				if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==2 )&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+						||this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E)
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()-2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y-1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x-1,y-1);
 					p.add(new Pair<>(x-2,y-2)); 
 					flag++;
-					this.checkerBoardShadowImpl.setDama(x-2, y-2);
+					this.checkerBoardShadow.setDama(x-2, y-2);
 
 				}
-				if ((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==2)&&(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BP
-						||this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.BD) && this.checkerBoardShadowImpl.getType(x-2, y+2)==piecesType.E)
+				if ((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
+						||this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E)
 				{
-					this.checkerBoardImpl.setBorder(ev.getX()-2, ev.getY()+2);
-					this.checkerBoardShadowImpl.getEatPiece(x-1,y+1);
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x-1,y+1);
 					p.add(new Pair<>(x-2,y+2)); 
 					flag++;
-					this.checkerBoardShadowImpl.setDama(x-2, y+2);
+					this.checkerBoardShadow.setDama(x-2, y+2);
 
 				}
 				if(flag==-1) 
 				{
-					if ((ev.getY()!=0 && ev.getX()==1)&&(this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.E))
+					if ((ev.getY()!=0 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 					{
-						this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()-1);
-						this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+						this.checkerBoardShadow.getEatPiece(-1,-1);
 						p.add(new Pair<>(x-1,y-1)); 
-						this.checkerBoardShadowImpl.setDama(x-1, y-1);
+						this.checkerBoardShadow.setDama(x-1, y-1);
 
 					}
-					if((ev.getY()!=7 && ev.getX()==1)&&(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.E))
+					if((ev.getY()!=7 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 					{				
-						this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()+1);
-						this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+						this.checkerBoardShadow.getEatPiece(-1,-1);
 						p.add(new Pair<>(x-1,y+1)); 
-						this.checkerBoardShadowImpl.setDama(x-1, y+1);
+						this.checkerBoardShadow.setDama(x-1, y+1);
 					}
 
-					if ((ev.getY()!=0 && ev.getX()==2)&&(this.checkerBoardShadowImpl.getType(x-1, y-1)==piecesType.E))
+					if ((ev.getY()!=0 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 					{
-						this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()-1);
-						this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+						this.checkerBoardShadow.getEatPiece(-1,-1);
 						p.add(new Pair<>(x-1,y-1)); 
-						this.checkerBoardShadowImpl.setDama(-1, -1);
+						this.checkerBoardShadow.setDama(-1, -1);
 
 					}
-					if((ev.getY()!=7 && ev.getX()==2)&&(this.checkerBoardShadowImpl.getType(x-1, y+1)==piecesType.E))
+					if((ev.getY()!=7 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 					{				
-						this.checkerBoardImpl.setBorder(ev.getX()-1, ev.getY()+1);
-						this.checkerBoardShadowImpl.getEatPiece(-1,-1);
+						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+						this.checkerBoardShadow.getEatPiece(-1,-1);
 						p.add(new Pair<>(x-1,y+1)); 
-						this.checkerBoardShadowImpl.setDama(-1, -1);
+						this.checkerBoardShadow.setDama(-1, -1);
 					}
 				}
 			}
@@ -793,9 +795,7 @@ public class ControllerImpl implements Controller
 
 
 
-	/**
-	 * Update the checkerBoardImpl with pieces taken from checkerBoardShadowImpl
-	 */
+	
 	public void updateCheckerBoard() 
 	{
 		for (int r=0; r<DIMENSION; r++)
@@ -803,7 +803,7 @@ public class ControllerImpl implements Controller
 			for (int c=0; c<DIMENSION; c++)
 			{
 
-				this.checkerBoardImpl.setPieces(r, c, this.checkerBoardShadowImpl.getType(r, c));
+				this.checkerBoard.setPieces(r, c, this.checkerBoardShadow.getType(r, c));
 
 			}
 		}

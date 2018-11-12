@@ -9,7 +9,15 @@ import view.Pair;
  * Controller interface
  */
 public interface Controller {
-	
+	/**
+	 * this method initializes  the controller, the view, update the checkerBoard
+	 * so the game
+	 */
+	void startGame();
+	/**
+	 * start  a new game  after declaring a winner
+	 */
+	void startNewGame();
 	/**
 	 * this method contains the logic of the "first click" on current piece, and
 	 * the "second click" for select where the piece had to go between the redPath choices
@@ -61,9 +69,5 @@ public interface Controller {
 	 */
 	void updateCheckerBoard(); 
 	
-	void startNewGame();
-
-
-
 
 }

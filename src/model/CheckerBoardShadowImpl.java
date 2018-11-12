@@ -23,7 +23,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 	private Pair<Integer, Integer> mustEatPiece;
 	private int countEat=0;
 
-	
+
 	public CheckerBoardShadowImpl(ControllerImpl cont) 
 	{
 
@@ -35,7 +35,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 			for (int c=0; c<DIMENSION; c++){
 
 				this.checkerBoard.get(r).add(piecesType.E);	
-				
+
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) 
 				{
@@ -78,7 +78,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 		return this.selectedItem!=null;
 
 	}
-	
+
 	public void unselectItem () 
 	{
 		this.selectedItem=null;
@@ -109,7 +109,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 		for(int i=0; i<this.availableRedPath.size();i++)
 		{
-
+          //CASE: i'm eating and becoming a Dama piece
 			if((((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))&& (this.availableRedPath.get(i).getX()==x)&&(this.availableRedPath.get(i).getY()==y))//controllo se arrivo in fondo
 			{
@@ -117,43 +117,45 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 				if(this.eatPieceX != -1 && this.eatPieceY != -1)
 				{
 					//set type E (empty) on the piece i'm gonna eat
+					//from the difference between the position where i'm gonna put the piece and the original one,
+					//i can understand the diagonal where is the piece i'm gonna eat and so, it's position on the checkerBoard
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
-						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //eata
+						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //gonna eat this piece
 					}
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==2)) {
-						this.checkerBoard.get(x+1).set(y+1,piecesType.E); //eat
+						this.checkerBoard.get(x+1).set(y+1,piecesType.E); //gonna eat this piece
 					}
 					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==-2)) {
-						this.checkerBoard.get(x-1).set(y-1,piecesType.E); //eat
+						this.checkerBoard.get(x-1).set(y-1,piecesType.E); //gonna eat this piece
 					}
 					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
-						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //eat
+						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //gonna eat this piece
 					}
-					
+
 					if(t==piecesType.WP && this.actualPlayer==playerName.playerWhite) 
 					{
 						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
-						
+
 
 					}else if(t==piecesType.BP && this.actualPlayer==playerName.playerBlack) 
 					{
 						this.checkerBoard.get(x).set(y,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
-						
+
 
 					}else if(t==piecesType.WD && this.actualPlayer==playerName.playerWhite) 
 					{
 
 						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
-						
+
 
 					}else if(t==piecesType.BD && this.actualPlayer==playerName.playerBlack) 
 					{
 						this.checkerBoard.get(x).set(y,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
-						
+
 
 					}
 					canEat=	this.controller.canIEatAgain(setDamaX, setDamaY, actualPlayer);
@@ -175,13 +177,14 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					}
 
 				} 
+				//CASE: i don't eat but i'm setting DamaPiece
 				else if(this.eatPieceX == -1 && this.eatPieceY == -1 && x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())//cosa succede se muovo solo un pezzo senza mangiare e devo settare dama??
-				{   //i don't eat but i'm setting Dama
+				{   
 					if(t==piecesType.WP ) 
 					{
 						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerBlack;
-						
+
 
 					}else if(t==piecesType.BP) //need to avoid delete on dama on row 0 or row 7
 					{
@@ -202,15 +205,16 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					this.countEat=0;
 				}
 
-			}else if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7)))
+			}//CASE: I don't became a Dama; i'm a normal piece (black or white) or a Dama(black or white), and i'm gonna move one position without eating or eating (i'm not in the row for becoming a dama) 
+			else if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7)))
 			{
-                //i move the piece in the new position by eating
+				//i move the piece in the new position by eating
 				//this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
 				this.checkerBoard.get(x).set(y,t);
 				//set the empty type E on the piece i move
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 
-				//if i eat
+				//if i eat, set empty "E" the piece i'm gonna eat
 				if(this.eatPieceX != -1 && this.eatPieceY != -1) 
 				{
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
@@ -225,23 +229,23 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
 						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //eat
 					}
-					
-					
+
+                    //logic of "can i eat again?" after the first eat
 					canEat=	this.controller.canIEatAgain(x, y, actualPlayer);
 					this.countEat++;
-					
+
 					if (canEat && this.countEat<3) 
 					{
-						 
+
 						this.mustEatPiece=new Pair<Integer, Integer>(this.availableRedPath.get(i).getX(), this.availableRedPath.get(i).getY());
 						this.controller.click(mustEatPiece); 
-					
-					}else {
 
+					}else {
+                        //if i can't eat again, i'm gonna change turn to the next player 
 						if(t==piecesType.BP || t==piecesType.BD )
 						{
 							this.actualPlayer=playerName.playerWhite;
-							
+
 						}else if(t==piecesType.WP || t==piecesType.WD) 
 						{
 							this.actualPlayer=playerName.playerBlack;
@@ -251,7 +255,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					}
 
 
-				}else {//i don't eat, i only move the piece and change turn
+				}else {//i don't eat, i only move the piece one step and change turn
 					this.countEat=0;
 					if(t==piecesType.BP || t==piecesType.BD ) 
 					{
@@ -264,7 +268,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 			}
 		}
-				
+
 		Winner();
 	}
 
@@ -296,7 +300,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 	public void Winner() 
 	{
-				
+
 		int countBlack=0;
 		int countWhite=0;
 
@@ -318,31 +322,16 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 		}
 		if(countWhite==0)
 		{
-	
-				
-			/*
-			int reply = JOptionPane.showConfirmDialog(null, "Winner Black, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
-	        if (reply == JOptionPane.YES_OPTION) {
-	        	*/
-			JOptionPane.showMessageDialog(null, "Winner Black");//aggiunta io
-	        	this.controller.startNewGame();
-	       /* }
-	        else {
-	           System.exit(0);
-	        }*/
-			
+			JOptionPane.showMessageDialog(null, "Winner Black");
+			this.controller.startNewGame();
+
 		}
 		if(countBlack==0 )
 		{
-		//	int reply = JOptionPane.showConfirmDialog(null, "Winner White, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
-	     //   if (reply == JOptionPane.YES_OPTION) {
-			JOptionPane.showMessageDialog(null, "Winner White");//aggiunta io va tolta
-	        	this.controller.startNewGame();
-	     //   }
-	      //  else {
-	        	
-	      //     System.exit(0);
-	      //  }
+
+			JOptionPane.showMessageDialog(null, "Winner White");
+			this.controller.startNewGame();
+
 		}
 
 	}
