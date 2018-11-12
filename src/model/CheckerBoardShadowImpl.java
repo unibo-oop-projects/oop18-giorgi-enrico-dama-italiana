@@ -20,11 +20,9 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 	private Pair<Integer, Integer> selectedItem;
 	private List<Pair<Integer,Integer>> availableRedPath;
 	private ControllerImpl controller;
-	//private PlayDama playDama;
 	private Pair<Integer, Integer> mustEatPiece;
 	private int countEat=0;
-	//private int countBlack=12;
-	//private	int countWhite=12;
+
 	
 	public CheckerBoardShadowImpl(ControllerImpl cont) 
 	{
@@ -37,8 +35,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 			for (int c=0; c<DIMENSION; c++){
 
 				this.checkerBoard.get(r).add(piecesType.E);	
-				//final DamaBox jb = new DamaBox();
-
+				
 
 				if((r%2==0 && c%2==0)||(r%2==1 && c%2==1)) 
 				{
@@ -135,26 +132,26 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					
 					if(t==piecesType.WP && this.actualPlayer==playerName.playerWhite) 
 					{
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
+						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
 						
 
 					}else if(t==piecesType.BP && this.actualPlayer==playerName.playerBlack) 
 					{
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
+						this.checkerBoard.get(x).set(y,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
 						
 
 					}else if(t==piecesType.WD && this.actualPlayer==playerName.playerWhite) 
 					{
 
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.WD);
+						this.checkerBoard.get(x).set(y,piecesType.WD);
 						this.actualPlayer=playerName.playerWhite;
 						
 
 					}else if(t==piecesType.BD && this.actualPlayer==playerName.playerBlack) 
 					{
-						this.checkerBoard.get(this.setDamaX).set(this.setDamaY,piecesType.BD);
+						this.checkerBoard.get(x).set(y,piecesType.BD);
 						this.actualPlayer=playerName.playerBlack;
 						
 
@@ -214,7 +211,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
 
 				//if i eat
-				if(this.eatPieceX != -1 && this.eatPieceY != -1) //TODO MUStEAtX
+				if(this.eatPieceX != -1 && this.eatPieceY != -1) 
 				{
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
 						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //eat
@@ -229,31 +226,16 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //eat
 					}
 					
-					///guardaaaaa
-					Winner();
-				System.out.println("passooooo");
+					
 					canEat=	this.controller.canIEatAgain(x, y, actualPlayer);
 					this.countEat++;
-					/* if(t==piecesType.BD || t==piecesType.BP) 
-		                {
-		                	this.countWhite--;
-		                } else if (t==piecesType.WD || t==piecesType.WP) 
-		                {
-		                	this.countBlack--;
-		                } */
+					
 					if (canEat && this.countEat<3) 
 					{
 						 
 						this.mustEatPiece=new Pair<Integer, Integer>(this.availableRedPath.get(i).getX(), this.availableRedPath.get(i).getY());
-						this.controller.click(mustEatPiece); ////////?????
-						/*if(this.actualPlayer==playerName.playerBlack) 
-						{
-							this.countWhite++;
-							
-						}else
-						{
-							this.countBlack++;
-						}*/
+						this.controller.click(mustEatPiece); 
+					
 					}else {
 
 						if(t==piecesType.BP || t==piecesType.BD )
@@ -334,32 +316,33 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 			}
 
 		}
-
-		System.out.println("nero: "+countBlack);
-		System.out.println("bianco:"+countWhite);
 		if(countWhite==0)
 		{
 	
 				
-			
+			/*
 			int reply = JOptionPane.showConfirmDialog(null, "Winner Black, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
 	        if (reply == JOptionPane.YES_OPTION) {
+	        	*/
+			JOptionPane.showMessageDialog(null, "Winner Black");//aggiunta io
 	        	this.controller.startNewGame();
-	        }
+	       /* }
 	        else {
 	           System.exit(0);
-	        }
+	        }*/
 			
-					}
+		}
 		if(countBlack==0 )
 		{
-			int reply = JOptionPane.showConfirmDialog(null, "Winner White, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
-	        if (reply == JOptionPane.YES_OPTION) {
+		//	int reply = JOptionPane.showConfirmDialog(null, "Winner White, do you want new match ?", "Winner", JOptionPane.YES_NO_OPTION);
+	     //   if (reply == JOptionPane.YES_OPTION) {
+			JOptionPane.showMessageDialog(null, "Winner White");//aggiunta io va tolta
 	        	this.controller.startNewGame();
-	        }
-	        else {
-	           System.exit(0);
-	        }
+	     //   }
+	      //  else {
+	        	
+	      //     System.exit(0);
+	      //  }
 		}
 
 	}

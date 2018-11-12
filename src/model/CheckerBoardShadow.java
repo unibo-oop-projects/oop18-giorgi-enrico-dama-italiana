@@ -27,7 +27,7 @@ public interface CheckerBoardShadow {
 	 * 
 	 * @param x of the piece
 	 * @param y of the piece
-	 * @return the type of the piece at the coordinates (x,y)
+	 * @return the type of the piece at the coordinates (x,y) could be WP,WD,BP,BD
 	 */
 	piecesType getType (int x, int y);
 	
