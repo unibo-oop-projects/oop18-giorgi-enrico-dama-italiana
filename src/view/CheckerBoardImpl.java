@@ -16,20 +16,20 @@ public class CheckerBoardImpl extends JFrame implements CheckerBoard
 	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
 	private final Map<Pair<Integer,Integer>,DamaBoxImpl> pos = new HashMap<>();
 
-	/**
-	 * Draw CheckerBoard background Black&White
-	 * @param rows of the checkerBoard
-	 * @param cols - column of the checkerBoard
-	 * @param controller - istance of the controller made for communicate the piece selected on the view
-	 */
+
 	public CheckerBoardImpl(int rows, int cols, ControllerImpl controller)
 	{
 
 		this.setDefaultCloseOperation(EXIT_ON_CLOSE);
-		this.setSize(500, 500);
+		this.setSize(600, 600);
 		JPanel panel = new JPanel(new GridLayout(rows,cols));
 		this.getContentPane().add(BorderLayout.CENTER,panel);
-
+		//center of the screen
+		Dimension dimension = Toolkit.getDefaultToolkit().getScreenSize();
+		int x = (int) ((dimension.getWidth() - this.getWidth()) / 2);
+		int y = (int) ((dimension.getHeight() - this.getHeight()) / 2);
+		this.setLocation(x, y);
+		
 		ActionListener al = (e)->{
 			final JButton bt = (JButton)e.getSource();
 			final Pair<Integer,Integer> p = buttons.get(bt);
