@@ -28,16 +28,16 @@ public class DamaBoxImpl extends JButton implements DamaBox {
 
 		if(type==piecesType.WP)
 		{
-			resize("res/img/whitePiece.png");
+			resize("res./img./whitePiece.png");
 		}
 		else if(type==piecesType.BP){
-			resize("res/img/blackPiece.png");	
+			resize("res./img./blackPiece.png");	
 		}
 		else if(type==piecesType.WD){
-			resize("res/img/whiteDama.png");	
+			resize("res./img./whiteDama.png");	
 		}
 		else if(type==piecesType.BD){
-			resize("res/img/blackDama.png");
+			resize("res./img./blackDama.png");
 		}else {
 			this.setIcon(null);
 		}

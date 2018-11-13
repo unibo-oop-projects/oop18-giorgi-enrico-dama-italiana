@@ -109,7 +109,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 		for(int i=0; i<this.availableRedPath.size();i++)
 		{
-          //CASE: i'm eating and becoming a Dama piece
+          //1)eat a piece an became a Dama
 			if((((this.setDamaX ==0 || this.setDamaX==7 ) && (this.setDamaX==this.availableRedPath.get(i).getX()) && (this.setDamaY==this.availableRedPath.get(i).getY()))
 					||((this.availableRedPath.get(i).getX()==0)||(this.availableRedPath.get(i).getX()==7)))&& (this.availableRedPath.get(i).getX()==x)&&(this.availableRedPath.get(i).getY()==y))//controllo se arrivo in fondo
 			{
@@ -120,18 +120,18 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					//from the difference between the position where i'm gonna put the piece and the original one,
 					//i can understand the diagonal where is the piece i'm gonna eat and so, it's position on the checkerBoard
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
-						this.checkerBoard.get(x+1).set(y-1,piecesType.E); //gonna eat this piece
+						this.checkerBoard.get(x+1).set(y-1,piecesType.E); 
 					}
 					if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==2)) {
-						this.checkerBoard.get(x+1).set(y+1,piecesType.E); //gonna eat this piece
+						this.checkerBoard.get(x+1).set(y+1,piecesType.E); 
 					}
 					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==-2)) {
-						this.checkerBoard.get(x-1).set(y-1,piecesType.E); //gonna eat this piece
+						this.checkerBoard.get(x-1).set(y-1,piecesType.E); 
 					}
 					if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
-						this.checkerBoard.get(x-1).set(y+1,piecesType.E); //gonna eat this piece
+						this.checkerBoard.get(x-1).set(y+1,piecesType.E);
 					}
-
+                    //let's set dama and change turn based on the piece selected
 					if(t==piecesType.WP && this.actualPlayer==playerName.playerWhite) 
 					{
 						this.checkerBoard.get(x).set(y,piecesType.WD);
@@ -158,6 +158,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 
 
 					}
+					//can i eat again?
 					canEat=	this.controller.canIEatAgain(setDamaX, setDamaY, actualPlayer);
 					this.countEat++;
 
@@ -177,7 +178,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					}
 
 				} 
-				//CASE: i don't eat but i'm setting DamaPiece
+				//2)move one position (without eat), and become a Dama
 				else if(this.eatPieceX == -1 && this.eatPieceY == -1 && x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())//cosa succede se muovo solo un pezzo senza mangiare e devo settare dama??
 				{   
 					if(t==piecesType.WP ) 
@@ -205,11 +206,12 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					this.countEat=0;
 				}
 
-			}//CASE: I don't became a Dama; i'm a normal piece (black or white) or a Dama(black or white), and i'm gonna move one position without eating or eating (i'm not in the row for becoming a dama) 
+			}
+			//3)eat a piece and don't become a Dama;
+			//i'm a normal piece (black or white) or a Dama(black or white), and i'm gonna move one position without eating (i'm not in the row for becoming a dama) 
 			else if((x==this.availableRedPath.get(i).getX()) && (y==this.availableRedPath.get(i).getY()) && ((x!=0)||(x!=7)))
 			{
 				//i move the piece in the new position by eating
-				//this.checkerBoard.get(this.availableRedPath.get(i).getX()).set(this.availableRedPath.get(i).getY(),t);
 				this.checkerBoard.get(x).set(y,t);
 				//set the empty type E on the piece i move
 				this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),piecesType.E);
@@ -255,7 +257,7 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 					}
 
 
-				}else {//i don't eat, i only move the piece one step and change turn
+				}else {//4)move one position (without eat),and  don't become a Dama
 					this.countEat=0;
 					if(t==piecesType.BP || t==piecesType.BD ) 
 					{
