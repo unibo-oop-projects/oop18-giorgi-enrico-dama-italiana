@@ -57,7 +57,7 @@ public interface Controller {
 	List<Pair<Integer,Integer>> damaRoute(piecesType t, Pair<Integer, Integer> ev);
 
 	/**
-	 * this method deal with the logic of change a  normal piece and create a Dama.
+	 * this method deal with the logic of change a  normal piece to create a Dama.
 	 * @param t current piece 
 	 * @param ev coordinates of current piece 
 	 * @return a list of red path coordinates where i can set (or not set) the Dama

@@ -19,7 +19,7 @@ public class ControllerImpl implements Controller
 	private CheckerBoardImpl checkerBoard;
 	private CheckerBoardShadowImpl checkerBoardShadow;
 	List<Pair<Integer,Integer>> piecesIcanEatList = new ArrayList<>();
-	
+
 	public void startGame()
 	{
 		this.checkerBoard = new CheckerBoardImpl(8,8, this);//this is the controller
@@ -27,21 +27,18 @@ public class ControllerImpl implements Controller
 		updateCheckerBoard();
 
 	}
-	
+
 	public void startNewGame()
 	{
 		if (this.checkerBoard!=null)
 		{
 			this.checkerBoard.close();
-			
+
 		}
 		startGame();
 	}
-	
-	/**
-	 * 
-	 * @param ev event, the current piece clicked on the view with Coordinates
-	 */
+
+
 	public void click(Pair<Integer,Integer> ev)  
 	{
 		int x=ev.getX();
@@ -57,7 +54,7 @@ public class ControllerImpl implements Controller
 			if (t!=piecesType.E)
 			{
 				this.checkerBoardShadow.selectItem(x, y, this.checkerBoardShadow.RedPathCoordinates(this.availableRedChoices(t, ev)));
-				
+
 			}else 
 			{
 
@@ -69,7 +66,7 @@ public class ControllerImpl implements Controller
 
 				}else 
 				{
-					JOptionPane.showMessageDialog(null, "Select a piece");
+					//	JOptionPane.showMessageDialog(null, "Select a piece");
 				}
 
 			}
@@ -86,10 +83,18 @@ public class ControllerImpl implements Controller
 	public boolean canIEatAgain( int x, int y, playerName color) 	
 	{
 		Boolean eatAgain=false;
-
+		// i am a BlackDama and it's playerBlack turn
 		if (color==playerName.playerBlack && this.checkerBoardShadow.getType(x, y)==piecesType.BD) 
 
-		{
+		{ //if i'm not in the rows and column that give me a null pointer exception for checking x-2, y-2
+			//check if i can eat on top left diagonal	
+			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
+					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
+			{
+				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+				eatAgain=true;
+			}
+			//check if i can eat on top right diagonal	
 			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
@@ -98,18 +103,14 @@ public class ControllerImpl implements Controller
 				eatAgain=true;
 
 			}
-			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
-					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-			{
-				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
-				eatAgain=true;
-			}
+			//check if i can eat on bottom left diagonal	
 			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
 				eatAgain=true;
 			}
+			//check if i can eat on bottom right diagonal	
 			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 			{
@@ -117,11 +118,18 @@ public class ControllerImpl implements Controller
 				eatAgain=true;
 
 			}
-			
+
 		} else if(color==playerName.playerWhite && this.checkerBoardShadow.getType(x, y)==piecesType.WD) 
 		{
-
-		
+			//if i am a White Dama and it's my turn
+			////check if i can eat on top left diagonal	
+			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
+			{
+				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+				eatAgain=true;
+			}
+			//check if i can eat on top right diagonal	
 			if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 					|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 			{
@@ -129,18 +137,14 @@ public class ControllerImpl implements Controller
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
 				eatAgain=true;
 			}
-			if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
-					|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-			{
-				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
-				eatAgain=true;
-			}
+			//check if i can eat on bottom left diagonal	
 			if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
 					|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 			{
 				this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
 				eatAgain=true;
 			}
+			//check if i can eat on bottom right diagonal	
 			if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
 					|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 			{
@@ -151,8 +155,9 @@ public class ControllerImpl implements Controller
 
 		//2nd part normal pieces that aren't Dama
 		else {
+			//if i am a black piece and it's playerBlack turn
 			if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
-			{
+			{//check if i can eat on bottom left diagonal	
 				if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 				{
@@ -160,7 +165,7 @@ public class ControllerImpl implements Controller
 					eatAgain=true;
 
 				}
-			}
+			}//check if i can eat on bottom right diagonal	
 			if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 			{
 				if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
@@ -168,30 +173,27 @@ public class ControllerImpl implements Controller
 				{
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
 					eatAgain=true;
-
 				}
 			}
+			//if i am a White piece and it's playerWhite turn
+			//check if i can eat on top left diagonal	
 			if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 			{
 				if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
 						|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 				{
-
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
 					eatAgain=true;
-
 				}
 			}
-
+			//check if i can eat on top right diagonal	
 			if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 			{
 				if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 				{
-
 					this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
 					eatAgain=true;
-
 				}
 			}
 
@@ -209,22 +211,17 @@ public class ControllerImpl implements Controller
 		{
 			for (int y=0;y<CheckerBoardShadowImpl.DIMENSION; y++)
 
-
+				//if i am a black Dama and it player Black turn
 				if (color==playerName.playerBlack && this.checkerBoardShadow.getType(x, y)==piecesType.BD) 
 
 				{
-					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
-							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
+					//check if i can eat on top left diagonal	
+					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
+							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
-
 					}
-					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
-							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-					{
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-					}
+					//check if i can eat on top right diagonal
 					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
 							|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 					{
@@ -232,26 +229,32 @@ public class ControllerImpl implements Controller
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP
-							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
+					//check if i can eat on bottom left diagonal
+					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
+							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
+
 					}
+					//check if i can eat on bottom right diagonal
+					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
+					{
+						roster.add(new Pair<Integer, Integer>(x, y));
+
+					}
+
+
 				} else if(color==playerName.playerWhite && this.checkerBoardShadow.getType(x, y)==piecesType.WD) 
 				{
-
-					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
-							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
+					//if i am a whiteDama and it's player White turn
+					//check if i can eat on top left diagonal
+					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
+							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
-
 					}
-					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
-							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-					{
-						roster.add(new Pair<Integer, Integer>(x, y));
-
-					}
+					//check if i can eat on top right diagonal
 					if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 							|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 					{
@@ -259,27 +262,37 @@ public class ControllerImpl implements Controller
 						roster.add(new Pair<Integer, Integer>(x, y));
 
 					}
-					if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
-							|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
+					//check if i can eat on bottom left diagonal
+					if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
+							|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 					{
 						roster.add(new Pair<Integer, Integer>(x, y));
-					}
 
+					}
+					//check if i can eat on bottom right diagonal
+					if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
+							|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
+					{
+						roster.add(new Pair<Integer, Integer>(x, y));
+
+					}
 				}
 
 			//2nd part normal pieces that aren't Dama
 				else {
+
 					if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
 					{
+						//check if i can eat on bottom left diagonal
 						if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
 							roster.add(new Pair<Integer, Integer>(x, y));
 
 						}
-					}
-					if ((this.checkerBoardShadow.getType(x, y)==piecesType.BP) && color==playerName.playerBlack)
-					{
+
+
+						//check if i can eat on bottom right diagonal
 						if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
@@ -289,6 +302,7 @@ public class ControllerImpl implements Controller
 					}
 					if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
 					{
+						//check if i can eat on top left diagonal
 						if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
 								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
 						{
@@ -296,10 +310,9 @@ public class ControllerImpl implements Controller
 							roster.add(new Pair<Integer, Integer>(x, y));
 
 						}
-					}
 
-					if((this.checkerBoardShadow.getType(x, y)==piecesType.WP) && color==playerName.playerWhite)
-					{
+
+						//check if i can eat on top right diagonal
 						if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 						{
@@ -329,7 +342,7 @@ public class ControllerImpl implements Controller
 		if (this.checkerBoardShadow.getMustEatPiece()!=null && this.checkerBoardShadow.getMustEatPiece()!=ev)
 		{
 			
-			JOptionPane.showMessageDialog(null, "You had to eat");
+			//JOptionPane.showMessageDialog(null, "You can eat again");
 			p.addAll(piecesIcanEatList);
 		}
 		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
@@ -338,20 +351,21 @@ public class ControllerImpl implements Controller
 			JOptionPane.showMessageDialog(null, "You had to eat");
 			return p;
 		}
-		
+		//if the selected piece is a  Dama  i invoke the DamaRoute method, that implements movements for DamaPieces
 		if(t==piecesType.WD || t==piecesType.BD) {
 			p.addAll(damaRoute(t,ev));
 		} else {
 
-
+            //if the selected piece is a normal black piece
 			if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 			{	
 				if(t==piecesType.BP) {
+					//if the black piece is on a row that able it to upgrade to Dama, i invoke the CreateDama method
 					if(ev.getX()==6 || ev.getX()==5) 
 					{
 						p.addAll(this.createDama( t, ev));
 
-					} else {
+					} else {//black piece can eat on bottom left diagonal
 						if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 						{
@@ -360,32 +374,31 @@ public class ControllerImpl implements Controller
 							flagBlack++;
 							p.add(new Pair<>(x+2,y-2));
 							
-						} if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
+						}
+						//black piece can eat on bottom right diagonal
+						if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 								|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 						{
 							this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
 							this.checkerBoardShadow.getEatPiece(x+1,y+1);
 							p.add(new Pair<>(x+2,y+2));
 							flagBlack++;
-							
-
+						
 						}
 						if(flagBlack==-1) {
 							if(ev.getY()!=0 && ev.getX()!=7 && ev.getX()!=6 ) 
-							{ //Bottomleft
+							{ //Black piece can only move one step without eating, on Bottom left diagonal
 								if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
 								{
-
 									this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
 									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x+1,y-1)); 
 								}
 							}
 							if(ev.getY()!=7  && ev.getX()!=7 &&  ev.getX()!=6 ) 
-							{ //Bottomright
+							{  //Black piece can only move one step without eating, on Bottom right diagonal
 								if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-								{ //
-
+								{
 									this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
 									this.checkerBoardShadow.getEatPiece(-1,-1);
 									p.add(new Pair<>(x+1,y+1));
@@ -400,12 +413,13 @@ public class ControllerImpl implements Controller
 
 				if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 				{	
+					//if the white piece is on a row that able it to upgrade to Dama, i invoke the CreateDama method
 					if(ev.getX()==1 || ev.getX()==2) 
 					{
 						p.addAll(this.createDama( t, ev));
 					} 
 					else {
-
+						//white piece can eat on top left diagonal
 						if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) &&
 								(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP 
 								|| this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
@@ -418,6 +432,7 @@ public class ControllerImpl implements Controller
 
 
 						}
+						//white piece can eat on top right diagonal
 						if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) && 
 								(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 								|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
@@ -429,10 +444,11 @@ public class ControllerImpl implements Controller
 							flagWhite++;
 
 						} 
+						//if i don't eat, i can only move one step diagonal let's check it!
 						if (flagWhite==-1)
 						{	 
 							if(ev.getY()!=0 && ev.getX()!=0 && ev.getX()!=1 )
-							{ //left
+							{ //top left
 								if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
 								{
 
@@ -443,7 +459,7 @@ public class ControllerImpl implements Controller
 								}
 							}
 							if(ev.getY()!=7 && ev.getX()!=0 &&ev.getX()!=1 ) 
-							{  //right
+							{  //top Right
 								if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
 								{
 
@@ -471,17 +487,40 @@ public class ControllerImpl implements Controller
 		int x=ev.getX();
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
-
+        //if i can eat again with a Dama
 		if (!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).isEmpty() && 
 				!getPiecesPriorityToEat(this.checkerBoardShadow.getPlayerColor()).contains(new Pair<Integer, Integer>(x, y)))
 		{
-			JOptionPane.showMessageDialog(null, "You had to eat2");
+			//JOptionPane.showMessageDialog(null, "You had to eat");
 			return p;
 		}
 		if(this.checkerBoardShadow.getPlayerColor()==playerName.playerBlack) 
 		{	
+			//if i am a black Dama let's check the diagonal where i can eat
 			if(t==piecesType.BD) 
 			{	
+				//top left
+				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
+						&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) 
+						&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
+				{
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x-1,y-1);
+					p.add(new Pair<>(x-2,y-2));
+					this.checkerBoardShadow.setDama(x-2, y-2);
+					flagEatBlack++;
+                }
+				//top right
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
+						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
+				{
+					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x-1,y+1);
+					p.add(new Pair<>(x-2,y+2));
+					this.checkerBoardShadow.setDama(x-2, y+2);
+					flagEatBlack++;
+                } 
+				//bottom left
 				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP 
 						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
 				{
@@ -491,7 +530,8 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(x+2, y-2);
 					flagEatBlack++;
 
-				} 
+				}
+				//bottom right
 				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP 
 						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
 				{
@@ -502,52 +542,10 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(x+2, y+2);
 
 				} 
-				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
-						&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.WD) 
-						&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
-				{
-					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
-					this.checkerBoardShadow.getEatPiece(x-1,y-1);
-					p.add(new Pair<>(x-2,y-2));
-					this.checkerBoardShadow.setDama(x-2, y-2);
-					flagEatBlack++;
-
-
-
-				}
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WP
-						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
-				{
-					this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
-					this.checkerBoardShadow.getEatPiece(x-1,y+1);
-					p.add(new Pair<>(x-2,y+2));
-					this.checkerBoardShadow.setDama(x-2, y+2);
-					flagEatBlack++;
-
-
-				} 
+				//if i am a Dama but i can't eat, only move
 				if(flagEatBlack==-1) 
-				{
-					if(ev.getY()!=7  && ev.getX()!=7) 
-					{ 
-						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-						{ 
-							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-							p.add(new Pair<>(x+1,y+1));
-							this.checkerBoardShadow.setDama(+1, y+1);
-						}
-					}
-
-					if(ev.getY()!=0 && ev.getX()!=7) 
-					{ 
-						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-						{
-
-							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-							p.add(new Pair<>(x+1,y-1));
-							this.checkerBoardShadow.setDama(x+1, y-1);
-						}
-					}
+				{   
+					//top left diagonal
 					if(ev.getY()!=0 && ev.getX()!=0 )
 					{ 
 						if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
@@ -558,6 +556,7 @@ public class ControllerImpl implements Controller
 
 						}
 					}
+					//top right diagonal
 					if(ev.getY()!=7 && ev.getX()!=0) 
 					{  
 						if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
@@ -568,33 +567,39 @@ public class ControllerImpl implements Controller
 
 						}
 					}
+					//bottom left diagonal
+					if(ev.getY()!=0 && ev.getX()!=7) 
+					{ 
+						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
+						{
+
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+							p.add(new Pair<>(x+1,y-1));
+							this.checkerBoardShadow.setDama(x+1, y-1);
+						}
+					}
+					//bottom right diagonal
+					if(ev.getY()!=7  && ev.getX()!=7) 
+					{ 
+						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
+						{ 
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+							p.add(new Pair<>(x+1,y+1));
+							this.checkerBoardShadow.setDama(+1, y+1);
+						}
+					}
+
+					
+					
 				}
 			}
 		}
+		//if i am a white Dama and it's playerWhite turn
 		if(this.checkerBoardShadow.getPlayerColor()==playerName.playerWhite) 
 		{	
 			if (t==piecesType.WD) 
 			{
-				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
-						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
-				{
-					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
-					this.checkerBoardShadow.getEatPiece(x+1,y-1);
-					p.add(new Pair<>(x+2,y-2));
-					this.checkerBoardShadow.setDama(x+2, y-2);
-					flagEatBlack++;
-
-				} 
-				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
-						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
-				{
-					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
-					this.checkerBoardShadow.getEatPiece(x+1,y+1);
-					p.add(new Pair<>(x+2,y+2));
-					this.checkerBoardShadow.setDama(x+2, y+2);
-					flagEatBlack++;
-				}
-
+				//Top left diagonal
 				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
 						&& (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP || this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) 
 						&& (this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E))
@@ -606,6 +611,7 @@ public class ControllerImpl implements Controller
 					flagEatBlack++;
 
 				}
+				//top right diagonal
 				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 						|| this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E))
 				{
@@ -616,29 +622,31 @@ public class ControllerImpl implements Controller
 					flagEatBlack++;
 
 				} 
+				//bottom left diagonal
+				if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BP 
+						|| this.checkerBoardShadow.getType(x+1, y-1)==piecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E))
+				{
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+					this.checkerBoardShadow.getEatPiece(x+1,y-1);
+					p.add(new Pair<>(x+2,y-2));
+					this.checkerBoardShadow.setDama(x+2, y-2);
+					flagEatBlack++;
 
+				} 
+				//bottom right diagonal
+				if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BP 
+						|| this.checkerBoardShadow.getType(x+1, y+1)==piecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E))
+				{
+					this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+					this.checkerBoardShadow.getEatPiece(x+1,y+1);
+					p.add(new Pair<>(x+2,y+2));
+					this.checkerBoardShadow.setDama(x+2, y+2);
+					flagEatBlack++;
+				}
+                //if i can't eat but only move one step on diagonal 
 				if(flagEatBlack==-1) 
 				{
-					if(ev.getY()!=7  && ev.getX()!=7) 
-					{ 
-						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
-						{ 
-							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-							p.add(new Pair<>(x+1,y+1));
-							this.checkerBoardShadow.setDama(x+1, y+1);
-						}
-					}
-
-					if(ev.getY()!=0 && ev.getX()!=7) 
-					{ 
-						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
-						{
-
-							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
-							p.add(new Pair<>(x+1,y-1)); 
-							this.checkerBoardShadow.setDama(x+1, y-1);
-						}
-					}
+					//top left diagonal
 					if(ev.getY()!=0 && ev.getX()!=0 )
 					{ 
 						if (this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E) 
@@ -649,6 +657,7 @@ public class ControllerImpl implements Controller
 
 						}
 					}
+					//top right diagonal
 					if(ev.getY()!=7 && ev.getX()!=0) 
 					{  
 						if(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E)
@@ -659,6 +668,28 @@ public class ControllerImpl implements Controller
 
 						}
 					}
+					//bottom left diagonal
+					if(ev.getY()!=0 && ev.getX()!=7) 
+					{ 
+						if (this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E) 
+						{
+
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+							p.add(new Pair<>(x+1,y-1)); 
+							this.checkerBoardShadow.setDama(x+1, y-1);
+						}
+					}
+					//bottom right diagonal
+					if(ev.getY()!=7  && ev.getX()!=7) 
+					{ 
+						if(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E ) 
+						{ 
+							this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+							p.add(new Pair<>(x+1,y+1));
+							this.checkerBoardShadow.setDama(x+1, y+1);
+						}
+					}
+					
 				}
 
 			}
@@ -675,9 +706,10 @@ public class ControllerImpl implements Controller
 		int y=ev.getY();
 		List<Pair<Integer,Integer>> p= new ArrayList<>();
 		int flag=-1;
-
+        //if i am a black piece let's check if i can become a Dama
 		if(t==piecesType.BP) 
 		{
+			//bottom left diagonal
 			if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WP ||
 					(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.WD)) && this.checkerBoardShadow.getType(x+2, y-2)==piecesType.E)
 			{
@@ -688,6 +720,7 @@ public class ControllerImpl implements Controller
 				this.checkerBoardShadow.setDama(x+2, y-2);
 
 			}
+			//bottom right diagonal
 			if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==5)&&((this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WP)||
 					(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.WD)) && this.checkerBoardShadow.getType(x+2, y+2)==piecesType.E)
 			{				
@@ -697,8 +730,10 @@ public class ControllerImpl implements Controller
 				flag++;
 				this.checkerBoardShadow.setDama(x+2, y+2);
 			}
+			//if i can't eat, let's check if i can move one step on diagonal
 			if(flag==-1)
 			{
+				//bottom left diagonal
 				if ((ev.getY()!=0 && ev.getX()==6 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
 				{
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
@@ -707,6 +742,7 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(x+1, y-1);
 
 				}
+				//bottom right diagonal
 				if((ev.getY()!=7 && ev.getX()==6)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
 				{				
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
@@ -714,14 +750,8 @@ public class ControllerImpl implements Controller
 					p.add(new Pair<>(x+1,y+1)); 
 					this.checkerBoardShadow.setDama(x+1, y+1);
 				}
-				//x=5 and i can move one step, but i can't set the Dama
-				if((ev.getY()!=7 && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
-				{				
-					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
-					this.checkerBoardShadow.getEatPiece(-1,-1);
-					p.add(new Pair<>(x+1,y+1)); 
-					this.checkerBoardShadow.setDama(-1, -1);
-				}
+				//x=5 and i can move one step, but i can't set the Dama, so i set Dama on -1 value that means, no Dama
+				//bottom left diagonal
 				if ((ev.getY()!=0 && ev.getX()==5 )&&(this.checkerBoardShadow.getType(x+1, y-1)==piecesType.E))
 				{
 					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
@@ -730,11 +760,22 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(-1, -1);
 
 				}
+				//bottom right diagonal
+				if((ev.getY()!=7 && ev.getX()==5)&&(this.checkerBoardShadow.getType(x+1, y+1)==piecesType.E))
+				{				
+					this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+					this.checkerBoardShadow.getEatPiece(-1,-1);
+					p.add(new Pair<>(x+1,y+1)); 
+					this.checkerBoardShadow.setDama(-1, -1);
+				}
+				
 
 			}
-		}else
-			if(t==piecesType.WP) 
+			
+		}else if(t==piecesType.WP) 
 			{
+			//if i am a white piece, let's check if i can become a Dama
+			//can i eat on top left Diagonal?
 				if ((ev.getY()!=0 && ev.getY()!=1  && ev.getX()==2 )&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BP
 						||this.checkerBoardShadow.getType(x-1, y-1)==piecesType.BD) && this.checkerBoardShadow.getType(x-2, y-2)==piecesType.E)
 				{
@@ -745,6 +786,7 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(x-2, y-2);
 
 				}
+				//can i eat on top right Diagonal?
 				if ((ev.getY()!=7 && ev.getY()!=6 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BP
 						||this.checkerBoardShadow.getType(x-1, y+1)==piecesType.BD) && this.checkerBoardShadow.getType(x-2, y+2)==piecesType.E)
 				{
@@ -755,8 +797,10 @@ public class ControllerImpl implements Controller
 					this.checkerBoardShadow.setDama(x-2, y+2);
 
 				}
+				//can i become a Dama without eating?
 				if(flag==-1) 
 				{
+					//can i move on top left Diagonal?
 					if ((ev.getY()!=0 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 					{
 						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
@@ -765,6 +809,7 @@ public class ControllerImpl implements Controller
 						this.checkerBoardShadow.setDama(x-1, y-1);
 
 					}
+					//can i move on top right Diagonal?
 					if((ev.getY()!=7 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 					{				
 						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
@@ -772,7 +817,8 @@ public class ControllerImpl implements Controller
 						p.add(new Pair<>(x-1,y+1)); 
 						this.checkerBoardShadow.setDama(x-1, y+1);
 					}
-
+					//x=2 and i can move one step, but i can't set the Dama, so i set Dama on -1 value that means, no Dama 
+					//top left
 					if ((ev.getY()!=0 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y-1)==piecesType.E))
 					{
 						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
@@ -781,6 +827,7 @@ public class ControllerImpl implements Controller
 						this.checkerBoardShadow.setDama(-1, -1);
 
 					}
+					//top right
 					if((ev.getY()!=7 && ev.getX()==2)&&(this.checkerBoardShadow.getType(x-1, y+1)==piecesType.E))
 					{				
 						this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
