@@ -4,12 +4,15 @@ import javax.swing.*;
 import javax.swing.border.LineBorder;
 import controller.ControllerImpl;
 import model.CheckerBoardShadow.piecesType;
-
 import java.util.*;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-
+/**
+ * implementation of {@link CheckerBoard} interface.
+ *@author gEnrico
+ *
+ */
 public class CheckerBoardImpl extends JFrame implements CheckerBoard 
 {
 	private static final long serialVersionUID = -6218820567019985015L;

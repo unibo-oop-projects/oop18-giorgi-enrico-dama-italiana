@@ -4,14 +4,16 @@ import view.CheckerBoardImpl;
 import view.Pair;
 import java.util.ArrayList;
 import java.util.List;
-
 import javax.swing.JOptionPane;
-
 import model.CheckerBoardShadow.piecesType;
 import model.CheckerBoardShadow.playerName;
 import model.CheckerBoardShadowImpl;
 
-
+/**
+ * implementation of {@link Controller} interface.
+ * @author gEnrico
+ *
+ */
 public class ControllerImpl implements Controller
 {
 	public static int DIMENSION=8;

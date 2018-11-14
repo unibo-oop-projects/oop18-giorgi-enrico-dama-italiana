@@ -2,7 +2,10 @@ package application;
 import javax.swing.*;
 import controller.ControllerImpl;
 
-
+/**
+ * playDama start the application
+ * @author gEnrico
+ */
 public class PlayDama extends JFrame
 {
 
