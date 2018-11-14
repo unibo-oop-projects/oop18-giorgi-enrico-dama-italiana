@@ -9,6 +9,7 @@ import model.CheckerBoardShadow.piecesType;
 import model.CheckerBoardShadow.playerName;
 import model.CheckerBoardShadowImpl;
 
+
 /**
  * implementation of {@link Controller} interface.
  * @author gEnrico
@@ -16,6 +17,9 @@ import model.CheckerBoardShadowImpl;
  */
 public class ControllerImpl implements Controller
 {
+	/**
+     *  {@link DIMENSION} dimension of the checkerBoard
+     */
 	public static int DIMENSION=8;
 	private int turn;
 	private CheckerBoardImpl checkerBoard;

@@ -13,7 +13,9 @@ import view.Pair;
  */
 public class CheckerBoardShadowImpl implements CheckerBoardShadow 
 {
-
+    /**
+     *  {@link DIMENSION} dimension of the checkerBoard
+     */
 	public static int DIMENSION=8;
 	private List<List<piecesType>> checkerBoard= new ArrayList<>();
 	private playerName actualPlayer=playerName.playerWhite;
@@ -28,7 +30,9 @@ public class CheckerBoardShadowImpl implements CheckerBoardShadow
 	private Pair<Integer, Integer> mustEatPiece;
 	private int countEat=0;
 
-
+	 /**
+     * Constructor
+     */
 	public CheckerBoardShadowImpl(ControllerImpl cont) 
 	{
 

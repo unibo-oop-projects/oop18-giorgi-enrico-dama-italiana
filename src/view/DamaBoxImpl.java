@@ -14,7 +14,9 @@ public class DamaBoxImpl extends JButton implements DamaBox {
 
 	
 	private static final long serialVersionUID = -1359251019723175129L;
-
+    /**
+     * Constructor
+     */
 	public DamaBoxImpl() 
 	{
 		//recall the constructor JButton

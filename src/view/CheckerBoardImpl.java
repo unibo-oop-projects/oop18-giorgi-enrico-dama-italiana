@@ -19,7 +19,9 @@ public class CheckerBoardImpl extends JFrame implements CheckerBoard
 	private final Map<JButton,Pair<Integer,Integer>> buttons = new HashMap<>();
 	private final Map<Pair<Integer,Integer>,DamaBoxImpl> pos = new HashMap<>();
 
-
+	 /**
+     * Constructor
+     */
 	public CheckerBoardImpl(int rows, int cols, ControllerImpl controller)
 	{
 
