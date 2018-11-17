@@ -2,8 +2,12 @@ package view;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import model.CheckerBoardShadow.piecesType;
+import model.CheckerBoardShadow.PiecesType;
 import java.awt.*;
+import java.io.IOException;
+//import java.io.InputStream;
+import java.net.URL;
+
 
 /**
  * implementation of {@link DamaBox} interface.
@@ -12,51 +16,63 @@ import java.awt.*;
  */
 public class DamaBoxImpl extends JButton implements DamaBox {
 
-	
-	private static final long serialVersionUID = -1359251019723175129L;
+
+    private static final long serialVersionUID = -1359251019723175129L;
     /**
      * Constructor
      */
-	public DamaBoxImpl() 
-	{
-		//recall the constructor JButton
-		super();
-	}
-	/**
-	 * retrieve the img of the piece
-	 * @param  type of piece : whitePiece, blackPiece,  whiteDama, blackDama, Empty
-	 */
-	public void SetPiece(piecesType type) 
-	{
+    public DamaBoxImpl() 
+    {
+        super();
+    }
 
-		if(type==piecesType.WP)
-		{
-			resize("res/img/whitePiece.png");
-		}
-		else if(type==piecesType.BP){
-			resize("res/img/blackPiece.png");	
-		}
-		else if(type==piecesType.WD){
-			resize("res/img/whiteDama.png");	
-		}
-		else if(type==piecesType.BD){
-			resize("res/img/blackDama.png");
-		}else {
-			this.setIcon(null);
-		}
 
-	}
 
-	/**
-	 * 
-	 * @param path resize the img of the piece to adapt it on the checkerBoard
-	 */
-	public void resize(String path) 
-	{
-		ImageIcon icon = new ImageIcon(path);
-		Image img = icon.getImage();
-		Image newimg = img.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH);
-		this.setIcon(new ImageIcon(newimg));
-	}
+    public void setPiece(PiecesType type) throws  IOException 
+    {
+
+        if(type==PiecesType.WP)
+        {
+            final URL imgURL = DamaBoxImpl.class.getResource("/img/whitePiece.png");
+            final ImageIcon icon = new ImageIcon(imgURL);
+            resize(icon);
+
+
+        }
+        else if(type==PiecesType.BP){
+
+            final URL imgURL = DamaBoxImpl.class.getResource("/img/blackPiece.png");
+            final ImageIcon icon = new ImageIcon(imgURL);
+            resize(icon);
+
+        }
+        else if(type==PiecesType.WD){
+            final URL imgURL = DamaBoxImpl.class.getResource("/img/whiteDama.png");
+            final ImageIcon icon = new ImageIcon(imgURL);
+            resize(icon);
+
+
+        }
+        else if(type==PiecesType.BD){
+
+            final URL imgURL = DamaBoxImpl.class.getResource("/img/blackDama.png");
+            final ImageIcon icon = new ImageIcon(imgURL);
+            resize(icon);
+
+        }else {
+            this.setIcon(null);
+        }
+
+
+
+    }
+
+    public void resize(ImageIcon icon) 
+    {
+
+        Image img = icon.getImage();
+        Image newimg = img.getScaledInstance(100, 100,  java.awt.Image.SCALE_SMOOTH);
+        this.setIcon(new ImageIcon(newimg));
+    }
 
 }

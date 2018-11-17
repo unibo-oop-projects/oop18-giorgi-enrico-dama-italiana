@@ -9,17 +9,17 @@ import controller.ControllerImpl;
 public class PlayDama extends JFrame
 {
 
-	private static final long serialVersionUID = -3152739538661070117L;
+    private static final long serialVersionUID = -3152739538661070117L;
 
-	/**
-	 *  start the game
-	 */
-	public static void main(String[] args) 
-	{
+    /**
+     *  start the game
+     */
+    public static void main(String[] args) 
+    {
 
-		ControllerImpl c = new ControllerImpl();
-		c.startGame();
+        ControllerImpl c = new ControllerImpl();
+        c.startGame();
 
-	}
+    }
 
 }

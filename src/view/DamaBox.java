@@ -1,6 +1,9 @@
 package view;
 
-import model.CheckerBoardShadow.piecesType;
+
+import java.io.IOException;
+import javax.swing.ImageIcon;
+import model.CheckerBoardShadow.PiecesType;
 
 /**
  * DamaBox interface
@@ -8,16 +11,17 @@ import model.CheckerBoardShadow.piecesType;
  */
 public interface DamaBox {
 
-	/**
-	 * this method associate the piece (WP,WD,BD,BP) with the image on the checkerBoard
-	 * @param {@link piecesType} type of the piece
-	 */
-	void SetPiece(piecesType type);
+    /**
+     * this method associate the piece (WP,WD,BD,BP) with the image on the checkerBoard
+     * @param {@link piecesType} type of the piece
+     * @throws IOException 
+     */
+    void setPiece(PiecesType type) throws IOException;
 
-	/**
-	 * this method resize the images to fit into the checkerBoard
-	 * @param {@link String} path of the images
-	 */
-	void resize(String path);
+    /**
+     * this method resize the images to fit into the checkerBoard
+     * @param {@link String} path of the images
+     */
+    void resize(ImageIcon icon);
 
 }
