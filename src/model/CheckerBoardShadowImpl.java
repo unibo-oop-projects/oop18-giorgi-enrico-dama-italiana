@@ -7,8 +7,6 @@ import view.Pair;
 
 /**
  * implementation of {@link CheckerBoardShadow} interface.
- * @author gEnrico
- *
  */
 public class CheckerBoardShadowImpl implements CheckerBoardShadow 
 {

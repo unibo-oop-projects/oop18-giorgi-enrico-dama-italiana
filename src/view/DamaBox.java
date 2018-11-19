@@ -7,7 +7,6 @@ import model.CheckerBoardShadow.PiecesType;
 
 /**
  * DamaBox interface
- * @author gEnrico
  */
 public interface DamaBox {
 

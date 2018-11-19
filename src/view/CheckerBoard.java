@@ -6,8 +6,7 @@ import model.CheckerBoardShadow.PiecesType;
 
 /**
  * CheckerBoard interface
- * @author gEnrico
- */
+  */
 public interface CheckerBoard {
 
     /**

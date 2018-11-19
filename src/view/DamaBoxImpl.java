@@ -11,8 +11,6 @@ import java.net.URL;
 
 /**
  * implementation of {@link DamaBox} interface.
- * @author gEnrico
- *
  */
 public class DamaBoxImpl extends JButton implements DamaBox {
 

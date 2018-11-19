@@ -5,7 +5,6 @@ import view.Pair;
 
 /**
  * CheckerBoardShadow interface
- * @author gEnrico
  */
 public interface CheckerBoardShadow {
 

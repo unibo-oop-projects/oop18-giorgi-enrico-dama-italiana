@@ -8,7 +8,6 @@ import view.Pair;
 
 /**
  * Controller interface
- * @author gEnrico
  */
 public interface Controller {
 	/**

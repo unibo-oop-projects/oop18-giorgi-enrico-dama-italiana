@@ -12,8 +12,6 @@ import model.CheckerBoardShadowImpl;
 
 /**
  * implementation of {@link Controller} interface.
- * @author gEnrico
- *
  */
 public class ControllerImpl implements Controller
 {

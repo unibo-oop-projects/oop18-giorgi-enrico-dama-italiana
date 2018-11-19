@@ -12,7 +12,6 @@ import java.io.IOException;
 
 /**
  * implementation of {@link CheckerBoard} interface.
- *@author gEnrico
  *
  */
 public class CheckerBoardImpl extends JFrame implements CheckerBoard 
