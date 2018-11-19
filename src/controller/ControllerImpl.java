@@ -25,7 +25,7 @@ public class ControllerImpl implements Controller
     private CheckerBoardImpl checkerBoard;
     private CheckerBoardShadowImpl checkerBoardShadow;
     List<Pair<Integer,Integer>> piecesIcanEatList = new ArrayList<>();
-
+  
     public void startGame()
     {
         this.checkerBoard = new CheckerBoardImpl(8,8, this);//this is the controller

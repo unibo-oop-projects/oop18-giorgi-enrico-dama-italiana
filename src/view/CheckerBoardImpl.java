@@ -30,7 +30,7 @@ public class CheckerBoardImpl extends JFrame implements CheckerBoard
         this.setDefaultCloseOperation(EXIT_ON_CLOSE);
         this.setSize(600, 600);
         JPanel panel = new JPanel(new GridLayout(rows,cols));
-        String title = "Dama";
+        String title = "Dama checkerBoard";
         Border border = BorderFactory.createTitledBorder(title);
         panel.setBorder(border);
         this.getContentPane().add(BorderLayout.CENTER,panel);
