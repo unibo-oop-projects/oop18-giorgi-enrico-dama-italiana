@@ -1,0 +1,86 @@
+src/application/PlayDama.java:9:	All methods are static.  Consider using a utility class instead. Alternatively, you could add a private constructor or make the class abstract to silence this warning.
+src/application/PlayDama.java:16:	Parameter 'args' is not assigned and could be declared final
+src/application/PlayDama.java:19:	Local variable 'c' could be declared final
+src/controller/ControllerImpl.java:22:	Perhaps 'turn' could be replaced by a local variable.
+src/controller/ControllerImpl.java:25:	Use explicit scoping instead of the default package private level
+src/controller/ControllerImpl.java:46:	Parameter 'ev' is not assigned and could be declared final
+src/controller/ControllerImpl.java:48:	Local variable 'x' could be declared final
+src/controller/ControllerImpl.java:49:	Local variable 'y' could be declared final
+src/controller/ControllerImpl.java:51:	Local variable 't' could be declared final
+src/controller/ControllerImpl.java:72:	Avoid empty if statements
+src/controller/ControllerImpl.java:87:	Parameter 'color' is not assigned and could be declared final
+src/controller/ControllerImpl.java:87:	Parameter 'x' is not assigned and could be declared final
+src/controller/ControllerImpl.java:87:	Parameter 'y' is not assigned and could be declared final
+src/controller/ControllerImpl.java:211:	Parameter 'color' is not assigned and could be declared final
+src/controller/ControllerImpl.java:213:	Local variable 'roster' could be declared final
+src/controller/ControllerImpl.java:216:	Avoid using for statements without curly braces
+src/controller/ControllerImpl.java:337:	Parameter 'ev' is not assigned and could be declared final
+src/controller/ControllerImpl.java:337:	Parameter 't' is not assigned and could be declared final
+src/controller/ControllerImpl.java:339:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/controller/ControllerImpl.java:340:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/controller/ControllerImpl.java:342:	Local variable 'x' could be declared final
+src/controller/ControllerImpl.java:343:	Local variable 'y' could be declared final
+src/controller/ControllerImpl.java:344:	Local variable 'p' could be declared final
+src/controller/ControllerImpl.java:487:	Parameter 'ev' is not assigned and could be declared final
+src/controller/ControllerImpl.java:487:	Parameter 't' is not assigned and could be declared final
+src/controller/ControllerImpl.java:489:	Avoid declaring a variable if it is unreferenced before a possible exit point.
+src/controller/ControllerImpl.java:491:	Local variable 'x' could be declared final
+src/controller/ControllerImpl.java:492:	Local variable 'y' could be declared final
+src/controller/ControllerImpl.java:493:	Local variable 'p' could be declared final
+src/controller/ControllerImpl.java:706:	Parameter 'ev' is not assigned and could be declared final
+src/controller/ControllerImpl.java:706:	Parameter 't' is not assigned and could be declared final
+src/controller/ControllerImpl.java:709:	Local variable 'x' could be declared final
+src/controller/ControllerImpl.java:710:	Local variable 'y' could be declared final
+src/controller/ControllerImpl.java:711:	Local variable 'p' could be declared final
+src/model/CheckerBoardShadowImpl.java:17:	Private field 'checkerBoard' could be made final; it is only initialized in the declaration or constructor.
+src/model/CheckerBoardShadowImpl.java:28:	Avoid using redundant field initializer for 'countEat'
+src/model/CheckerBoardShadowImpl.java:33:	Parameter 'cont' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:66:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:66:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:71:	Parameter 'pt' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:71:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:71:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:76:	Parameter 'availableRedpath' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:76:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:76:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:99:	Parameter 'p' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:111:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:111:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:113:	Local variable 't' could be declared final
+src/model/CheckerBoardShadowImpl.java:283:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:283:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:294:	Parameter 'x' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:294:	Parameter 'y' is not assigned and could be declared final
+src/model/CheckerBoardShadowImpl.java:300:	Parameter 't' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:26:	Parameter 'cols' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:26:	Parameter 'controller' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:26:	Parameter 'rows' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:31:	Local variable 'panel' could be declared final
+src/view/CheckerBoardImpl.java:32:	Local variable 'title' could be declared final
+src/view/CheckerBoardImpl.java:33:	Local variable 'border' could be declared final
+src/view/CheckerBoardImpl.java:37:	Local variable 'dimension' could be declared final
+src/view/CheckerBoardImpl.java:38:	Local variable 'x' could be declared final
+src/view/CheckerBoardImpl.java:39:	Local variable 'y' could be declared final
+src/view/CheckerBoardImpl.java:42:	Local variable 'al' could be declared final
+src/view/CheckerBoardImpl.java:75:	Parameter 'pt' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:75:	Parameter 'x' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:75:	Parameter 'y' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:82:	Local variable 'd' could be declared final
+src/view/CheckerBoardImpl.java:88:	Parameter 'x' is not assigned and could be declared final
+src/view/CheckerBoardImpl.java:88:	Parameter 'y' is not assigned and could be declared final
+src/view/DamaBoxImpl.java:22:	Avoid unnecessary constructors - the compiler will generate these for you
+src/view/DamaBoxImpl.java:29:	Parameter 'type' is not assigned and could be declared final
+src/view/DamaBoxImpl.java:68:	Parameter 'icon' is not assigned and could be declared final
+src/view/DamaBoxImpl.java:71:	Local variable 'img' could be declared final
+src/view/DamaBoxImpl.java:72:	Local variable 'newimg' could be declared final
+src/view/Pair.java:12:	Parameter 'x' is not assigned and could be declared final
+src/view/Pair.java:12:	Parameter 'y' is not assigned and could be declared final
+src/view/Pair.java:37:	Parameter 'obj' is not assigned and could be declared final
+src/view/Pair.java:38:	Avoid using if statements without curly braces
+src/view/Pair.java:40:	Avoid using if statements without curly braces
+src/view/Pair.java:42:	Avoid using if statements without curly braces
+src/view/Pair.java:44:	Local variable 'other' could be declared final
+src/view/Pair.java:46:	Avoid using if statements without curly braces
+src/view/Pair.java:48:	Avoid using if statements without curly braces
+src/view/Pair.java:51:	Avoid using if statements without curly braces
+src/view/Pair.java:53:	Avoid using if statements without curly braces

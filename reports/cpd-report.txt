@@ -1,0 +1,991 @@
+Found a 18 line (255 tokens) duplication in the following files: 
+Starting at line 122 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/model/CheckerBoardShadowImpl.java
+Starting at line 223 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/model/CheckerBoardShadowImpl.java
+
+                this.checkerBoard.get(this.selectedItem.getX()).set(this.selectedItem.getY(),PiecesType.E);
+                if(this.eatPieceX != -1 && this.eatPieceY != -1)
+                {
+                    //set type E (empty) on the piece i'm gonna eat
+                    //from the difference between the position where i'm gonna put the piece and the original one,
+                    //i can understand the diagonal where is the piece i'm gonna eat and so, it's position on the checkerBoard
+                    if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==-2)) {
+                        this.checkerBoard.get(x+1).set(y-1,PiecesType.E); 
+                    }
+                    if((this.selectedItem.getX()-x==2 && this.selectedItem.getY()-y==2)) {
+                        this.checkerBoard.get(x+1).set(y+1,PiecesType.E); 
+                    }
+                    if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==-2)) {
+                        this.checkerBoard.get(x-1).set(y-1,PiecesType.E); 
+                    }
+                    if((this.selectedItem.getX()-x==-2 && this.selectedItem.getY()-y==+2)) {
+                        this.checkerBoard.get(x-1).set(y+1,PiecesType.E);
+                    }
+=====================================================================
+Found a 17 line (202 tokens) duplication in the following files: 
+Starting at line 252 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 307 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+                {
+                    //if i am a whiteDama and it's player White turn
+                    //check if i can eat on top left diagonal
+                    if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                    {
+                        roster.add(new Pair<Integer, Integer>(x, y));
+                    }
+                    //check if i can eat on top right diagonal
+                    if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                    {
+
+                        roster.add(new Pair<Integer, Integer>(x, y));
+
+                    }
+=====================================================================
+Found a 16 line (201 tokens) duplication in the following files: 
+Starting at line 237 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 291 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                            || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                    {
+                        roster.add(new Pair<Integer, Integer>(x, y));
+
+                    }
+                    //check if i can eat on bottom right diagonal
+                    if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                            || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                    {
+                        roster.add(new Pair<Integer, Integer>(x, y));
+
+                    }
+
+
+                } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+=====================================================================
+Found a 23 line (195 tokens) duplication in the following files: 
+Starting at line 548 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 649 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                } 
+                //if i am a Dama but i can't eat, only move
+                if(flagEatBlack==-1) 
+                {   
+                    //top left diagonal
+                    if(ev.getY()!=0 && ev.getX()!=0 )
+                    { 
+                        if (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.E) 
+                        {
+                            this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+                            p.add(new Pair<>(x-1,y-1));
+                            this.checkerBoardShadow.setDama(x-1, y-1);
+
+                        }
+                    }
+                    //top right diagonal
+                    if(ev.getY()!=7 && ev.getX()!=0) 
+                    {  
+                        if(this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.E)
+                        {
+                            this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+                            p.add(new Pair<>(x-1,y+1));
+                            this.checkerBoardShadow.setDama(x-2, y+2);
+=====================================================================
+Found a 23 line (187 tokens) duplication in the following files: 
+Starting at line 570 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 671 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                            this.checkerBoardShadow.setDama(x-2, y+2);
+
+                        }
+                    }
+                    //bottom left diagonal
+                    if(ev.getY()!=0 && ev.getX()!=7) 
+                    { 
+                        if (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.E) 
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+                            p.add(new Pair<>(x+1,y-1));
+                            this.checkerBoardShadow.setDama(x+1, y-1);
+                        }
+                    }
+                    //bottom right diagonal
+                    if(ev.getY()!=7  && ev.getX()!=7) 
+                    { 
+                        if(this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.E ) 
+                        { 
+                            this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+                            p.add(new Pair<>(x+1,y+1));
+                            this.checkerBoardShadow.setDama(+1, y+1);
+=====================================================================
+Found a 8 line (153 tokens) duplication in the following files: 
+Starting at line 381 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 537 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        }
+                        //black piece can eat on bottom right diagonal
+                        if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                                || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                        {
+                            this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x+1,y+1);
+                            p.add(new Pair<>(x+2,y+2));
+=====================================================================
+Found a 11 line (149 tokens) duplication in the following files: 
+Starting at line 508 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 608 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) 
+                        && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+                    this.checkerBoardShadow.getEatPiece(x-1,y-1);
+                    p.add(new Pair<>(x-2,y-2));
+                    this.checkerBoardShadow.setDama(x-2, y-2);
+                    flagEatBlack++;
+                }
+                //top right
+                if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+=====================================================================
+Found a 10 line (149 tokens) duplication in the following files: 
+Starting at line 519 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 620 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+                    this.checkerBoardShadow.getEatPiece(x-1,y+1);
+                    p.add(new Pair<>(x-2,y+2));
+                    this.checkerBoardShadow.setDama(x-2, y+2);
+                    flagEatBlack++;
+                } 
+                //bottom left
+                if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+=====================================================================
+Found a 11 line (149 tokens) duplication in the following files: 
+Starting at line 529 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 631 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+                    this.checkerBoardShadow.getEatPiece(x+1,y-1);
+                    p.add(new Pair<>(x+2,y-2));
+                    this.checkerBoardShadow.setDama(x+2, y-2);
+                    flagEatBlack++;
+
+                }
+                //bottom right
+                if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+=====================================================================
+Found a 5 line (134 tokens) duplication in the following files: 
+Starting at line 373 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 528 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                                || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                        {
+                            this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+                            this.checkerBoardShadow.getEatPiece(x+1,y-1);
+=====================================================================
+Found a 8 line (118 tokens) duplication in the following files: 
+Starting at line 427 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 607 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) &&
+                                (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP 
+                                || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y-1);
+                            p.add(new Pair<>(x-2,y-2));
+=====================================================================
+Found a 8 line (118 tokens) duplication in the following files: 
+Starting at line 440 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 619 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=0  && ev.getX()!=1 && ev.getX()!=2) && 
+                                (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                                || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y+1);
+                            p.add(new Pair<>(x-2,y+2));
+=====================================================================
+Found a 11 line (112 tokens) duplication in the following files: 
+Starting at line 157 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 282 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+        }
+
+        //2nd part normal pieces that aren't Dama
+        else {
+            //if i am a black piece and it's playerBlack turn
+            if ((this.checkerBoardShadow.getType(x, y)==PiecesType.BP) && color==PlayerName.playerBlack)
+            {//check if i can eat on bottom left diagonal	
+                if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                        || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                {
+=====================================================================
+Found a 10 line (111 tokens) duplication in the following files: 
+Starting at line 126 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 184 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+        } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+        {
+            //if i am a White Dama and it's my turn
+            ////check if i can eat on top left diagonal	
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+                eatAgain=true;
+            }
+=====================================================================
+Found a 9 line (110 tokens) duplication in the following files: 
+Starting at line 118 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 175 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
+                eatAgain=true;
+
+            }
+
+        } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+=====================================================================
+Found a 9 line (110 tokens) duplication in the following files: 
+Starting at line 180 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 305 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                }
+            }
+            //if i am a White piece and it's playerWhite turn
+            //check if i can eat on top left diagonal	
+            if((this.checkerBoardShadow.getType(x, y)==PiecesType.WP) && color==PlayerName.playerWhite)
+            {
+                if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                        || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                {
+=====================================================================
+Found a 6 line (109 tokens) duplication in the following files: 
+Starting at line 111 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 165 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
+                eatAgain=true;
+            }
+=====================================================================
+Found a 9 line (109 tokens) duplication in the following files: 
+Starting at line 124 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 249 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+
+        } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+        {
+            //if i am a White Dama and it's my turn
+            ////check if i can eat on top left diagonal	
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 7 line (109 tokens) duplication in the following files: 
+Starting at line 137 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 196 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+                eatAgain=true;
+            }
+=====================================================================
+Found a 7 line (106 tokens) duplication in the following files: 
+Starting at line 91 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 219 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+        if (color==PlayerName.playerBlack && this.checkerBoardShadow.getType(x, y)==PiecesType.BD) 
+
+        { //if i'm not in the rows and column that give me a null pointer exception for checking x-2, y-2
+            //check if i can eat on top left diagonal	
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 7 line (89 tokens) duplication in the following files: 
+Starting at line 96 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 131 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+                eatAgain=true;
+            }
+            //check if i can eat on top right diagonal	
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+=====================================================================
+Found a 9 line (89 tokens) duplication in the following files: 
+Starting at line 103 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 138 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+                eatAgain=true;
+
+            }
+            //check if i can eat on bottom left diagonal	
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+=====================================================================
+Found a 7 line (89 tokens) duplication in the following files: 
+Starting at line 112 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 146 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
+                eatAgain=true;
+            }
+            //check if i can eat on bottom right diagonal	
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+=====================================================================
+Found a 7 line (84 tokens) duplication in the following files: 
+Starting at line 126 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 307 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+        } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+        {
+            //if i am a White Dama and it's my turn
+            ////check if i can eat on top left diagonal	
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (84 tokens) duplication in the following files: 
+Starting at line 184 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 252 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((this.checkerBoardShadow.getType(x, y)==PiecesType.WP) && color==PlayerName.playerWhite)
+            {
+                if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                        || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 100 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 227 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on top right diagonal	
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 109 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 235 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on bottom left diagonal	
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 116 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 242 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 296 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on bottom right diagonal	
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 135 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 260 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 316 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on top right diagonal	
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 143 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 268 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on bottom left diagonal	
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 5 line (83 tokens) duplication in the following files: 
+Starting at line 150 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 275 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            }
+            //check if i can eat on bottom right diagonal	
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BP 
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+=====================================================================
+Found a 3 line (82 tokens) duplication in the following files: 
+Starting at line 111 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 291 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+=====================================================================
+Found a 3 line (82 tokens) duplication in the following files: 
+Starting at line 165 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 237 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                        || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                {
+=====================================================================
+Found a 3 line (82 tokens) duplication in the following files: 
+Starting at line 175 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 244 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 300 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                        || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                {
+=====================================================================
+Found a 3 line (82 tokens) duplication in the following files: 
+Starting at line 196 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 262 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 320 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                        || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                {
+=====================================================================
+Found a 6 line (82 tokens) duplication in the following files: 
+Starting at line 741 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 759 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if ((ev.getY()!=0 && ev.getX()==6 )&&(this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                    p.add(new Pair<>(x+1,y-1)); 
+                    this.checkerBoardShadow.setDama(x+1, y-1);
+=====================================================================
+Found a 6 line (82 tokens) duplication in the following files: 
+Starting at line 750 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 768 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if((ev.getY()!=7 && ev.getX()==6)&&(this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.E))
+                {				
+                    this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                    p.add(new Pair<>(x+1,y+1)); 
+                    this.checkerBoardShadow.setDama(x+1, y+1);
+=====================================================================
+Found a 6 line (82 tokens) duplication in the following files: 
+Starting at line 808 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 826 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if ((ev.getY()!=0 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                    p.add(new Pair<>(x-1,y-1)); 
+                    this.checkerBoardShadow.setDama(x-1, y-1);
+=====================================================================
+Found a 6 line (82 tokens) duplication in the following files: 
+Starting at line 817 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 835 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                if((ev.getY()!=7 && ev.getX()==1)&&(this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.E))
+                {				
+                    this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                    p.add(new Pair<>(x-1,y+1)); 
+                    this.checkerBoardShadow.setDama(x-1, y+1);
+=====================================================================
+Found a 6 line (80 tokens) duplication in the following files: 
+Starting at line 224 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 257 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 311 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                            || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                    {
+                        roster.add(new Pair<Integer, Integer>(x, y));
+                    }
+                    //check if i can eat on top right diagonal
+                    if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+=====================================================================
+Found a 8 line (80 tokens) duplication in the following files: 
+Starting at line 230 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 263 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                            || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                    {
+
+                        roster.add(new Pair<Integer, Integer>(x, y));
+
+                    }
+                    //check if i can eat on bottom left diagonal
+                    if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+=====================================================================
+Found a 7 line (80 tokens) duplication in the following files: 
+Starting at line 238 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 271 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 292 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                            || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                    {
+                        roster.add(new Pair<Integer, Integer>(x, y));
+
+                    }
+                    //check if i can eat on bottom right diagonal
+                    if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+=====================================================================
+Found a 5 line (78 tokens) duplication in the following files: 
+Starting at line 384 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 540 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 642 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                        {
+                            this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x+1,y+1);
+                            p.add(new Pair<>(x+2,y+2));
+=====================================================================
+Found a 6 line (78 tokens) duplication in the following files: 
+Starting at line 429 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 508 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y-1);
+                            p.add(new Pair<>(x-2,y-2));
+=====================================================================
+Found a 6 line (78 tokens) duplication in the following files: 
+Starting at line 442 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 519 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y+1);
+                            p.add(new Pair<>(x-2,y+2));
+=====================================================================
+Found a 17 line (72 tokens) duplication in the following files: 
+Starting at line 172 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/model/CheckerBoardShadowImpl.java
+Starting at line 248 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/model/CheckerBoardShadowImpl.java
+
+                        this.mustEatPiece=new Pair<Integer, Integer>(setDamaX, setDamaY);
+                        this.controller.click(mustEatPiece);
+                    }else {
+                        if(t==PiecesType.BP || t==PiecesType.BD ) 
+                        {
+                            this.actualPlayer=PlayerName.playerWhite;
+                        }else if(t==PiecesType.WP || t==PiecesType.WD)
+                        {
+                            this.actualPlayer=PlayerName.playerBlack;
+                        }
+                        this.mustEatPiece=null;
+                        this.countEat=0;
+                    }
+
+                } 
+                //2)move one position (without eat), and become a Dama
+                else if(this.eatPieceX == -1 && this.eatPieceY == -1 && x==this.availableRedPath.get(i).getX() && y==this.availableRedPath.get(i).getY())
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 95 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 507 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+=====================================================================
+Found a 5 line (68 tokens) duplication in the following files: 
+Starting at line 102 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 518 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 111 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 165 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 373 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 528 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 118 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 175 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 383 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 539 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 130 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 186 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 607 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+=====================================================================
+Found a 5 line (68 tokens) duplication in the following files: 
+Starting at line 137 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 196 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 619 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 145 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 630 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BP 
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
+=====================================================================
+Found a 4 line (68 tokens) duplication in the following files: 
+Starting at line 152 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 641 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BP 
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
+=====================================================================
+Found a 4 line (66 tokens) duplication in the following files: 
+Starting at line 130 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 186 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 427 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+=====================================================================
+Found a 5 line (66 tokens) duplication in the following files: 
+Starting at line 137 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 196 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 440 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 223 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 507 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WP
+                            || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 229 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 518 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WP
+                            || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 237 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 291 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 373 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 528 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+                            || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 244 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 300 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 383 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 539 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+                            || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 256 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 310 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 607 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 262 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 320 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 619 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 270 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 630 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BP 
+                            || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (66 tokens) duplication in the following files: 
+Starting at line 277 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 641 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=7 && y!=6 && x!=6 && x!=7) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BP 
+                            || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (64 tokens) duplication in the following files: 
+Starting at line 256 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 310 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 427 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=0 && y!=1 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 3 line (64 tokens) duplication in the following files: 
+Starting at line 262 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 320 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 440 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    if((y!=7 && y!=6 && x!=0  && x!=1) && (this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BP
+                            || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                    {
+=====================================================================
+Found a 4 line (60 tokens) duplication in the following files: 
+Starting at line 374 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 631 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                        {
+                            this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+                            this.checkerBoardShadow.getEatPiece(x+1,y-1);
+=====================================================================
+Found a 5 line (56 tokens) duplication in the following files: 
+Starting at line 384 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 540 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 642 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 729 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+                        {
+                            this.checkerBoard.setBorder(ev.getX()+2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x+1,y+1);
+                            p.add(new Pair<>(x+2,y+2));
+=====================================================================
+Found a 6 line (56 tokens) duplication in the following files: 
+Starting at line 429 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 509 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 609 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 784 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()-2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y-1);
+                            p.add(new Pair<>(x-2,y-2));
+=====================================================================
+Found a 6 line (56 tokens) duplication in the following files: 
+Starting at line 442 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 519 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 620 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 795 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+                        {
+
+                            this.checkerBoard.setBorder(ev.getX()-2, ev.getY()+2);
+                            this.checkerBoardShadow.getEatPiece(x-1,y+1);
+                            p.add(new Pair<>(x-2,y+2));
+=====================================================================
+Found a 5 line (56 tokens) duplication in the following files: 
+Starting at line 504 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 604 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+            if(t==PiecesType.BD) 
+            {	
+                //top left
+                if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=0  && ev.getX()!=1)
+                        && (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WP || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) 
+=====================================================================
+Found a 5 line (56 tokens) duplication in the following files: 
+Starting at line 529 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 631 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 718 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+                {
+                    this.checkerBoard.setBorder(ev.getX()+2, ev.getY()-2);
+                    this.checkerBoardShadow.getEatPiece(x+1,y-1);
+                    p.add(new Pair<>(x+2,y-2));
+=====================================================================
+Found a 3 line (55 tokens) duplication in the following files: 
+Starting at line 381 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 639 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        }
+                        //black piece can eat on bottom right diagonal
+                        if((ev.getY()!=7 && ev.getY()!=6 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WP 
+=====================================================================
+Found a 1 line (54 tokens) duplication in the following files: 
+Starting at line 373 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 630 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                        if((ev.getY()!=0 && ev.getY()!=1 && ev.getX()!=6 && ev.getX()!=7 ) && (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.WP 
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 395 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 741 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 759 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                if (this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.E) 
+                                {
+                                    this.checkerBoard.setBorder(ev.getX()+1, ev.getY()-1);
+                                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                                    p.add(new Pair<>(x+1,y-1)); 
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 404 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 750 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 768 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                if(this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.E ) 
+                                {
+                                    this.checkerBoard.setBorder(ev.getX()+1, ev.getY()+1);
+                                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                                    p.add(new Pair<>(x+1,y+1));
+=====================================================================
+Found a 6 line (54 tokens) duplication in the following files: 
+Starting at line 456 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 808 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 826 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                if (this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.E) 
+                                {
+
+                                    this.checkerBoard.setBorder(ev.getX()-1, ev.getY()-1);
+                                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                                    p.add(new Pair<>(x-1,y-1)); 
+=====================================================================
+Found a 6 line (54 tokens) duplication in the following files: 
+Starting at line 467 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 817 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 835 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                                if(this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.E)
+                                {
+
+                                    this.checkerBoard.setBorder(ev.getX()-1, ev.getY()+1);
+                                    this.checkerBoardShadow.getEatPiece(-1,-1);
+                                    p.add(new Pair<>(x-1,y+1));
+=====================================================================
+Found a 8 line (53 tokens) duplication in the following files: 
+Starting at line 119 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 153 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.WD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
+                eatAgain=true;
+
+            }
+
+        } else if(color==PlayerName.playerWhite && this.checkerBoardShadow.getType(x, y)==PiecesType.WD) 
+=====================================================================
+Found a 6 line (52 tokens) duplication in the following files: 
+Starting at line 153 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 176 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x+1, y+1)==PiecesType.BD)&& (this.checkerBoardShadow.getType(x+2, y+2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y+2));
+                eatAgain=true;
+            }
+        }
+=====================================================================
+Found a 5 line (51 tokens) duplication in the following files: 
+Starting at line 96 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 187 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x-1, y-1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y-2));
+                eatAgain=true;
+            }
+=====================================================================
+Found a 7 line (51 tokens) duplication in the following files: 
+Starting at line 103 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 197 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x-1, y+1)==PiecesType.WD) && (this.checkerBoardShadow.getType(x-2, y+2)==PiecesType.E))
+            {
+
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x-2, y+2));
+                eatAgain=true;
+
+            }
+=====================================================================
+Found a 5 line (51 tokens) duplication in the following files: 
+Starting at line 146 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+Starting at line 166 of /home/danysk/git/oop18-giorgi-enrico-dama-italiana/src/controller/ControllerImpl.java
+
+                    || this.checkerBoardShadow.getType(x+1, y-1)==PiecesType.BD) && (this.checkerBoardShadow.getType(x+2, y-2)==PiecesType.E))
+            {
+                this.piecesIcanEatList .add(new Pair<Integer, Integer>(x+2, y-2));
+                eatAgain=true;
+            }
